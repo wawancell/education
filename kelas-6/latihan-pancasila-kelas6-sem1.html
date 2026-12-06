@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Interaktif Pendidikan Pancasila Kelas 6 Semester 1</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px 16px 60px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-card h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    button {
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+
+    .collapsible-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .collapsible-panel.open { display: block; }
+    .collapsible-panel h2 { margin-top: 0; font-size: 1.25rem; color: var(--primary-dark); }
+    .bab-box {
+      border-left: 3px solid var(--primary);
+      padding-left: 14px;
+      margin-bottom: 18px;
+    }
+    .bab-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
+    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-badge {
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .q-text { font-weight: 500; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+    .option-label.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      font-size: 0.93rem;
+    }
+    .explanation-box.visible { display: block; }
+    .status-tag {
+      display: inline-block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .status-tag.ok { color: var(--success-border); }
+    .status-tag.no { color: var(--error-border); }
+
+    .essay-self-score {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 28px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+    .result-panel.visible { display: block; }
+    .score-hero {
+      text-align: center;
+      padding: 16px;
+      background: var(--info-bg);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-card">
+      <h1 id="quiz-title">Latihan Soal Ujian</h1>
+      <div class="meta-grid" id="quiz-meta"></div>
+      <div class="toolbar">
+        <button type="button" class="btn-outline" id="btn-toggle-materi">📖 Buka Ringkasan Materi</button>
+        <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
+      </div>
+    </div>
+
+    <!-- Panel Ringkasan Materi -->
+    <div class="collapsible-panel" id="panel-materi">
+      <h2>Ringkasan Materi Belajar</h2>
+      <div id="materi-content"></div>
+    </div>
+
+    <!-- Panel Kisi-Kisi -->
+    <div class="collapsible-panel" id="panel-kisi">
+      <h2>Pemetaan Kisi-Kisi Ujian</h2>
+      <table>
+        <thead>
+          <tr><th>No</th><th>Indikator Kisi-Kisi</th><th>Bab Rujukan</th></tr>
+        </thead>
+        <tbody id="kisi-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Form Soal -->
+    <form id="quiz-form">
+      <div id="section-pg"></div>
+      <div id="section-isian"></div>
+      <div id="section-uraian"></div>
+
+      <div class="action-footer">
+        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Periksa Jawaban & Hitung Skor</button>
+        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Ulangi Latihan</button>
+      </div>
+    </form>
+
+    <!-- Panel Hasil & Skor -->
+    <div class="result-panel" id="result-panel">
+      <div class="score-hero">
+        <div>Skor Total Akhir</div>
+        <div class="score-number" id="final-score">0</div>
+        <div id="score-predicate" style="font-weight:600; margin-top:4px;"></div>
+      </div>
+
+      <div class="score-breakdown" id="score-breakdown"></div>
+
+      <h3>Rekap Penguasaan per Indikator Kisi-Kisi</h3>
+      <table>
+        <thead>
+          <tr><th>Indikator</th><th>Benar / Total (Objektif)</th><th>Penguasaan</th></tr>
+        </thead>
+        <tbody id="rekap-kisi-tbody"></tbody>
+      </table>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:14px;">
+        💡 Gulir ke atas untuk membaca pembahasan lengkap yang telah terbuka di bawah setiap nomor soal.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const QUIZ_DATA = {
+      judul: "Latihan Soal Pendidikan Pancasila Kelas 6 Semester 1",
+      jenjang: "SD Kelas VI (Kurikulum Merdeka Revisi — Pembelajaran Mendalam)",
+      mapel: "Pendidikan Pancasila — Semester 1",
+      rujukan: "Pendidikan Pancasila untuk Kelas VI SD (Kurikulum Merdeka Revisi — Pembelajaran Mendalam), Tim Harmoni Garuda — Penerbit Erlangga",
+      kisi_kisi: [
+        {
+          no: 1,
+          indikator: "Murid dapat memahami kondisi Indonesia pada masa pendudukan Jepang hingga pembentukan BPUPKI",
+          bab: "Bab 1: Sejarah Kelahiran Pancasila (Masa Pendudukan Jepang & Pembentukan BPUPKI)"
+        },
+        {
+          no: 2,
+          indikator: "Murid dapat menjelaskan proses perumusan Pancasila melalui sidang BPUPKI dan Panitia Sembilan",
+          bab: "Bab 1: Sejarah Kelahiran Pancasila (Sidang BPUPKI I, Panitia Sembilan, & Piagam Jakarta)"
+        },
+        {
+          no: 3,
+          indikator: "Murid dapat menjelaskan proses kemerdekaan Indonesia hingga penetapan Pancasila sebagai dasar negara",
+          bab: "Bab 1: Sejarah Kelahiran Pancasila (PPKI, Proklamasi 17 Agustus 1945, & Sidang PPKI 18 Agustus 1945)"
+        },
+        {
+          no: 4,
+          indikator: "Murid dapat mengidentifikasi peran dan kontribusi tokoh-tokoh perumus Pancasila",
+          bab: "Bab 1: Sejarah Kelahiran Pancasila (Tokoh-Tokoh Perumus Dasar Negara)"
+        },
+        {
+          no: 5,
+          indikator: "Murid dapat menjelaskan sikap keteladanan para perumus Pancasila dalam kehidupan sehari-hari",
+          bab: "Bab 1: Sejarah Kelahiran Pancasila (Keteladanan Para Pendiri Bangsa)"
+        }
+      ],
+      materi: [
+        {
+          bab: "Bagian 1: Masa Pendudukan Jepang hingga Pembentukan BPUPKI",
+          poin: [
+            "<strong>Kondisi pada Masa Pendudukan Jepang (1942–1945):</strong> Setelah Belanda menyerah pada Maret 1942, Jepang menduduki Indonesia dengan mengaku sebagai ‘Saudara Tua’ (Gerakan 3A). Namun dalam kenyataannya, rakyat Indonesia mengalami penderitaan berat akibat kerja paksa (<em>romusha</em>), perampasan hasil pertanian, dan penindasan.",
+            "<strong>Terdesaknya Jepang & Janji Kemerdekaan:</strong> Pada 1944, Jepang mulai terdesak oleh Sekutu dalam Perang Asia Timur Raya. Untuk menarik dukungan rakyat Indonesia, Perdana Menteri Jepang <strong>Kuniaki Koiso</strong> pada <strong>7 September 1944</strong> menjanjikan kemerdekaan kepada Indonesia (<em>Janji Koiso</em>).",
+            "<strong>Pembentukan BPUPKI:</strong> Pemerintah pendudukan Jepang (Letjen Kumakici Harada) mengumumkan pembentukan <strong>BPUPKI</strong> (<em>Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia</em> / <em>Dokuritsu Junbi Cosakai</em>) pada <strong>1 Maret 1945</strong> dan meresmikannya pada <strong>29 April 1945</strong>. BPUPKI diketuai oleh <strong>Dr. K.R.T. Radjiman Wedyodiningrat</strong> dengan wakil <strong>Ichibangase Yosio</strong> dan <strong>R.P. Soeroso</strong>."
+          ]
+        },
+        {
+          bab: "Bagian 2: Proses Perumusan Pancasila (Sidang BPUPKI & Panitia Sembilan)",
+          poin: [
+            "<strong>Sidang Pertama BPUPKI (29 Mei – 1 Juni 1945):</strong> Bertujuan merumuskan <strong>dasar negara</strong> Indonesia merdeka. Tiga tokoh menyampaikan gagasannya secara berurutan:<br/>• <strong>29 Mei 1945 — Mr. Muhammad Yamin:</strong> mengusulkan 5 asas dasar negara (Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, dan Kesejahteraan Rakyat).<br/>• <strong>31 Mei 1945 — Prof. Dr. Mr. Soepomo:</strong> mengusulkan paham negara integralistik/persatuan (Persatuan, Kekeluargaan, Keseimbangan Lahir dan Batin, Musyawarah, dan Keadilan Rakyat).<br/>• <strong>1 Juni 1945 — Ir. Soekarno:</strong> menyampaikan 5 prinsip dasar negara yang diberi nama <strong>Pancasila</strong> (Kebangsaan Indonesia, Internasionalisme/Peri Kemanusiaan, Mufakat/Demokrasi, Kesejahteraan Sosial, dan Ketuhanan yang Berkebudayaan). Tanggal <strong>1 Juni</strong> diperingati sebagai <strong>Hari Lahir Pancasila</strong>.",
+            "<strong>Panitia Sembilan & Piagam Jakarta (22 Juni 1945):</strong> Setelah sidang pertama berakhir, dibentuk <strong>Panitia Sembilan</strong> yang diketuai Ir. Soekarno (beranggotakan Moh. Hatta, A.A. Maramis, Abikoesno Tjokrosoejoso, Abdul Kahar Muzakir, H. Agus Salim, Ahmad Soebardjo, K.H. Wachid Hasyim, dan Muh. Yamin). Pada <strong>22 Juni 1945</strong>, Panitia Sembilan berhasil merumuskan <strong>Piagam Jakarta</strong> (<em>Jakarta Charter</em>)."
+          ]
+        },
+        {
+          bab: "Bagian 3: Kemerdekaan Indonesia & Penetapan Pancasila sebagai Dasar Negara",
+          poin: [
+            "<strong>Pembentukan PPKI (7 Agustus 1945):</strong> Setelah BPUPKI menyelesaikan tugasnya (termasuk menyusun rancangan UUD pada Sidang Kedua 10–17 Juli 1945), dibentuk <strong>PPKI</strong> (<em>Dokuritsu Junbi Inkai</em>) yang diketuai <strong>Ir. Soekarno</strong> dengan wakil <strong>Drs. Moh. Hatta</strong>.",
+            "<strong>Menuju Proklamasi:</strong> Kota Hiroshima (6 Agustus 1945) dan Nagasaki (9 Agustus 1945) dibom atom oleh Sekutu hingga Jepang menyerah tanpa syarat (14–15 Agustus 1945). Golongan muda mengamankan Soekarno–Hatta dalam <strong>Peristiwa Rengasdengklok (16 Agustus 1945)</strong> agar kemerdekaan segera diproklamasikan tanpa campur tangan Jepang. Malam harinya teks proklamasi dirumuskan di rumah Laksamana Maeda dan diketik Sayuti Melik, lalu dibacakan pada <strong>17 Agustus 1945</strong>.",
+            "<strong>Penetapan Pancasila (18 Agustus 1945):</strong> Dalam Sidang Pertama PPKI pada <strong>18 Agustus 1945</strong>, atas usulan musyawarah yang dipelopori Drs. Moh. Hatta bersama tokoh Islam demi menjaga persatuan bangsa (termasuk masyarakat Indonesia bagian timur), kalimat sila pertama pada Piagam Jakarta diubah menjadi <strong>‘Ketuhanan Yang Maha Esa’</strong>. PPKI kemudian mengesahkan <strong>UUD 1945</strong> (yang memuat Pancasila resmi dalam Pembukaan alinea ke-4) serta memilih Soekarno–Hatta sebagai Presiden dan Wakil Presiden RI."
+          ]
+        },
+        {
+          bab: "Bagian 4: Peran Tokoh & Sikap Keteladanan Perumus Pancasila",
+          poin: [
+            "<strong>Peran Tokoh Utama:</strong> <em>Dr. K.R.T. Radjiman Wedyodiningrat</em> (Ketua BPUPKI, pengarah sidang dasar negara), <em>Mr. Muhammad Yamin</em> (pengusul awal asas dasar negara & perumus Piagam Jakarta), <em>Prof. Dr. Mr. Soepomo</em> (penggagas negara persatuan/integralistik & perancang UUD), <em>Ir. Soekarno</em> (pencetus nama Pancasila, Ketua Panitia Sembilan, Ketua PPKI, Proklamator), dan <em>Drs. Moh. Hatta</em> (Wakil Ketua Panitia Sembilan & PPKI, tokoh pemersatu perubahan sila pertama, Proklamator).",
+            "<strong>Sikap Keteladanan Sehari-hari:</strong> (1) <em>Mengutamakan persatuan dan toleransi</em> di atas kepentingan golongan; (2) <em>Musyawarah untuk mufakat</em> dan menghargai perbedaan pendapat; (3) <em>Rela berkorban dan cinta tanah air</em>; (4) <em>Berani, tekun, dan bertanggung jawab</em> dalam menjalankan tugas."
+          ]
+        }
+      ],
+      pilihan_ganda: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Untuk menarik simpati rakyat Indonesia ketika posisinya mulai terdesak oleh Sekutu, pemerintah Jepang membentuk BPUPKI. Kepanjangan dari BPUPKI adalah ....",
+          opsi: {
+            A: "Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia",
+            B: "Badan Pengawas Usaha Pembangunan Kemakmuran Indonesia",
+            C: "Badan Persatuan Urusan Pemerintahan Kebangsaan Indonesia",
+            D: "Badan Perancang Undang-Undang Pemerintahan Kemerdekaan Indonesia"
+          },
+          jawaban: "A",
+          pembahasan: "BPUPKI adalah singkatan dari Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (dalam bahasa Jepang disebut Dokuritsu Junbi Cosakai) yang dibentuk pada 1 Maret 1945 dan diresmikan pada 29 April 1945."
+        },
+        {
+          no: 2,
+          indikator: 1,
+          pertanyaan: "Pada masa pendudukan Jepang, banyak rakyat Indonesia dipaksa bekerja membangun jalan, benteng, dan rel kereta api tanpa upah yang layak hingga kelaparan. Kerja paksa pada masa pendudukan Jepang tersebut dikenal dengan istilah ....",
+          opsi: {
+            A: "tanam paksa",
+            B: "romusha",
+            C: "seikerei",
+            D: "keibodan"
+          },
+          jawaban: "B",
+          pembahasan: "Romusha adalah sistem kerja paksa pada masa pendudukan Jepang yang sangat menyengsarakan rakyat Indonesia. Kondisi penderitaan ini mendorong semangat para tokoh bangsa untuk segera mempersiapkan kemerdekaan Indonesia."
+        },
+        {
+          no: 3,
+          indikator: 1,
+          pertanyaan: "Perhatikan urutan peristiwa berikut: (1) Pembentukan BPUPKI, (2) Jepang terdesak Sekutu dalam Perang Asia Timur Raya, (3) Janji Kemerdekaan oleh PM Kuniaki Koiso, (4) Peresmian BPUPKI. Urutan kronologis yang tepat dari kondisi masa pendudukan Jepang hingga terbentuknya BPUPKI adalah ....",
+          opsi: {
+            A: "(1) - (2) - (3) - (4)",
+            B: "(2) - (3) - (1) - (4)",
+            C: "(3) - (2) - (4) - (1)",
+            D: "(2) - (1) - (3) - (4)"
+          },
+          jawaban: "B",
+          pembahasan: "Urutan yang benar: (2) Jepang mulai terdesak Sekutu (1944) -> (3) PM Kuniaki Koiso menyampaikan Janji Kemerdekaan pada 7 September 1944 -> (1) Pengumuman pembentukan BPUPKI pada 1 Maret 1945 -> (4) Peresmian BPUPKI pada 29 April 1945."
+        },
+        {
+          no: 4,
+          indikator: 2,
+          pertanyaan: "Sidang pertama BPUPKI yang dilaksanakan pada tanggal 29 Mei sampai 1 Juni 1945 memiliki agenda utama untuk membahas ....",
+          opsi: {
+            A: "pembentukan tentara keamanan rakyat",
+            B: "pemilihan presiden dan wakil presiden",
+            C: "rumusan dasar negara Indonesia merdeka",
+            D: "pembagian wilayah provinsi di Indonesia"
+          },
+          jawaban: "C",
+          pembahasan: "Sidang pertama BPUPKI (29 Mei–1 Juni 1945) secara khusus membahas rumusan dasar negara bagi Indonesia yang akan merdeka, dengan pembicara utama Muhammad Yamin, Soepomo, dan Soekarno."
+        },
+        {
+          no: 5,
+          indikator: 2,
+          pertanyaan: "Pada tanggal 22 Juni 1945, Panitia Sembilan berhasil menyepakati sebuah rancangan mukadimah (pembukaan) hukum dasar yang memuat rumusan dasar negara. Dokumen bersejarah hasil kesepakatan Panitia Sembilan tersebut dikenal sebagai ....",
+          opsi: {
+            A: "Piagam Madinah",
+            B: "Piagam Jakarta",
+            C: "Sumpah Pemuda",
+            D: "Deklarasi Juanda"
+          },
+          jawaban: "B",
+          pembahasan: "Piagam Jakarta (Jakarta Charter) dirumuskan oleh Panitia Sembilan pada 22 Juni 1945 sebagai jembatan kompromi antara golongan kebangsaan dan golongan Islam mengenai dasar negara."
+        },
+        {
+          no: 6,
+          indikator: 2,
+          pertanyaan: "Mengapa setelah sidang pertama BPUPKI (29 Mei–1 Juni 1945) perlu dibentuk Panitia Sembilan sebelum sidang kedua berlangsung?",
+          opsi: {
+            A: "Karena anggota BPUPKI tidak ingin melanjutkan pembahasan dasar negara",
+            B: "Untuk menyelaraskan dan mencari titik temu dari beragam usulan dasar negara menjadi satu rumusan yang disepakati bersama",
+            C: "Untuk menggantikan seluruh anggota BPUPKI dengan perwakilan tentara Jepang",
+            D: "Karena naskah Proklamasi Kemerdekaan sudah selesai diketik oleh Sayuti Melik"
+          },
+          jawaban: "B",
+          pembahasan: "Dalam sidang pertama muncul beragam gagasan dasar negara serta perbedaan pandangan antara golongan nasionalis dan golongan Islam. Oleh karena itu, Panitia Sembilan dibentuk untuk bermusyawarah mencari kompromi hingga lahir Piagam Jakarta."
+        },
+        {
+          no: 7,
+          indikator: 3,
+          pertanyaan: "Pada tanggal 16 Agustus 1945, golongan muda mengamankan Ir. Soekarno dan Drs. Moh. Hatta ke luar kota Jakarta agar segera memproklamasikan kemerdekaan tanpa pengaruh Jepang. Peristiwa tersebut dikenal sebagai ....",
+          opsi: {
+            A: "Peristiwa Bandung Lautan Api",
+            B: "Peristiwa Rengasdengklok",
+            C: "Peristiwa 10 November",
+            D: "Peristiwa Sumpah Pemuda"
+          },
+          jawaban: "B",
+          pembahasan: "Peristiwa Rengasdengklok terjadi pada 16 Agustus 1945 ketika golongan muda membawa Soekarno dan Hatta ke Rengasdengklok, Karawang, guna mendesak agar proklamasi kemerdekaan segera dilaksanakan oleh bangsa Indonesia sendiri."
+        },
+        {
+          no: 8,
+          indikator: 3,
+          pertanyaan: "Satu hari setelah Proklamasi Kemerdekaan, PPKI menyelenggarakan sidang pertama pada 18 Agustus 1945. Keputusan penting dari sidang tersebut yang berkaitan langsung dengan penetapan dasar negara adalah ....",
+          opsi: {
+            A: "membentuk Badan Keamanan Rakyat dan delapan provinsi baru",
+            B: "mengesahkan UUD 1945 yang memuat rumusan resmi Pancasila di dalam Pembukaannya",
+            C: "menunjuk Dr. Radjiman Wedyodiningrat sebagai Ketua BPUPKI",
+            D: "menetapkan tanggal 1 Juni sebagai hari libur nasional"
+          },
+          jawaban: "B",
+          pembahasan: "Pada sidang pertama PPKI tanggal 18 Agustus 1945, disahkan UUD 1945 sebagai konstitusi negara. Pada alinea keempat Pembukaan UUD 1945 tercantum rumusan sah dan resmi Pancasila sebagai dasar negara Republik Indonesia."
+        },
+        {
+          no: 9,
+          indikator: 3,
+          pertanyaan: "Menjelang sidang PPKI 18 Agustus 1945, terdapat keberatan dari wakil wilayah Indonesia bagian Timur terhadap tujuh kata pada sila pertama Piagam Jakarta. Keputusan yang akhirnya diambil para tokoh saat itu menunjukkan bahwa ....",
+          opsi: {
+            A: "keinginan golongan tertentu harus dipaksakan meskipun menimbulkan perpecahan",
+            B: "persatuan dan keutuhan seluruh bangsa Indonesia lebih diutamakan melalui musyawarah hingga disepakati sila ‘Ketuhanan Yang Maha Esa’",
+            C: "Pancasila dihapuskan dari Pembukaan UUD 1945 karena sulit disepakati",
+            D: "wilayah Indonesia bagian Timur dipisahkan dari Negara Kesatuan Republik Indonesia"
+          },
+          jawaban: "B",
+          pembahasan: "Dengan jiwa besar, para tokoh termasuk wakil golongan Islam sepakat mengubah tujuh kata pada sila pertama menjadi ‘Ketuhanan Yang Maha Esa’. Keputusan ini membuktikan bahwa para pendiri bangsa mengutamakan persatuan nasional di atas kepentingan golongan."
+        },
+        {
+          no: 10,
+          indikator: 4,
+          pertanyaan: "Ketua BPUPKI yang memimpin jalannya persidangan serta mengajukan pertanyaan mendasar tentang ‘Apa dasar negara Indonesia merdeka yang akan kita bentuk?’ adalah ....",
+          opsi: {
+            A: "Dr. K.R.T. Radjiman Wedyodiningrat",
+            B: "R.P. Soeroso",
+            C: "Mr. Ahmad Soebardjo",
+            D: "Sayuti Melik"
+          },
+          jawaban: "A",
+          pembahasan: "Dr. K.R.T. Radjiman Wedyodiningrat menjabat sebagai Ketua BPUPKI. Pertanyaan beliaulah yang memicu para tokoh seperti Muhammad Yamin, Soepomo, dan Soekarno untuk menyampaikan konsep dasar negara."
+        },
+        {
+          no: 11,
+          indikator: 4,
+          pertanyaan: "Dalam merumuskan dasar negara, tiga tokoh menyampaikan pidato pada sidang pertama BPUPKI. Tokoh yang memaparkan konsep negara persatuan (integralistik) pada tanggal 31 Mei 1945 adalah ....",
+          opsi: {
+            A: "Mr. Muhammad Yamin",
+            B: "Prof. Dr. Mr. Soepomo",
+            C: "Ir. Soekarno",
+            D: "Drs. Moh. Hatta"
+          },
+          jawaban: "B",
+          pembahasan: "Urutan penyampaian gagasan pada sidang BPUPKI I: Mr. Muhammad Yamin (29 Mei 1945), Prof. Dr. Mr. Soepomo (31 Mei 1945) yang mengemukakan konsep negara integralistik/kekeluargaan, dan Ir. Soekarno (1 Juni 1945) yang mencetuskan nama Pancasila."
+        },
+        {
+          no: 12,
+          indikator: 4,
+          pertanyaan: "Perhatikan peran tokoh berikut: (1) Memimpin Panitia Sembilan dan PPKI; (2) Mencetuskan nama Pancasila pada 1 Juni 1945; (3) Membacakan teks Proklamasi Kemerdekaan 17 Agustus 1945. Tokoh perumus Pancasila yang memiliki seluruh kontribusi tersebut adalah ....",
+          opsi: {
+            A: "Drs. Moh. Hatta",
+            B: "H. Agus Salim",
+            C: "Ir. Soekarno",
+            D: "K.H. Wachid Hasyim"
+          },
+          jawaban: "C",
+          pembahasan: "Ir. Soekarno berperan besar sebagai pencetus nama Pancasila (1 Juni 1945), Ketua Panitia Sembilan perumus Piagam Jakarta, Ketua PPKI, perumus sekaligus pembaca Proklamasi, dan Presiden pertama RI."
+        },
+        {
+          no: 13,
+          indikator: 5,
+          pertanyaan: "Kelas VI sedang menentukan tujuan karya wisata sekolah. Ada siswa yang ingin ke museum sejarah dan ada yang ingin ke taman edukasi. Sikap yang paling tepat untuk meneladani para perumus Pancasila dalam situasi tersebut adalah ....",
+          opsi: {
+            A: "memaksakan pendapat kelompok mayoritas tanpa mendengarkan kelompok lain",
+            B: "melakukan musyawarah dengan tertib, mendengarkan alasan masing-masing, lalu menerima hasil mufakat dengan lapang dada",
+            C: "membatalkan acara karya wisata agar tidak ada perbedaan pendapat",
+            D: "meninggalkan ruang kelas ketika pendapatnya tidak dipilih"
+          },
+          jawaban: "B",
+          pembahasan: "Para perumus Pancasila selalu menyelesaikan perbedaan melalui musyawarah mufakat dengan kepala dingin. Di kelas, hal ini diteladani dengan berdiskusi secara tertib dan menerima keputusan bersama dengan ikhlas."
+        },
+        {
+          no: 14,
+          indikator: 5,
+          pertanyaan: "Di sekolah dasar terdapat murid dari berbagai suku dan agama. Sikap sehari-hari yang mencerminkan keteladanan nilai toleransi dan persatuan dari para pendiri bangsa adalah ....",
+          opsi: {
+            A: "hanya mau bermain dan belajar kelompok dengan teman yang satu suku saja",
+            B: "mengejek logat bicara teman yang berasal dari daerah lain",
+            C: "berteman dengan siapa saja tanpa membedakan suku maupun agama serta saling menghormati",
+            D: "melarang teman berbeda agama mengikuti kegiatan kerja bakti kelas"
+          },
+          jawaban: "C",
+          pembahasan: "Para pendiri bangsa membuktikan pentingnya persatuan di tengah keberagaman saat menyepakati rumusan sila pertama. Murid meneladaninya dengan bersikap adil, berteman dengan semua orang, dan menghargai perbedaan."
+        },
+        {
+          no: 15,
+          indikator: 5,
+          pertanyaan: "Saat latihan upacara bendera, tim petugas kekurangan satu orang pengibar bendera. Bima sebenarnya sudah berencana langsung pulang untuk bermain gim bersama teman kompleknya, tetapi ia memilih tetap tinggal membantu tim upacara hingga selesai. Nilai keteladanan perumus Pancasila yang diterapkan Bima adalah ....",
+          opsi: {
+            A: "sikap rela berkorban dan mendahulukan kepentingan bersama di atas kepentingan pribadi",
+            B: "keinginan mendapat pujian dan hadiah dari kepala sekolah",
+            C: "sikap acuh tak acuh terhadap kegiatan sekolah",
+            D: "kebiasaan menunda-nunda pekerjaan rumah"
+          },
+          jawaban: "A",
+          pembahasan: "Keputusan Bima menunda kesenangan pribadinya demi kelancaran tugas upacara bersama merupakan wujud sikap rela berkorban dan mendahulukan kepentingan umum, sama seperti semangat juang para perumus Pancasila."
+        }
+      ],
+      isian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Badan yang dibentuk Jepang pada 1 Maret 1945 dan diresmikan pada 29 April 1945 untuk menyelidiki persiapan kemerdekaan Indonesia disingkat ....",
+          kunci_utama: "BPUPKI",
+          kunci_alternatif: ["bpupki", "dokuritsu junbi cosakai", "dokuritsu junbi chosakai", "badan penyelidik usaha-usaha persiapan kemerdekaan indonesia", "badan penyelidik usaha persiapan kemerdekaan indonesia"],
+          pembahasan: "BPUPKI (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia) atau Dokuritsu Junbi Cosakai bertugas menyelidiki hal-hal penting terkait persiapan kemerdekaan."
+        },
+        {
+          no: 2,
+          indikator: 2,
+          pertanyaan: "Rumusan dasar negara hasil musyawarah Panitia Sembilan yang disepakati pada tanggal 22 Juni 1945 dikenal dengan nama ....",
+          kunci_utama: "Piagam Jakarta",
+          kunci_alternatif: ["piagam jakarta", "jakarta charter"],
+          pembahasan: "Piagam Jakarta (Jakarta Charter) adalah dokumen rancangan Pembukaan UUD hasil kompromi Panitia Sembilan pada 22 Juni 1945."
+        },
+        {
+          no: 3,
+          indikator: 3,
+          pertanyaan: "Penetapan Pancasila sebagai dasar negara yang sah dalam Pembukaan UUD 1945 dilakukan oleh PPKI pada tanggal ....",
+          kunci_utama: "18 Agustus 1945",
+          kunci_alternatif: ["18 agustus 1945", "18 agustus", "18-08-1945", "tanggal 18 agustus 1945"],
+          pembahasan: "Pada tanggal 18 Agustus 1945, sehari setelah Proklamasi Kemerdekaan, PPKI mengesahkan UUD 1945 sekaligus menetapkan Pancasila sebagai dasar negara Indonesia."
+        },
+        {
+          no: 4,
+          indikator: 4,
+          pertanyaan: "Tokoh perumus dasar negara yang pertama kali memperkenalkan nama ‘Pancasila’ dalam pidatonya pada 1 Juni 1945 adalah ....",
+          kunci_utama: "Ir. Soekarno",
+          kunci_alternatif: ["soekarno", "sukarno", "ir soekarno", "ir sukarno", "bung karno"],
+          pembahasan: "Ir. Soekarno menyampaikan lima asas dasar negara dan mengusulkan nama Pancasila pada pidato sidang BPUPKI tanggal 1 Juni 1945."
+        },
+        {
+          no: 5,
+          indikator: 5,
+          pertanyaan: "Sikap menyelesaikan perbedaan pendapat melalui diskusi bersama untuk mencapai kesepakatan seperti yang dicontohkan para perumus Pancasila disebut ....",
+          kunci_utama: "musyawarah",
+          kunci_alternatif: ["musyawarah", "bermusyawarah", "musyawarah mufakat"],
+          pembahasan: "Musyawarah untuk mufakat adalah teladan utama dari sidang BPUPKI, Panitia Sembilan, dan PPKI dalam merumuskan dasar negara."
+        }
+      ],
+      uraian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Jelaskan kondisi rakyat Indonesia pada masa pendudukan Jepang dan mengapa Jepang akhirnya membentuk BPUPKI!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Pada masa pendudukan Jepang, rakyat Indonesia sangat menderita karena kerja paksa (romusha), perampasan hasil panen, dan penindasan. Jepang akhirnya membentuk BPUPKI karena posisinya mulai terdesak oleh Sekutu dalam Perang Asia Timur Raya pada 1944–1945, sehingga Jepang ingin menarik simpati dan dukungan rakyat Indonesia melalui janji kemerdekaan.",
+          pembahasan: "Skor 4: menjelaskan kondisi penderitaan rakyat dan alasan strategis Jepang (terdesak Sekutu / menarik simpati) dengan tepat. Skor 2–3: hanya menjelaskan salah satu bagian secara tepat. Skor 1: jawaban sangat singkat dan kurang lengkap."
+        },
+        {
+          no: 2,
+          indikator: 2,
+          pertanyaan: "Ceritakan secara singkat proses perumusan Pancasila mulai dari Sidang Pertama BPUPKI hingga terbentuknya Piagam Jakarta oleh Panitia Sembilan!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Pada Sidang Pertama BPUPKI (29 Mei–1 Juni 1945), tiga tokoh menyampaikan usulan dasar negara, yaitu Mr. Muhammad Yamin (29 Mei), Prof. Dr. Mr. Soepomo (31 Mei), dan Ir. Soekarno (1 Juni) yang menamainya Pancasila. Karena belum ada kesepakatan akhir, dibentuk Panitia Sembilan yang bermusyawarah hingga menghasilkan Piagam Jakarta pada 22 Juni 1945.",
+          pembahasan: "Skor 4: menyebutkan Sidang BPUPKI I (3 tokoh pengusul), pembentukan Panitia Sembilan, dan hasil Piagam Jakarta 22 Juni 1945 secara runtut. Skor 2–3: ada bagian alur atau tokoh yang terlewat. Skor 1: hanya menyebut satu fakta."
+        },
+        {
+          no: 3,
+          indikator: 3,
+          pertanyaan: "Jelaskan rangkaian peristiwa penting sejak pembubaran BPUPKI dan pembentukan PPKI hingga ditetapkannya Pancasila sebagai dasar negara pada 18 Agustus 1945!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Setelah BPUPKI selesai bertugas, pada 7 Agustus 1945 dibentuk PPKI yang diketuai Ir. Soekarno. Setelah Jepang menyerah kepada Sekutu dan terjadi Peristiwa Rengasdengklok (16 Agustus 1945), bangsa Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945. Keesokan harinya, 18 Agustus 1945, PPKI bersidang mengesahkan UUD 1945 (mengubah sila pertama menjadi Ketuhanan Yang Maha Esa demi persatuan) dan menetapkan Pancasila sebagai dasar negara.",
+          pembahasan: "Skor 4: menjelaskan alur PPKI -> menyerahnya Jepang/Rengasdengklok -> Proklamasi 17 Agustus -> Sidang PPKI 18 Agustus (pengesahan UUD 1945 & Pancasila) dengan jelas. Skor 2–3: alur benar namun ada 1–2 peristiwa penting yang terlewat. Skor 1: kurang runtut."
+        },
+        {
+          no: 4,
+          indikator: 4,
+          pertanyaan: "Sebutkan 3 tokoh perumus Pancasila beserta peran atau kontribusi pentingnya masing-masing!",
+          skor_maksimal: 4,
+          jawaban_ideal: "1) Mr. Muhammad Yamin: menyampaikan usulan 5 asas dasar negara pada 29 Mei 1945 dan ikut merumuskan Piagam Jakarta. 2) Prof. Dr. Mr. Soepomo: menyampaikan gagasan negara persatuan (integralistik) pada 31 Mei 1945 dan merancang UUD. 3) Ir. Soekarno: mencetuskan nama Pancasila pada 1 Juni 1945 dan memimpin Panitia Sembilan serta PPKI. (Dapat juga menyebut Drs. Moh. Hatta yang memfasilitasi perubahan sila pertama demi persatuan bangsa, atau Dr. Radjiman Wedyodiningrat sebagai Ketua BPUPKI).",
+          pembahasan: "Skor 4: menyebutkan 3 tokoh beserta kontribusi tepatnya (minimal 1 poin per tokoh + 1 poin kejelasan uraian). Skor 2–3: 2 tokoh tepat atau 3 tokoh tetapi perannya kurang spesifik. Skor 1: hanya 1 tokoh tepat."
+        },
+        {
+          no: 5,
+          indikator: 5,
+          pertanyaan: "Sebutkan 3 sikap keteladanan para tokoh perumus Pancasila dan berikan contoh cara kamu menerapkannya di sekolah atau di rumah!",
+          skor_maksimal: 4,
+          jawaban_ideal: "1) Mengutamakan musyawarah: menyelesaikan pembagian tugas kelompok atau jadwal piket dengan berdiskusi secara adil. 2) Toleransi dan mengutamakan persatuan: berteman rukun dengan semua teman yang berbeda suku atau agama tanpa membeda-bedakan. 3) Rela berkorban dan tanggung jawab: membantu teman atau anggota keluarga yang kesulitan meskipun harus meluangkan waktu bermain.",
+          pembahasan: "Skor 4: menyebutkan 3 sikap keteladanan dengan contoh penerapan nyata yang sesuai bagi siswa kelas 6. Skor 2–3: 2 sikap dan contohnya tepat. Skor 1: hanya menyebut sikap tanpa contoh penerapan."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // LOGIKA RENDER & PENILAIAN OTOMATIS
+    // =========================================================================
+    let isSubmitted = false;
+    const essayScores = {};
+
+    function init() {
+      document.title = QUIZ_DATA.judul;
+      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
+      document.getElementById("quiz-meta").innerHTML = `
+        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
+        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
+        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
+      `;
+
+      // Render Materi
+      document.getElementById("materi-content").innerHTML = QUIZ_DATA.materi.map(m => `
+        <div class="bab-box">
+          <h3>${m.bab}</h3>
+          <ul>${m.poin.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+
+      // Render Kisi-kisi
+      document.getElementById("kisi-tbody").innerHTML = QUIZ_DATA.kisi_kisi.map(k => `
+        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
+      `).join("");
+
+      renderQuestions();
+      bindEvents();
+    }
+
+    function renderQuestions() {
+      // 1. Pilihan Ganda
+      const pgContainer = document.getElementById("section-pg");
+      if (QUIZ_DATA.pilihan_ganda.length > 0) {
+        pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
+          QUIZ_DATA.pilihan_ganda.map(q => {
+            const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
+              <label class="option-label" id="pg-${q.no}-lbl-${key}">
+                <input type="radio" name="pg-${q.no}" value="${key}" />
+                <span><strong>${key}.</strong> ${val}</span>
+              </label>
+            `).join("");
+
+            return `
+              <div class="question-card" id="card-pg-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal PG #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="explanation-box" id="exp-pg-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 2. Isian Singkat
+      const isianContainer = document.getElementById("section-isian");
+      if (QUIZ_DATA.isian.length > 0) {
+        isianContainer.innerHTML = `<h2 class="section-title">Bagian B: Isian Singkat</h2>` +
+          QUIZ_DATA.isian.map(q => `
+            <div class="question-card" id="card-isian-${q.no}">
+              <div class="q-header">
+                <span class="q-num">Soal Isian #${q.no}</span>
+                <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+              </div>
+              <div class="q-text">${q.pertanyaan}</div>
+              <input type="text" id="input-isian-${q.no}" placeholder="Ketik jawaban singkat di sini..." autocomplete="off" />
+              <div class="explanation-box" id="exp-isian-${q.no}"></div>
+            </div>
+          `).join("");
+      }
+
+      // 3. Uraian
+      const uraianContainer = document.getElementById("section-uraian");
+      if (QUIZ_DATA.uraian && QUIZ_DATA.uraian.length > 0) {
+        uraianContainer.innerHTML = `<h2 class="section-title">Bagian C: Uraian (Essay)</h2>` +
+          QUIZ_DATA.uraian.map(q => {
+            essayScores[q.no] = 0;
+            return `
+              <div class="question-card" id="card-uraian-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal Uraian #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..."></textarea>
+                <div class="explanation-box" id="exp-uraian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+    }
+
+    function normalizeText(str) {
+      return (str || "").toLowerCase().trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkAnswers() {
+      const wasSubmitted = isSubmitted;
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      const kisiStats = {};
+      QUIZ_DATA.kisi_kisi.forEach(k => { kisiStats[k.no] = { total: 0, correct: 0, indikator: k.indikator }; });
+
+      // Evaluasi PG
+      QUIZ_DATA.pilihan_ganda.forEach(q => {
+        const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
+        const userVal = selected ? selected.value : null;
+        const isRight = userVal === q.jawaban;
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) pgCorrect++;
+
+        const card = document.getElementById(`card-pg-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        // Highlight opsi
+        Object.keys(q.opsi).forEach(key => {
+          const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+          lbl.classList.remove("opt-correct", "opt-wrong");
+          if (key === q.jawaban) lbl.classList.add("opt-correct");
+          else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+        });
+
+        // Disable inputs
+        document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => el.disabled = true);
+
+        const exp = document.getElementById(`exp-pg-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: ${userVal || "Kosong"})`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Evaluasi Isian
+      QUIZ_DATA.isian.forEach(q => {
+        const inputEl = document.getElementById(`input-isian-${q.no}`);
+        const userRaw = inputEl.value;
+        const userNorm = normalizeText(userRaw);
+        const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
+        const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) isianCorrect++;
+
+        inputEl.disabled = true;
+        const card = document.getElementById(`card-isian-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        const exp = document.getElementById(`exp-isian-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: "${userRaw || "Kosong"}")`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Tampilkan Kunci & Rubrik Uraian
+      (QUIZ_DATA.uraian || []).forEach(q => {
+        const inputEl = document.getElementById(`input-uraian-${q.no}`);
+        inputEl.disabled = true;
+
+        if (!wasSubmitted) {
+          let scoreButtons = "";
+          for (let s = 0; s <= q.skor_maksimal; s++) {
+            scoreButtons += `<button type="button" class="btn-outline" style="padding:4px 10px;" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
+          }
+
+          const exp = document.getElementById(`exp-uraian-${q.no}`);
+          exp.innerHTML = `
+            <div><strong>Jawaban Ideal:</strong> ${q.jawaban_ideal}</div>
+            <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${q.pembahasan}</div>
+            <div class="essay-self-score">
+              <span><strong>Nilai Mandiri (0–${q.skor_maksimal}):</strong></span>
+              ${scoreButtons}
+            </div>
+          `;
+          exp.classList.add("visible");
+        }
+      });
+
+      isSubmitted = true;
+      updateScoreBoard(pgCorrect, isianCorrect, kisiStats);
+      document.getElementById("result-panel").classList.add("visible");
+      if (!wasSubmitted) {
+        document.getElementById("result-panel").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    window.setEssayScore = function(no, val, btnEl) {
+      essayScores[no] = val;
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll("button").forEach(b => {
+        b.style.background = "#fff";
+        b.style.color = "var(--text)";
+      });
+      btnEl.style.background = "var(--primary)";
+      btnEl.style.color = "#fff";
+
+      checkAnswers();
+    };
+
+    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats) {
+      const totalPG = QUIZ_DATA.pilihan_ganda.length;
+      const totalIsian = QUIZ_DATA.isian.length;
+      const uraianList = QUIZ_DATA.uraian || [];
+
+      const maxPoints = (totalPG * 1) + (totalIsian * 2) + uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const earnedEssay = Object.values(essayScores).reduce((a, b) => a + b, 0);
+      const earnedPoints = (pgCorrect * 1) + (isianCorrect * 2) + earnedEssay;
+      const finalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
+
+      document.getElementById("final-score").textContent = finalScore;
+      let predicate = "Perlu Belajar Lagi — Baca kembali ringkasan materi dan pembahasan di atas.";
+      if (finalScore >= 85) predicate = "Sangat Baik! Penguasaan materi sudah matang.";
+      else if (finalScore >= 70) predicate = "Baik! Tingkatkan lagi ketelitian pada bagian yang keliru.";
+      document.getElementById("score-predicate").textContent = predicate;
+
+      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      document.getElementById("score-breakdown").innerHTML = `
+        <div class="stat-box"><span>Pilihan Ganda</span><strong>${pgCorrect} / ${totalPG}</strong></div>
+        <div class="stat-box"><span>Isian Singkat</span><strong>${isianCorrect} / ${totalIsian}</strong></div>
+        ${uraianList.length > 0 ? `<div class="stat-box"><span>Poin Uraian (Mandiri)</span><strong>${earnedEssay} / ${maxEssay}</strong></div>` : ""}
+      `;
+
+      document.getElementById("rekap-kisi-tbody").innerHTML = Object.values(kisiStats).map(st => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong>${pct}%</strong></td></tr>`;
+      }).join("");
+    }
+
+    function bindEvents() {
+      document.getElementById("btn-toggle-materi").addEventListener("click", () => {
+        document.getElementById("panel-materi").classList.toggle("open");
+      });
+      document.getElementById("btn-toggle-kisi").addEventListener("click", () => {
+        document.getElementById("panel-kisi").classList.toggle("open");
+      });
+      document.getElementById("btn-submit").addEventListener("click", checkAnswers);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        isSubmitted = false;
+        document.getElementById("result-panel").classList.remove("visible");
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

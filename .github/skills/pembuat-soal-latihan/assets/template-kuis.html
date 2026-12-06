@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Interaktif</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px 16px 60px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-card h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    button {
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+
+    .collapsible-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .collapsible-panel.open { display: block; }
+    .collapsible-panel h2 { margin-top: 0; font-size: 1.25rem; color: var(--primary-dark); }
+    .bab-box {
+      border-left: 3px solid var(--primary);
+      padding-left: 14px;
+      margin-bottom: 18px;
+    }
+    .bab-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
+    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-badge {
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .q-text { font-weight: 500; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+    .option-label.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      font-size: 0.93rem;
+    }
+    .explanation-box.visible { display: block; }
+    .status-tag {
+      display: inline-block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .status-tag.ok { color: var(--success-border); }
+    .status-tag.no { color: var(--error-border); }
+
+    .essay-self-score {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 28px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+    .result-panel.visible { display: block; }
+    .score-hero {
+      text-align: center;
+      padding: 16px;
+      background: var(--info-bg);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-card">
+      <h1 id="quiz-title">Latihan Soal Ujian</h1>
+      <div class="meta-grid" id="quiz-meta"></div>
+      <div class="toolbar">
+        <button type="button" class="btn-outline" id="btn-toggle-materi">📖 Buka Ringkasan Materi</button>
+        <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
+      </div>
+    </div>
+
+    <!-- Panel Ringkasan Materi -->
+    <div class="collapsible-panel" id="panel-materi">
+      <h2>Ringkasan Materi Belajar</h2>
+      <div id="materi-content"></div>
+    </div>
+
+    <!-- Panel Kisi-Kisi -->
+    <div class="collapsible-panel" id="panel-kisi">
+      <h2>Pemetaan Kisi-Kisi Ujian</h2>
+      <table>
+        <thead>
+          <tr><th>No</th><th>Indikator Kisi-Kisi</th><th>Bab Rujukan</th></tr>
+        </thead>
+        <tbody id="kisi-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Form Soal -->
+    <form id="quiz-form">
+      <div id="section-pg"></div>
+      <div id="section-isian"></div>
+      <div id="section-uraian"></div>
+
+      <div class="action-footer">
+        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Periksa Jawaban & Hitung Skor</button>
+        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Ulangi Latihan</button>
+      </div>
+    </form>
+
+    <!-- Panel Hasil & Skor -->
+    <div class="result-panel" id="result-panel">
+      <div class="score-hero">
+        <div>Skor Total Akhir</div>
+        <div class="score-number" id="final-score">0</div>
+        <div id="score-predicate" style="font-weight:600; margin-top:4px;"></div>
+      </div>
+
+      <div class="score-breakdown" id="score-breakdown"></div>
+
+      <h3>Rekap Penguasaan per Indikator Kisi-Kisi</h3>
+      <table>
+        <thead>
+          <tr><th>Indikator</th><th>Benar / Total (Objektif)</th><th>Penguasaan</th></tr>
+        </thead>
+        <tbody id="rekap-kisi-tbody"></tbody>
+      </table>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:14px;">
+        💡 Gulir ke atas untuk membaca pembahasan lengkap yang telah terbuka di bawah setiap nomor soal.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GANTI OBJEK QUIZ_DATA DI BAWAH INI DENGAN HASIL GENERATE DARI KISI-KISI
+    // =========================================================================
+    const QUIZ_DATA = {
+      judul: "Latihan Soal PAI & Budi Pekerti Kelas 6 Semester 1",
+      jenjang: "SD Kelas VI",
+      mapel: "Pendidikan Agama Islam dan Budi Pekerti",
+      rujukan: "Buku PAI Kelas VI Kurikulum Merdeka Revisi (Moh. Masrun S., dkk. - Erlangga)",
+      kisi_kisi: [
+        { no: 1, indikator: "Mengetahui arti akhlak kepada sesama", bab: "Bab 3: Hidup Damai dengan Saling Memaafkan" }
+      ],
+      materi: [
+        {
+          bab: "Bab 3: Hidup Damai dengan Saling Memaafkan",
+          poin: [
+            "Akhlak kepada sesama adalah perilaku terpuji dalam hubungan antarmanusia untuk menciptakan kedamaian.",
+            "Memberi maaf adalah sikap berlapang dada menghapus amarah dan dendam atas kesalahan orang lain."
+          ]
+        }
+      ],
+      pilihan_ganda: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Perilaku terpuji yang dilakukan dalam hubungan antarmanusia untuk menciptakan kedamaian disebut akhlak kepada ....",
+          opsi: {
+            A: "Allah Swt.",
+            B: "diri sendiri",
+            C: "sesama manusia",
+            D: "lingkungan alam"
+          },
+          jawaban: "C",
+          pembahasan: "Akhlak kepada sesama manusia mencakup sikap santun, saling menghormati, tolong-menolong, serta meminta dan memberi maaf."
+        }
+      ],
+      isian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Meminta maaf dan memberi maaf merupakan contoh akhlak terpuji kepada ....",
+          kunci_utama: "sesama manusia",
+          kunci_alternatif: ["sesama", "sesama manusia", "manusia"],
+          pembahasan: "Saling memaafkan mengatur hubungan baik antarmanusia sehingga termasuk akhlak kepada sesama."
+        }
+      ],
+      uraian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Jelaskan perbedaan antara sikap meminta maaf dan memberi maaf!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Meminta maaf adalah mengakui kesalahan dengan tulus dan berjanji tidak mengulanginya, sedangkan memberi maaf adalah sikap berlapang dada menghapus amarah dan dendam atas kesalahan orang lain.",
+          pembahasan: "Skor 4 jika menjelaskan kedua pengertian secara tepat; Skor 2 jika hanya menjelaskan salah satu dengan benar."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // LOGIKA RENDER & PENILAIAN OTOMATIS (JANGAN UBAH KECUALI DIPERLUKAN)
+    // =========================================================================
+    let isSubmitted = false;
+    const essayScores = {};
+
+    function init() {
+      document.title = QUIZ_DATA.judul;
+      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
+      document.getElementById("quiz-meta").innerHTML = `
+        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
+        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
+        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
+      `;
+
+      // Render Materi
+      document.getElementById("materi-content").innerHTML = QUIZ_DATA.materi.map(m => `
+        <div class="bab-box">
+          <h3>${m.bab}</h3>
+          <ul>${m.poin.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+
+      // Render Kisi-kisi
+      document.getElementById("kisi-tbody").innerHTML = QUIZ_DATA.kisi_kisi.map(k => `
+        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
+      `).join("");
+
+      renderQuestions();
+      bindEvents();
+    }
+
+    function renderQuestions() {
+      // 1. Pilihan Ganda
+      const pgContainer = document.getElementById("section-pg");
+      if (QUIZ_DATA.pilihan_ganda.length > 0) {
+        pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
+          QUIZ_DATA.pilihan_ganda.map(q => {
+            const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
+              <label class="option-label" id="pg-${q.no}-lbl-${key}">
+                <input type="radio" name="pg-${q.no}" value="${key}" />
+                <span><strong>${key}.</strong> ${val}</span>
+              </label>
+            `).join("");
+
+            return `
+              <div class="question-card" id="card-pg-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal PG #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="explanation-box" id="exp-pg-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 2. Isian Singkat
+      const isianContainer = document.getElementById("section-isian");
+      if (QUIZ_DATA.isian.length > 0) {
+        isianContainer.innerHTML = `<h2 class="section-title">Bagian B: Isian Singkat</h2>` +
+          QUIZ_DATA.isian.map(q => `
+            <div class="question-card" id="card-isian-${q.no}">
+              <div class="q-header">
+                <span class="q-num">Soal Isian #${q.no}</span>
+                <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+              </div>
+              <div class="q-text">${q.pertanyaan}</div>
+              <input type="text" id="input-isian-${q.no}" placeholder="Ketik jawaban singkat di sini..." autocomplete="off" />
+              <div class="explanation-box" id="exp-isian-${q.no}"></div>
+            </div>
+          `).join("");
+      }
+
+      // 3. Uraian
+      const uraianContainer = document.getElementById("section-uraian");
+      if (QUIZ_DATA.uraian && QUIZ_DATA.uraian.length > 0) {
+        uraianContainer.innerHTML = `<h2 class="section-title">Bagian C: Uraian (Essay)</h2>` +
+          QUIZ_DATA.uraian.map(q => {
+            essayScores[q.no] = 0;
+            return `
+              <div class="question-card" id="card-uraian-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal Uraian #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..."></textarea>
+                <div class="explanation-box" id="exp-uraian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+    }
+
+    function normalizeText(str) {
+      return (str || "").toLowerCase().trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkAnswers() {
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      const kisiStats = {};
+      QUIZ_DATA.kisi_kisi.forEach(k => { kisiStats[k.no] = { total: 0, correct: 0, indikator: k.indikator }; });
+
+      // Evaluasi PG
+      QUIZ_DATA.pilihan_ganda.forEach(q => {
+        const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
+        const userVal = selected ? selected.value : null;
+        const isRight = userVal === q.jawaban;
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) pgCorrect++;
+
+        const card = document.getElementById(`card-pg-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        // Highlight opsi
+        Object.keys(q.opsi).forEach(key => {
+          const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+          lbl.classList.remove("opt-correct", "opt-wrong");
+          if (key === q.jawaban) lbl.classList.add("opt-correct");
+          else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+        });
+
+        // Disable inputs
+        document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => el.disabled = true);
+
+        const exp = document.getElementById(`exp-pg-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: ${userVal || "Kosong"})`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Evaluasi Isian
+      QUIZ_DATA.isian.forEach(q => {
+        const inputEl = document.getElementById(`input-isian-${q.no}`);
+        const userRaw = inputEl.value;
+        const userNorm = normalizeText(userRaw);
+        const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
+        const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) isianCorrect++;
+
+        inputEl.disabled = true;
+        const card = document.getElementById(`card-isian-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        const exp = document.getElementById(`exp-isian-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: "${userRaw || "Kosong"}")`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Tampilkan Kunci & Rubrik Uraian
+      (QUIZ_DATA.uraian || []).forEach(q => {
+        const inputEl = document.getElementById(`input-uraian-${q.no}`);
+        inputEl.disabled = true;
+
+        let scoreButtons = "";
+        for (let s = 0; s <= q.skor_maksimal; s++) {
+          scoreButtons += `<button type="button" class="btn-outline" style="padding:4px 10px;" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
+        }
+
+        const exp = document.getElementById(`exp-uraian-${q.no}`);
+        exp.innerHTML = `
+          <div><strong>Jawaban Ideal:</strong> ${q.jawaban_ideal}</div>
+          <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${q.pembahasan}</div>
+          <div class="essay-self-score">
+            <span><strong>Nilai Mandiri (0–${q.skor_maksimal}):</strong></span>
+            ${scoreButtons}
+          </div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      isSubmitted = true;
+      updateScoreBoard(pgCorrect, isianCorrect, kisiStats);
+      document.getElementById("result-panel").classList.add("visible");
+      document.getElementById("result-panel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.setEssayScore = function(no, val, btnEl) {
+      essayScores[no] = val;
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll("button").forEach(b => {
+        b.style.background = "#fff";
+        b.style.color = "var(--text)";
+      });
+      btnEl.style.background = "var(--primary)";
+      btnEl.style.color = "#fff";
+
+      // Hitung ulang skor total
+      document.getElementById("btn-submit").click();
+    };
+
+    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats) {
+      const totalPG = QUIZ_DATA.pilihan_ganda.length;
+      const totalIsian = QUIZ_DATA.isian.length;
+      const uraianList = QUIZ_DATA.uraian || [];
+
+      // Bobot poin: PG = 1 poin, Isian = 2 poin, Uraian = sesuai skor_maksimal
+      const maxPoints = (totalPG * 1) + (totalIsian * 2) + uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const earnedEssay = Object.values(essayScores).reduce((a, b) => a + b, 0);
+      const earnedPoints = (pgCorrect * 1) + (isianCorrect * 2) + earnedEssay;
+      const finalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
+
+      document.getElementById("final-score").textContent = finalScore;
+      let predicate = "Perlu Belajar Lagi — Baca kembali ringkasan materi dan pembahasan di atas.";
+      if (finalScore >= 85) predicate = "Sangat Baik! Penguasaan materi sudah matang.";
+      else if (finalScore >= 70) predicate = "Baik! Tingkatkan lagi ketelitian pada bagian yang keliru.";
+      document.getElementById("score-predicate").textContent = predicate;
+
+      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      document.getElementById("score-breakdown").innerHTML = `
+        <div class="stat-box"><span>Pilihan Ganda</span><strong>${pgCorrect} / ${totalPG}</strong></div>
+        <div class="stat-box"><span>Isian Singkat</span><strong>${isianCorrect} / ${totalIsian}</strong></div>
+        ${uraianList.length > 0 ? `<div class="stat-box"><span>Poin Uraian (Mandiri)</span><strong>${earnedEssay} / ${maxEssay}</strong></div>` : ""}
+      `;
+
+      document.getElementById("rekap-kisi-tbody").innerHTML = Object.values(kisiStats).map(st => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong>${pct}%</strong></td></tr>`;
+      }).join("");
+    }
+
+    function bindEvents() {
+      document.getElementById("btn-toggle-materi").addEventListener("click", () => {
+        document.getElementById("panel-materi").classList.toggle("open");
+      });
+      document.getElementById("btn-toggle-kisi").addEventListener("click", () => {
+        document.getElementById("panel-kisi").classList.toggle("open");
+      });
+      document.getElementById("btn-submit").addEventListener("click", checkAnswers);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        isSubmitted = false;
+        document.getElementById("result-panel").classList.remove("visible");
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

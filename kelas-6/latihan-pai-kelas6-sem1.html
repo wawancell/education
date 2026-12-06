@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Interaktif PAI & Budi Pekerti Kelas 6 Semester 1</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px 16px 60px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-card h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    button {
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+
+    .collapsible-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .collapsible-panel.open { display: block; }
+    .collapsible-panel h2 { margin-top: 0; font-size: 1.25rem; color: var(--primary-dark); }
+    .bab-box {
+      border-left: 3px solid var(--primary);
+      padding-left: 14px;
+      margin-bottom: 18px;
+    }
+    .bab-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
+    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-badge {
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .q-text { font-weight: 500; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+    .option-label.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      font-size: 0.93rem;
+    }
+    .explanation-box.visible { display: block; }
+    .status-tag {
+      display: inline-block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .status-tag.ok { color: var(--success-border); }
+    .status-tag.no { color: var(--error-border); }
+
+    .essay-self-score {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 28px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+    .result-panel.visible { display: block; }
+    .score-hero {
+      text-align: center;
+      padding: 16px;
+      background: var(--info-bg);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-card">
+      <h1 id="quiz-title">Latihan Soal Ujian</h1>
+      <div class="meta-grid" id="quiz-meta"></div>
+      <div class="toolbar">
+        <button type="button" class="btn-outline" id="btn-toggle-materi">📖 Buka Ringkasan Materi</button>
+        <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
+      </div>
+    </div>
+
+    <!-- Panel Ringkasan Materi -->
+    <div class="collapsible-panel" id="panel-materi">
+      <h2>Ringkasan Materi Belajar</h2>
+      <div id="materi-content"></div>
+    </div>
+
+    <!-- Panel Kisi-Kisi -->
+    <div class="collapsible-panel" id="panel-kisi">
+      <h2>Pemetaan Kisi-Kisi Ujian</h2>
+      <table>
+        <thead>
+          <tr><th>No</th><th>Indikator Kisi-Kisi</th><th>Bab Rujukan</th></tr>
+        </thead>
+        <tbody id="kisi-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Form Soal -->
+    <form id="quiz-form">
+      <div id="section-pg"></div>
+      <div id="section-isian"></div>
+      <div id="section-uraian"></div>
+
+      <div class="action-footer">
+        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Periksa Jawaban & Hitung Skor</button>
+        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Ulangi Latihan</button>
+      </div>
+    </form>
+
+    <!-- Panel Hasil & Skor -->
+    <div class="result-panel" id="result-panel">
+      <div class="score-hero">
+        <div>Skor Total Akhir</div>
+        <div class="score-number" id="final-score">0</div>
+        <div id="score-predicate" style="font-weight:600; margin-top:4px;"></div>
+      </div>
+
+      <div class="score-breakdown" id="score-breakdown"></div>
+
+      <h3>Rekap Penguasaan per Indikator Kisi-Kisi</h3>
+      <table>
+        <thead>
+          <tr><th>Indikator</th><th>Benar / Total (Objektif)</th><th>Penguasaan</th></tr>
+        </thead>
+        <tbody id="rekap-kisi-tbody"></tbody>
+      </table>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:14px;">
+        💡 Gulir ke atas untuk membaca pembahasan lengkap yang telah terbuka di bawah setiap nomor soal.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const QUIZ_DATA = {
+      judul: "Latihan Soal PAI & Budi Pekerti Kelas 6 Semester 1",
+      jenjang: "SD Kelas VI (Kurikulum Merdeka Revisi)",
+      mapel: "Pendidikan Agama Islam dan Budi Pekerti — Semester 1",
+      rujukan: "Pendidikan Agama Islam dan Budi Pekerti untuk Kelas VI SD (Kurikulum Merdeka Revisi), Moh. Masrun S., dkk. — Penerbit Erlangga",
+      kisi_kisi: [
+        {
+          no: 1,
+          indikator: "Murid dapat mengetahui arti akhlak kepada sesama",
+          bab: "Bab 3: Akhlak Mulia kepada Sesama (Pengertian Akhlak kepada Sesama)"
+        },
+        {
+          no: 2,
+          indikator: "Murid dapat menerapkan sikap akhlak terpuji dalam kehidupan sehari-hari",
+          bab: "Bab 3: Akhlak Mulia kepada Sesama (Saling Memaafkan, Berbaik Sangka, dan Tolong-Menolong)"
+        },
+        {
+          no: 3,
+          indikator: "Murid dapat menjaga kerukunan beragama dengan bersikap toleransi",
+          bab: "Bab 3: Akhlak Mulia kepada Sesama (Toleransi / Tasamuh dan Kerukunan Umat Beragama)"
+        },
+        {
+          no: 4,
+          indikator: "Murid dapat mengetahui arti Al Khulafa Al Rasyidin",
+          bab: "Bab 5: Keteladanan dan Jasa Al-Khulafa Al-Rasyidin (Pengertian & Para Tokoh)"
+        },
+        {
+          no: 5,
+          indikator: "Murid dapat meneladani pengorbanan dari Al Khulafa Al Rasyidin",
+          bab: "Bab 5: Keteladanan dan Jasa Al-Khulafa Al-Rasyidin (Pengorbanan Para Khalifah)"
+        },
+        {
+          no: 6,
+          indikator: "Murid dapat memahami jasa-jasa dari para Al Khulafa Al Rasyidin",
+          bab: "Bab 5: Keteladanan dan Jasa Al-Khulafa Al-Rasyidin (Jasa-Jasa bagi Umat dan Dunia)"
+        }
+      ],
+      materi: [
+        {
+          bab: "Bab 3: Akhlak Mulia kepada Sesama (Arti, Penerapan, dan Toleransi)",
+          poin: [
+            "<strong>Arti Akhlak kepada Sesama:</strong> Kata akhlak berasal dari bahasa Arab <em>khuluq</em> yang berarti budi pekerti, perangai, atau tingkah laku. <strong>Akhlak kepada sesama</strong> adalah sikap dan perilaku terpuji dalam pergaulan antarmanusia untuk menciptakan kedamaian, kasih sayang, dan keharmonisan.",
+            "<strong>Contoh Akhlak Terpuji Sehari-hari:</strong> (1) <em>Meminta maaf</em> dengan tulus saat berbuat salah dan berjanji tidak mengulanginya; (2) <em>Memberi maaf</em> dengan lapang dada tanpa menyimpan dendam; (3) <em>Berbaik sangka (husnuzan)</em> dan tidak mudah menuduh tanpa bukti; (4) <em>Tolong-menolong dan empati</em> kepada teman maupun tetangga yang kesulitan.",
+            "<strong>Toleransi (Tasamuh) & Kerukunan Beragama:</strong> Toleransi adalah sikap lapang dada, menghargai, dan menghormati perbedaan (agama, suku, budaya, dan pendapat) tanpa memaksakan kehendak.",
+            "<strong>Dalil & Batasan Toleransi:</strong> Allah Swt. berfirman dalam <strong>Q.S. Al-Kafirun ayat 6</strong>: <em>‘Lakum dinukum wa liya din’</em> (Bagimu agamamu, dan bagiku agamaku). Artinya, umat Islam wajib menghormati hak beribadah pemeluk agama lain dan bekerja sama dalam urusan sosial kemasyarakatan, tetapi <strong>tidak mencampuradukkan akidah dan tata cara ibadah</strong>."
+          ]
+        },
+        {
+          bab: "Bab 5: Al-Khulafa Al-Rasyidin (Pengertian, Pengorbanan, dan Jasa-Jasa)",
+          poin: [
+            "<strong>Arti Al-Khulafa Al-Rasyidin:</strong> Secara bahasa berasal dari kata <em>khulafa</em> (jamak dari <em>khalifah</em> = pengganti/pemimpin) dan <em>ar-rasyidin</em> (yang mendapat petunjuk). Secara istilah, <strong>Al-Khulafa Al-Rasyidin</strong> adalah empat sahabat mulia yang memimpin umat Islam setelah wafatnya Nabi Muhammad saw. dan selalu berpegang teguh pada ajaran Al-Qur’an serta sunah Rasul.",
+            "<strong>Hafalan Cepat 4 Khalifah, Gelar, Pengorbanan, dan Jasa Utama:</strong><br/>1. <strong>Abu Bakar Ash-Shiddiq</strong> (<em>Ash-Shiddiq</em> = selalu membenarkan Rasul): Menginfakkan seluruh hartanya untuk Islam, membebaskan budak (seperti Bilal bin Rabah), menemani hijrah. <em>Jasa:</em> menumpas nabi palsu dan kaum murtad, memprakarsai pengumpulan ayat Al-Qur’an, serta menjaga keutuhan umat.<br/>2. <strong>Umar bin Khattab</strong> (<em>Al-Faruq</em> = pembeda benar dan salah): Berani membela dakwah secara terbuka dan rela meronda malam demi melihat kondisi rakyatnya. <em>Jasa:</em> menetapkan kalender Hijriah, membentuk lembaga pemerintahan (Baitul Mal dan peradilan), serta memperluas wilayah Islam.<br/>3. <strong>Utsman bin Affan</strong> (<em>Dzun Nurain</em> = pemilik dua cahaya): Membeli sumur Raumah untuk kebutuhan air warga dan menyumbang sangat besar untuk pasukan Perang Tabuk. <em>Jasa:</em> membukukan dan menyeragamkan mushaf Al-Qur’an (<em>Mushaf Utsmani</em>) serta membangun armada laut Islam.<br/>4. <strong>Ali bin Abi Thalib</strong> (<em>Karramallahu Wajhah</em> / <em>Babul Ilmi</em>): Rela menggantikan tidur di tempat tidur Nabi saw. pada malam hijrah yang berbahaya. <em>Jasa:</em> memajukan ilmu pengetahuan dan tata bahasa Arab (ilmu nahwu bersama Abu al-Aswad ad-Du’ali) serta menegakkan keadilan pemerintahan."
+          ]
+        }
+      ],
+      pilihan_ganda: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Perilaku terpuji yang dilakukan dalam hubungan pergaulan antarmanusia untuk menciptakan kedamaian, kerukunan, dan kasih sayang disebut ....",
+          opsi: {
+            A: "akhlak kepada Allah Swt.",
+            B: "akhlak kepada diri sendiri",
+            C: "akhlak kepada sesama manusia",
+            D: "akhlak kepada makhluk gaib"
+          },
+          jawaban: "C",
+          pembahasan: "Akhlak kepada sesama manusia adalah sikap dan perilaku mulia yang ditunjukkan saat berinteraksi dengan orang lain, seperti berbicara santun, saling memaafkan, menolong, dan menghargai sesama."
+        },
+        {
+          no: 2,
+          indikator: 1,
+          pertanyaan: "Kata akhlak berasal dari bahasa Arab ‘khuluq’. Berikut ini yang merupakan makna kata tersebut beserta contoh cakupannya terhadap sesama adalah ....",
+          opsi: {
+            A: "harta benda yang diinfakkan di masjid",
+            B: "budi pekerti dan tingkah laku, seperti bersikap santun serta saling memaafkan",
+            C: "ilmu pengetahuan tentang sejarah para nabi terdahulu",
+            D: "tata cara melaksanakan salat lima waktu dengan khusyuk"
+          },
+          jawaban: "B",
+          pembahasan: "Secara bahasa, ‘khuluq’ berarti budi pekerti, perangai, atau tingkah laku. Dalam hubungan antarsesama, wujudnya antara lain berkata santun, jujur, peduli, serta mau meminta dan memberi maaf."
+        },
+        {
+          no: 3,
+          indikator: 2,
+          pertanyaan: "Saat bermain bola di halaman sekolah, Dafa tidak sengaja menjatuhkan tas milik Arif hingga bukunya kotor. Sikap akhlak terpuji yang seharusnya segera dilakukan Dafa adalah ....",
+          opsi: {
+            A: "segera berlari pulang agar tidak dimarahi Arif",
+            B: "mengakui kesalahan, meminta maaf dengan tulus, dan membantu membersihkan buku Arif",
+            C: "menyalahkan teman lain yang berada di dekatnya",
+            D: "diam saja sambil menunggu Arif melupakan kejadian itu"
+          },
+          jawaban: "B",
+          pembahasan: "Penerapan akhlak terpuji ketika melakukan kesalahan adalah berani mengakuinya, meminta maaf dengan tulus, bertanggung jawab membantu memperbaiki dampak kesalahannya, dan berjanji lebih berhati-hati."
+        },
+        {
+          no: 4,
+          indikator: 2,
+          pertanyaan: "Ketika mendengar kabar bahwa rumah tetangganya mengalami musibah kebanjiran, sikap yang mencerminkan akhlak terpuji empati dan tolong-menolong adalah ....",
+          opsi: {
+            A: "membicarakan kekurangan tetangga tersebut bersama teman",
+            B: "merekam kejadian tersebut lalu mengunggahnya untuk bercanda",
+            C: "mendoakan dan ikut menyalurkan bantuan sesuai kemampuan dengan ikhlas",
+            D: "menutup pintu rumah rapat-rapat agar tidak dimintai bantuan"
+          },
+          jawaban: "C",
+          pembahasan: "Islam mengajarkan kepedulian dan tolong-menolong dalam kebaikan. Mendoakan dan membantu tetangga yang tertimpa musibah adalah penerapan nyata akhlak terpuji dalam kehidupan sehari-hari."
+        },
+        {
+          no: 5,
+          indikator: 2,
+          pertanyaan: "Kemarin Nadira sempat tersinggung karena ucapan Tari. Hari ini, saat ulangan berlangsung, pensil Tari patah dan ia terlihat panik karena tidak membawa cadangan, padahal Nadira membawa dua pensil. Sikap terbaik yang menunjukkan akhlak mulia Nadira adalah ....",
+          opsi: {
+            A: "meminjamkan satu pensil kepada Tari dengan lapang dada karena telah memaafkannya",
+            B: "membiarkan Tari panik agar ia merasakan balasan atas ucapannya kemarin",
+            C: "meminjamkan pensil hanya jika Tari berjanji memberi hadiah setelah ujian",
+            D: "mengadu kepada guru bahwa Tari tidak siap mengikuti ulangan"
+          },
+          jawaban: "A",
+          pembahasan: "Memberi maaf berarti menghapus amarah dan dendam dari hati, lalu tetap berbuat baik kepada orang yang pernah menyakiti kita. Meminjamkan pensil tanpa pamrih adalah penerapan akhlak mulia tingkat tinggi."
+        },
+        {
+          no: 6,
+          indikator: 3,
+          pertanyaan: "Dalam Islam, sikap berlapang dada, menghormati, dan menghargai perbedaan agama, suku, maupun pendapat disebut ....",
+          opsi: {
+            A: "takabur",
+            B: "tasamuh",
+            C: "tawaduk",
+            D: "istiqamah"
+          },
+          jawaban: "B",
+          pembahasan: "Tasamuh adalah istilah bahasa Arab untuk toleransi, yaitu sikap saling menghargai dan berlapang dada terhadap perbedaan. Takabur artinya sombong, tawaduk artinya rendah hati, dan istiqamah artinya teguh pendirian."
+        },
+        {
+          no: 7,
+          indikator: 3,
+          pertanyaan: "Di lingkungan tempat tinggal Salma terdapat warga yang berbeda agama. Pada hari Minggu pagi, warga tersebut sedang melaksanakan ibadah dengan tenang. Sikap toleransi yang tepat dilakukan Salma adalah ....",
+          opsi: {
+            A: "menyalakan musik dengan suara sangat keras di depan rumah ibadah mereka",
+            B: "ikut masuk dan mengikuti tata cara ibadah mereka agar terlihat rukun",
+            C: "menjaga ketenangan lingkungan agar mereka dapat beribadah dengan nyaman",
+            D: "menjauhi tetangga tersebut dan melarang adiknya berteman dengan mereka"
+          },
+          jawaban: "C",
+          pembahasan: "Menjaga ketenangan saat pemeluk agama lain beribadah merupakan bentuk toleransi yang nyata. Umat Islam tidak ikut menjalankan ritual ibadah agama lain, namun wajib menghormati hak mereka untuk beribadah dengan aman."
+        },
+        {
+          no: 8,
+          indikator: 3,
+          pertanyaan: "Perhatikan penggalan arti Q.S. Al-Kafirun ayat 6: ‘Untukmu agamamu, dan untukku agamaku.’ Makna penerapan ayat tersebut dalam kehidupan bermasyarakat di Indonesia yang tepat adalah ....",
+          opsi: {
+            A: "umat Islam tidak perlu berteman dengan pemeluk agama lain sama sekali",
+            B: "setiap umat beragama bebas menjalankan ibadah sesuai keyakinannya tanpa saling memaksa atau mencampuradukkan ibadah",
+            C: "semua tata cara ibadah berbagai agama boleh digabungkan agar lebih cepat rukun",
+            D: "kegiatan kerja bakti membersihkan lingkungan hanya boleh diikuti warga seagama"
+          },
+          jawaban: "B",
+          pembahasan: "Q.S. Al-Kafirun ayat 6 menegaskan batas toleransi: dalam urusan akidah dan ibadah, masing-masing berpegang pada agamanya tanpa pemaksaan dan tanpa pencampuradukan, sedangkan dalam urusan sosial seperti kerja bakti tetap rukun bekerja sama."
+        },
+        {
+          no: 9,
+          indikator: 4,
+          pertanyaan: "Secara bahasa, istilah ‘Al-Khulafa Al-Rasyidin’ memiliki arti ....",
+          opsi: {
+            A: "para panglima perang yang paling kuat di Madinah",
+            B: "para pemimpin pengganti Rasulullah saw. yang mendapat petunjuk",
+            C: "para ulama ahli fikih pada masa dinasti modern",
+            D: "para pedagang dermawan dari kota Makkah"
+          },
+          jawaban: "B",
+          pembahasan: "Kata ‘Khulafa’ merupakan bentuk jamak dari ‘khalifah’ (pengganti/pemimpin), sedangkan ‘Ar-Rasyidin’ berarti orang-orang yang mendapat petunjuk dari Allah Swt. dalam kebenaran."
+        },
+        {
+          no: 10,
+          indikator: 4,
+          pertanyaan: "Urutan keempat sahabat Nabi Muhammad saw. yang termasuk Al-Khulafa Al-Rasyidin secara berurutan dari khalifah pertama hingga keempat adalah ....",
+          opsi: {
+            A: "Umar bin Khattab, Abu Bakar Ash-Shiddiq, Ali bin Abi Thalib, Utsman bin Affan",
+            B: "Abu Bakar Ash-Shiddiq, Utsman bin Affan, Umar bin Khattab, Ali bin Abi Thalib",
+            C: "Abu Bakar Ash-Shiddiq, Umar bin Khattab, Utsman bin Affan, Ali bin Abi Thalib",
+            D: "Utsman bin Affan, Abu Bakar Ash-Shiddiq, Umar bin Khattab, Ali bin Abi Thalib"
+          },
+          jawaban: "C",
+          pembahasan: "Empat Al-Khulafa Al-Rasyidin yang memimpin umat Islam secara berurutan setelah wafatnya Rasulullah saw. adalah: (1) Abu Bakar Ash-Shiddiq, (2) Umar bin Khattab, (3) Utsman bin Affan, dan (4) Ali bin Abi Thalib."
+        },
+        {
+          no: 11,
+          indikator: 5,
+          pertanyaan: "Pada malam peristiwa hijrah ke Madinah, rumah Rasulullah saw. dikepung kaum kafir Quraisy. Sahabat yang rela berkorban menggantikan tidur di tempat tidur Rasulullah saw. demi keselamatan beliau adalah ....",
+          opsi: {
+            A: "Ali bin Abi Thalib",
+            B: "Utsman bin Affan",
+            C: "Umar bin Khattab",
+            D: "Abu Bakar Ash-Shiddiq"
+          },
+          jawaban: "A",
+          pembahasan: "Ali bin Abi Thalib menunjukkan keberanian dan pengorbanan nyawa yang luar biasa dengan rela tidur di ranjang Rasulullah saw. mengenakan selimut beliau agar pengepung Quraisy mengira Nabi masih berada di dalam rumah."
+        },
+        {
+          no: 12,
+          indikator: 5,
+          pertanyaan: "Khalifah Utsman bin Affan rela membeli Sumur Raumah dengan harga mahal lalu mewakafkannya agar seluruh penduduk Madinah bisa minum secara gratis. Sebagai murid kelas 6, cara meneladani pengorbanan tersebut adalah ....",
+          opsi: {
+            A: "menyimpan seluruh uang saku dan menolak bersedekah",
+            B: "menyisihkan sebagian uang saku untuk berinfak dan berbagi bekal dengan teman yang membutuhkan",
+            C: "membeli banyak mainan mewah untuk dipamerkan di kelas",
+            D: "meminjamkan alat tulis kepada teman dengan syarat diberi imbalan"
+          },
+          jawaban: "B",
+          pembahasan: "Pengorbanan harta Utsman bin Affan mengajarkan kedermawanan dan kepedulian sosial. Pelajar dapat meneladaninya dengan ikhlas berinfak dan senang berbagi kepada teman yang kekurangan."
+        },
+        {
+          no: 13,
+          indikator: 6,
+          pertanyaan: "Pada masa awal kekhalifahan Abu Bakar Ash-Shiddiq, banyak penghafal Al-Qur’an gugur dalam peperangan. Jasa besar Abu Bakar Ash-Shiddiq atas usulan Umar bin Khattab dalam peristiwa tersebut adalah ....",
+          opsi: {
+            A: "menetapkan penanggalan kalender Hijriah",
+            B: "membangun armada kapal perang di Laut Tengah",
+            C: "mengumpulkan ayat-ayat Al-Qur’an yang masih tersebar menjadi satu kumpulan mushaf",
+            D: "menyusun buku ilmu tata bahasa Arab (ilmu nahwu)"
+          },
+          jawaban: "C",
+          pembahasan: "Khalifah Abu Bakar Ash-Shiddiq berjasa besar memprakarsai pengumpulan ayat-ayat Al-Qur’an (yang sebelumnya tertulis di pelepah kurma, kulit, dan batu) menjadi satu kumpulan yang dijaga oleh Zaid bin Tsabit."
+        },
+        {
+          no: 14,
+          indikator: 6,
+          pertanyaan: "Untuk memudahkan pencatatan waktu, surat-menyurat resmi, dan penentuan hari besar Islam, Khalifah Umar bin Khattab menetapkan sebuah jasa penting yang masih digunakan umat Islam hingga sekarang, yaitu ....",
+          opsi: {
+            A: "kalender Hijriah yang dimulai dari peristiwa hijrah Nabi saw.",
+            B: "kalender Masehi berdasarkan peredaran matahari",
+            C: "penyeragaman bacaan Mushaf Utsmani",
+            D: "pembangunan perpustakaan Baitul Hikmah di Baghdad"
+          },
+          jawaban: "A",
+          pembahasan: "Salah satu jasa monumental Khalifah Umar bin Khattab adalah menetapkan kalender Hijriah (tahun 1 H dihitung sejak peristiwa hijrah Rasulullah saw. dari Makkah ke Madinah), selain mendirikan Baitul Mal dan menata pemerintahan."
+        },
+        {
+          no: 15,
+          indikator: 6,
+          pertanyaan: "Perhatikan dua pernyataan berikut: (1) Memperbanyak dan menyeragamkan mushaf Al-Qur’an ke berbagai daerah agar tidak terjadi perbedaan bacaan; (2) Memerintahkan penyusunan kaidah bahasa Arab agar orang non-Arab tidak salah membaca Al-Qur’an. Kedua jasa tersebut secara berurutan dilakukan oleh Khalifah ....",
+          opsi: {
+            A: "Abu Bakar Ash-Shiddiq dan Umar bin Khattab",
+            B: "Umar bin Khattab dan Utsman bin Affan",
+            C: "Utsman bin Affan dan Ali bin Abi Thalib",
+            D: "Ali bin Abi Thalib dan Abu Bakar Ash-Shiddiq"
+          },
+          jawaban: "C",
+          pembahasan: "Khalifah Utsman bin Affan berjasa membukukan dan menyeragamkan mushaf Al-Qur’an (dikenal sebagai Mushaf Utsmani) dan mengirimkannya ke berbagai wilayah Islam. Sementara Khalifah Ali bin Abi Thalib berjasa mendorong pengembangan ilmu tata bahasa Arab (ilmu nahwu) bersama Abu al-Aswad ad-Du’ali."
+        }
+      ],
+      isian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Sikap sopan santun, jujur, saling menolong, dan memaafkan dalam pergaulan antarmanusia termasuk dalam akhlak kepada ....",
+          kunci_utama: "sesama manusia",
+          kunci_alternatif: ["sesama", "sesama manusia", "manusia", "orang lain"],
+          pembahasan: "Akhlak kepada sesama manusia mengatur hubungan baik antarsesama agar terjalin persaudaraan, kasih sayang, dan hidup damai."
+        },
+        {
+          no: 2,
+          indikator: 2,
+          pertanyaan: "Sikap selalu berpikir positif dan tidak menaruh curiga buruk kepada teman tanpa bukti yang jelas disebut berbaik sangka atau ....",
+          kunci_utama: "husnuzan",
+          kunci_alternatif: ["husnuzan", "husnudzon", "husnudzan", "husnudzdzan", "berbaik sangka", "prasangka baik"],
+          pembahasan: "Husnuzan artinya berbaik sangka. Lawannya adalah suuzan (berburuk sangka) yang harus dijauhi karena dapat merusak persahabatan."
+        },
+        {
+          no: 3,
+          indikator: 3,
+          pertanyaan: "Dalam ajaran Islam, sikap toleransi, tenggang rasa, dan berlapang dada menghargai perbedaan dikenal dengan istilah ....",
+          kunci_utama: "tasamuh",
+          kunci_alternatif: ["tasamuh", "tenggang rasa", "toleransi"],
+          pembahasan: "Tasamuh berarti bersikap lapang dada dan menghargai perbedaan pendapat, suku, maupun keyakinan orang lain demi terciptanya kerukunan."
+        },
+        {
+          no: 4,
+          indikator: 4,
+          pertanyaan: "Secara bahasa, Al-Khulafa Al-Rasyidin berarti para pemimpin atau khalifah pengganti Rasul yang mendapat ....",
+          kunci_utama: "petunjuk",
+          kunci_alternatif: ["petunjuk", "hidayah", "petunjuk allah", "petunjuk dari allah"],
+          pembahasan: "Al-Khulafa berarti para pemimpin/pengganti, sedangkan Ar-Rasyidin berarti yang mendapat petunjuk (lurus) dari Allah Swt."
+        },
+        {
+          no: 5,
+          indikator: 6,
+          pertanyaan: "Penetapan kalender Hijriah dan pembentukan lembaga keuangan negara (Baitul Mal) merupakan jasa besar pada masa kepemimpinan Khalifah ....",
+          kunci_utama: "umar bin khattab",
+          kunci_alternatif: ["umar", "umar bin khattab", "umar bin khaththab", "umar bin khathab", "umar bin khatab"],
+          pembahasan: "Khalifah Umar bin Khattab sangat berjasa menata administrasi negara, di antaranya menetapkan kalender Hijriah dan mendirikan Baitul Mal untuk kesejahteraan rakyat."
+        }
+      ],
+      uraian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Jelaskan apa yang dimaksud dengan akhlak kepada sesama manusia, dan sebutkan 3 contoh sikapnya!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Akhlak kepada sesama manusia adalah perilaku dan budi pekerti terpuji dalam hubungan antarmanusia untuk menciptakan kedamaian dan kerukunan. Contohnya: saling memaafkan, bertutur kata sopan, tolong-menolong, serta menghormati orang lain.",
+          pembahasan: "Skor 4: menjelaskan pengertian dengan tepat dan menyebutkan 3 contoh benar. Skor 3: pengertian tepat dan 2 contoh benar. Skor 2: hanya pengertian tepat atau hanya menyebutkan contoh. Skor 1: jawaban kurang tepat namun masih relevan."
+        },
+        {
+          no: 2,
+          indikator: 2,
+          pertanyaan: "Suatu hari temanmu tidak sengaja menjatuhkan kotak makanmu hingga isinya tumpah, lalu ia segera meminta maaf. Bagaimana sikap akhlak terpuji yang sebaiknya kamu lakukan? Jelaskan alasannya!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Saya akan memaafkannya dengan ikhlas dan lapang dada, tidak memarahinya, serta membersihkan tumpahan makanan bersama-sama. Alasannya karena kesalahan tersebut tidak disengaja, teman sudah meminta maaf, dan memberi maaf dapat menjaga persahabatan serta mendatangkan pahala dari Allah Swt.",
+          pembahasan: "Skor 4: menyebutkan tindakan memaafkan dengan tenang serta alasan yang jelas dan sesuai akhlak Islam. Skor 2–3: menyebutkan tindakan benar namun alasan kurang lengkap. Skor 1: jawaban singkat tanpa alasan."
+        },
+        {
+          no: 3,
+          indikator: 3,
+          pertanyaan: "Mengapa sikap toleransi sangat penting untuk menjaga kerukunan antarumat beragama, dan bagaimana batas toleransi dalam Islam menurut Q.S. Al-Kafirun ayat 6?",
+          skor_maksimal: 4,
+          jawaban_ideal: "Toleransi penting agar masyarakat yang berbeda agama dapat hidup rukun, damai, saling menghargai, dan terhindar dari perpecahan. Menurut Q.S. Al-Kafirun ayat 6 ('Bagimu agamamu, dan bagiku agamaku'), batas toleransi adalah tidak memaksakan agama dan tidak mencampuradukkan urusan akidah serta tata cara ibadah, namun tetap rukun dalam kehidupan sosial.",
+          pembahasan: "Skor 4: menjelaskan manfaat toleransi bagi kerukunan dan batasannya sesuai Q.S. Al-Kafirun ayat 6 dengan tepat. Skor 2–3: hanya menjelaskan salah satu bagian dengan tepat. Skor 1: jawaban kurang lengkap."
+        },
+        {
+          no: 4,
+          indikator: 5,
+          pertanyaan: "Sebutkan 2 contoh pengorbanan yang dilakukan oleh para Al-Khulafa Al-Rasyidin demi Islam, lalu jelaskan cara kamu meneladani pengorbanan tersebut dalam kehidupan sehari-hari!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Contoh pengorbanan: (1) Abu Bakar Ash-Shiddiq menginfakkan seluruh hartanya dan membebaskan budak yang tertindas; (2) Ali bin Abi Thalib rela menggantikan tidur di tempat tidur Nabi saw. saat malam hijrah yang berbahaya (atau Utsman bin Affan membeli sumur Raumah untuk warga). Cara meneladaninya: rajin bersedekah atau menyisihkan uang jajan untuk membantu teman yang kesusahan, serta berani membela kebenaran.",
+          pembahasan: "Skor 4: menyebutkan 2 contoh pengorbanan tokoh Al-Khulafa Al-Rasyidin dengan benar dan memberi contoh penerapannya sebagai pelajar. Skor 2–3: hanya 1 contoh pengorbanan atau penerapan kurang jelas. Skor 1: jawaban terlalu umum."
+        },
+        {
+          no: 5,
+          indikator: 6,
+          pertanyaan: "Sebutkan masing-masing satu jasa penting dari keempat Al-Khulafa Al-Rasyidin (Abu Bakar Ash-Shiddiq, Umar bin Khattab, Utsman bin Affan, dan Ali bin Abi Thalib)!",
+          skor_maksimal: 4,
+          jawaban_ideal: "1) Abu Bakar Ash-Shiddiq: mengumpulkan ayat-ayat Al-Qur'an menjadi satu kumpulan dan menumpas nabi palsu/orang murtad. 2) Umar bin Khattab: menetapkan kalender Hijriah dan membentuk Baitul Mal/lembaga pemerintahan. 3) Utsman bin Affan: membukukan serta menyeragamkan Mushaf Utsmani dan membangun armada laut. 4) Ali bin Abi Thalib: memajukan ilmu bahasa Arab (ilmu nahwu) dan menata keadilan pemerintahan.",
+          pembahasan: "Skor 4: menyebutkan jasa penting keempat khalifah dengan benar (1 poin untuk setiap khalifah yang tepat)."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // LOGIKA RENDER & PENILAIAN OTOMATIS
+    // =========================================================================
+    let isSubmitted = false;
+    const essayScores = {};
+
+    function init() {
+      document.title = QUIZ_DATA.judul;
+      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
+      document.getElementById("quiz-meta").innerHTML = `
+        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
+        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
+        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
+      `;
+
+      // Render Materi
+      document.getElementById("materi-content").innerHTML = QUIZ_DATA.materi.map(m => `
+        <div class="bab-box">
+          <h3>${m.bab}</h3>
+          <ul>${m.poin.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+
+      // Render Kisi-kisi
+      document.getElementById("kisi-tbody").innerHTML = QUIZ_DATA.kisi_kisi.map(k => `
+        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
+      `).join("");
+
+      renderQuestions();
+      bindEvents();
+    }
+
+    function renderQuestions() {
+      // 1. Pilihan Ganda
+      const pgContainer = document.getElementById("section-pg");
+      if (QUIZ_DATA.pilihan_ganda.length > 0) {
+        pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
+          QUIZ_DATA.pilihan_ganda.map(q => {
+            const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
+              <label class="option-label" id="pg-${q.no}-lbl-${key}">
+                <input type="radio" name="pg-${q.no}" value="${key}" />
+                <span><strong>${key}.</strong> ${val}</span>
+              </label>
+            `).join("");
+
+            return `
+              <div class="question-card" id="card-pg-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal PG #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="explanation-box" id="exp-pg-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 2. Isian Singkat
+      const isianContainer = document.getElementById("section-isian");
+      if (QUIZ_DATA.isian.length > 0) {
+        isianContainer.innerHTML = `<h2 class="section-title">Bagian B: Isian Singkat</h2>` +
+          QUIZ_DATA.isian.map(q => `
+            <div class="question-card" id="card-isian-${q.no}">
+              <div class="q-header">
+                <span class="q-num">Soal Isian #${q.no}</span>
+                <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+              </div>
+              <div class="q-text">${q.pertanyaan}</div>
+              <input type="text" id="input-isian-${q.no}" placeholder="Ketik jawaban singkat di sini..." autocomplete="off" />
+              <div class="explanation-box" id="exp-isian-${q.no}"></div>
+            </div>
+          `).join("");
+      }
+
+      // 3. Uraian
+      const uraianContainer = document.getElementById("section-uraian");
+      if (QUIZ_DATA.uraian && QUIZ_DATA.uraian.length > 0) {
+        uraianContainer.innerHTML = `<h2 class="section-title">Bagian C: Uraian (Essay)</h2>` +
+          QUIZ_DATA.uraian.map(q => {
+            essayScores[q.no] = 0;
+            return `
+              <div class="question-card" id="card-uraian-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal Uraian #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..."></textarea>
+                <div class="explanation-box" id="exp-uraian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+    }
+
+    function normalizeText(str) {
+      return (str || "").toLowerCase().trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkAnswers() {
+      const wasSubmitted = isSubmitted;
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      const kisiStats = {};
+      QUIZ_DATA.kisi_kisi.forEach(k => { kisiStats[k.no] = { total: 0, correct: 0, indikator: k.indikator }; });
+
+      // Evaluasi PG
+      QUIZ_DATA.pilihan_ganda.forEach(q => {
+        const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
+        const userVal = selected ? selected.value : null;
+        const isRight = userVal === q.jawaban;
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) pgCorrect++;
+
+        const card = document.getElementById(`card-pg-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        // Highlight opsi
+        Object.keys(q.opsi).forEach(key => {
+          const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+          lbl.classList.remove("opt-correct", "opt-wrong");
+          if (key === q.jawaban) lbl.classList.add("opt-correct");
+          else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+        });
+
+        // Disable inputs
+        document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => el.disabled = true);
+
+        const exp = document.getElementById(`exp-pg-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: ${userVal || "Kosong"})`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Evaluasi Isian
+      QUIZ_DATA.isian.forEach(q => {
+        const inputEl = document.getElementById(`input-isian-${q.no}`);
+        const userRaw = inputEl.value;
+        const userNorm = normalizeText(userRaw);
+        const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
+        const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) isianCorrect++;
+
+        inputEl.disabled = true;
+        const card = document.getElementById(`card-isian-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        const exp = document.getElementById(`exp-isian-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: "${userRaw || "Kosong"}")`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Tampilkan Kunci & Rubrik Uraian
+      (QUIZ_DATA.uraian || []).forEach(q => {
+        const inputEl = document.getElementById(`input-uraian-${q.no}`);
+        inputEl.disabled = true;
+
+        if (!wasSubmitted) {
+          let scoreButtons = "";
+          for (let s = 0; s <= q.skor_maksimal; s++) {
+            const activeStyle = essayScores[q.no] === s && wasSubmitted
+              ? "background:var(--primary);color:#fff;"
+              : "";
+            scoreButtons += `<button type="button" class="btn-outline" style="padding:4px 10px;${activeStyle}" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
+          }
+
+          const exp = document.getElementById(`exp-uraian-${q.no}`);
+          exp.innerHTML = `
+            <div><strong>Jawaban Ideal:</strong> ${q.jawaban_ideal}</div>
+            <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${q.pembahasan}</div>
+            <div class="essay-self-score">
+              <span><strong>Nilai Mandiri (0–${q.skor_maksimal}):</strong></span>
+              ${scoreButtons}
+            </div>
+          `;
+          exp.classList.add("visible");
+        }
+      });
+
+      isSubmitted = true;
+      updateScoreBoard(pgCorrect, isianCorrect, kisiStats);
+      document.getElementById("result-panel").classList.add("visible");
+      if (!wasSubmitted) {
+        document.getElementById("result-panel").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    window.setEssayScore = function(no, val, btnEl) {
+      essayScores[no] = val;
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll("button").forEach(b => {
+        b.style.background = "#fff";
+        b.style.color = "var(--text)";
+      });
+      btnEl.style.background = "var(--primary)";
+      btnEl.style.color = "#fff";
+
+      // Hitung ulang skor total tanpa mereset tampilan tombol
+      checkAnswers();
+    };
+
+    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats) {
+      const totalPG = QUIZ_DATA.pilihan_ganda.length;
+      const totalIsian = QUIZ_DATA.isian.length;
+      const uraianList = QUIZ_DATA.uraian || [];
+
+      // Bobot poin: PG = 1 poin, Isian = 2 poin, Uraian = sesuai skor_maksimal
+      const maxPoints = (totalPG * 1) + (totalIsian * 2) + uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const earnedEssay = Object.values(essayScores).reduce((a, b) => a + b, 0);
+      const earnedPoints = (pgCorrect * 1) + (isianCorrect * 2) + earnedEssay;
+      const finalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
+
+      document.getElementById("final-score").textContent = finalScore;
+      let predicate = "Perlu Belajar Lagi — Baca kembali ringkasan materi dan pembahasan di atas.";
+      if (finalScore >= 85) predicate = "Sangat Baik! Penguasaan materi sudah matang.";
+      else if (finalScore >= 70) predicate = "Baik! Tingkatkan lagi ketelitian pada bagian yang keliru.";
+      document.getElementById("score-predicate").textContent = predicate;
+
+      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      document.getElementById("score-breakdown").innerHTML = `
+        <div class="stat-box"><span>Pilihan Ganda</span><strong>${pgCorrect} / ${totalPG}</strong></div>
+        <div class="stat-box"><span>Isian Singkat</span><strong>${isianCorrect} / ${totalIsian}</strong></div>
+        ${uraianList.length > 0 ? `<div class="stat-box"><span>Poin Uraian (Mandiri)</span><strong>${earnedEssay} / ${maxEssay}</strong></div>` : ""}
+      `;
+
+      document.getElementById("rekap-kisi-tbody").innerHTML = Object.values(kisiStats).map(st => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong>${pct}%</strong></td></tr>`;
+      }).join("");
+    }
+
+    function bindEvents() {
+      document.getElementById("btn-toggle-materi").addEventListener("click", () => {
+        document.getElementById("panel-materi").classList.toggle("open");
+      });
+      document.getElementById("btn-toggle-kisi").addEventListener("click", () => {
+        document.getElementById("panel-kisi").classList.toggle("open");
+      });
+      document.getElementById("btn-submit").addEventListener("click", checkAnswers);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        isSubmitted = false;
+        document.getElementById("result-panel").classList.remove("visible");
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
