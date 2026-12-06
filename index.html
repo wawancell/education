@@ -277,6 +277,19 @@
       <!-- Konten dirender otomatis dari QUIZ_CATALOG; tautan langsung tetap tersedia untuk akses cepat -->
       <noscript>
         <section class="kelas-section">
+          <h2 class="kelas-heading">Kelas 5 SD</h2>
+          <div class="cards-grid">
+            <article class="quiz-card">
+              <h3>Pendidikan Agama Islam &amp; Budi Pekerti (Semester 1)</h3>
+              <p class="quiz-meta">Rujukan: Moh. Masrun S., dkk. — Penerbit Erlangga</p>
+              <div class="card-footer">
+                <span class="q-summary">25 Soal</span>
+                <a class="btn-open" href="kelas-5/latihan-pai-kelas5-sem1.html">Mulai Latihan →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="kelas-section">
           <h2 class="kelas-heading">Kelas 6 SD</h2>
           <div class="cards-grid">
             <article class="quiz-card">
@@ -315,6 +328,20 @@
     // Gunakan path relatif (tanpa "/" di awal) agar kompatibel dengan GitHub Pages
     // =========================================================================
     const QUIZ_CATALOG = [
+      {
+        kelas: "Kelas 5 SD",
+        semester: "Semester 1",
+        mapel: "Pendidikan Agama Islam & Budi Pekerti",
+        judul: "PAI & Budi Pekerti — Kelas 5 Semester 1",
+        href: "kelas-5/latihan-pai-kelas5-sem1.html",
+        rujukan: "Buku PAI & Budi Pekerti Kelas V (Kurikulum Merdeka), Moh. Masrun S., dkk. — Erlangga",
+        jumlah_soal: "15 PG • 5 Isian • 5 Uraian",
+        topik: [
+          "Makna iman kepada hari akhir & urutan peristiwa hari akhir",
+          "Fase kehidupan manusia & penerapan iman kepada hari akhir",
+          "Pengertian, cara, manfaat, & refleksi introspeksi diri (muhasabah)"
+        ]
+      },
       {
         kelas: "Kelas 6 SD",
         semester: "Semester 1",

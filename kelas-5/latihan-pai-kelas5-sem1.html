@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Interaktif PAI & Budi Pekerti Kelas 5 Semester 1</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px 16px 60px;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-card h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    button, .btn-link {
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+
+    .collapsible-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .collapsible-panel.open { display: block; }
+    .collapsible-panel h2 { margin-top: 0; font-size: 1.25rem; color: var(--primary-dark); }
+    .bab-box {
+      border-left: 3px solid var(--primary);
+      padding-left: 14px;
+      margin-bottom: 18px;
+    }
+    .bab-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+
+    .section-title {
+      font-size: 1.2rem;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
+    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-badge {
+      font-size: 0.78rem;
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .q-text { font-weight: 500; margin-bottom: 14px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+    .option-label.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      font-size: 0.93rem;
+    }
+    .explanation-box.visible { display: block; }
+    .status-tag {
+      display: inline-block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .status-tag.ok { color: var(--success-border); }
+    .status-tag.no { color: var(--error-border); }
+
+    .essay-self-score {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 28px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+    .result-panel.visible { display: block; }
+    .score-hero {
+      text-align: center;
+      padding: 16px;
+      background: var(--info-bg);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header-card">
+      <h1 id="quiz-title">Latihan Soal Ujian</h1>
+      <div class="meta-grid" id="quiz-meta"></div>
+      <div class="toolbar">
+        <a href="../index.html" class="btn-outline btn-link" data-index-link="true" id="btn-back-index">← Kembali ke Daftar Isi</a>
+        <button type="button" class="btn-outline" id="btn-toggle-materi">📖 Buka Ringkasan Materi</button>
+        <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
+      </div>
+    </div>
+
+    <!-- Panel Ringkasan Materi -->
+    <div class="collapsible-panel" id="panel-materi">
+      <h2>Ringkasan Materi Belajar</h2>
+      <div id="materi-content"></div>
+    </div>
+
+    <!-- Panel Kisi-Kisi -->
+    <div class="collapsible-panel" id="panel-kisi">
+      <h2>Pemetaan Kisi-Kisi Ujian</h2>
+      <table>
+        <thead>
+          <tr><th>No</th><th>Indikator Kisi-Kisi</th><th>Bab Rujukan</th></tr>
+        </thead>
+        <tbody id="kisi-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Form Soal -->
+    <form id="quiz-form">
+      <div id="section-pg"></div>
+      <div id="section-isian"></div>
+      <div id="section-uraian"></div>
+
+      <div class="action-footer">
+        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Periksa Jawaban & Hitung Skor</button>
+        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Ulangi Latihan</button>
+        <a href="../index.html" class="btn-outline btn-link btn-lg" data-index-link="true" id="btn-back-index-bottom">🏠 Daftar Isi</a>
+      </div>
+    </form>
+
+    <!-- Panel Hasil & Skor -->
+    <div class="result-panel" id="result-panel">
+      <div class="score-hero">
+        <div>Skor Total Akhir</div>
+        <div class="score-number" id="final-score">0</div>
+        <div id="score-predicate" style="font-weight:600; margin-top:4px;"></div>
+      </div>
+
+      <div class="score-breakdown" id="score-breakdown"></div>
+
+      <h3>Rekap Penguasaan per Indikator Kisi-Kisi</h3>
+      <table>
+        <thead>
+          <tr><th>Indikator</th><th>Benar / Total (Objektif)</th><th>Penguasaan</th></tr>
+        </thead>
+        <tbody id="rekap-kisi-tbody"></tbody>
+      </table>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:14px;">
+        💡 Gulir ke atas untuk membaca pembahasan lengkap yang telah terbuka di bawah setiap nomor soal.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const QUIZ_DATA = {
+      index_url: "../index.html",
+      judul: "Latihan Soal PAI & Budi Pekerti Kelas 5 Semester 1",
+      jenjang: "SD Kelas V (Kurikulum Merdeka)",
+      mapel: "Pendidikan Agama Islam dan Budi Pekerti — Semester 1",
+      rujukan: "Pendidikan Agama Islam dan Budi Pekerti untuk Kelas V SD (Kurikulum Merdeka), Moh. Masrun S., dkk. — Penerbit Erlangga",
+      kisi_kisi: [
+        {
+          no: 1,
+          indikator: "Murid dapat menjelaskan makna beriman kepada hari akhir",
+          bab: "Iman kepada Hari Akhir — Pengertian, Dalil, & Pembagian Kiamat"
+        },
+        {
+          no: 2,
+          indikator: "Murid dapat mengurutkan peristiwa yang akan terjadi pada hari akhir",
+          bab: "Iman kepada Hari Akhir — Rangkaian Peristiwa di Hari Akhir"
+        },
+        {
+          no: 3,
+          indikator: "Murid dapat mengidentifikasi fase kehidupan manusia yang pasti akan dilalui",
+          bab: "Iman kepada Hari Akhir — Fase Kehidupan Manusia"
+        },
+        {
+          no: 4,
+          indikator: "Murid dapat menerapkan dan merefleksi makna iman kepada hari akhir",
+          bab: "Iman kepada Hari Akhir — Hikmah, Kalimat Tarji’, & Sikap Mawas Diri"
+        },
+        {
+          no: 5,
+          indikator: "Murid dapat menjelaskan pengertian introspeksi diri, cara, dan manfaatnya",
+          bab: "Introspeksi Diri (Muhasabah) — Pengertian, Cara, & Manfaat"
+        },
+        {
+          no: 6,
+          indikator: "Murid dapat menerapkan dan merefleksi makna introspeksi diri",
+          bab: "Introspeksi Diri (Muhasabah) — Penerapan & Refleksi Perilaku Sehari-hari"
+        }
+      ],
+      materi: [
+        {
+          bab: "Bagian 1: Makna Iman kepada Hari Akhir, Urutan Peristiwa, dan Fase Kehidupan Manusia",
+          poin: [
+            "<strong>Makna Beriman kepada Hari Akhir:</strong> Iman kepada hari akhir adalah <strong>rukun iman kelima</strong>, yaitu meyakini dengan sepenuh hati bahwa suatu saat seluruh alam semesta beserta isinya akan hancur (kiamat), kemudian manusia dibangkitkan kembali untuk mempertanggungjawabkan amalnya di hadapan Allah Swt. (Q.S. Al-Hajj: 7).",
+            "<strong>Dua Macam Kiamat:</strong> (1) <em>Kiamat Sugra</em> (kiamat kecil): hancurnya sebagian alam atau berakhirnya kehidupan makhluk, seperti kematian seseorang, gempa bumi, dan banjir; (2) <em>Kiamat Kubra</em> (kiamat besar): hancurnya seluruh alam semesta secara total setelah Malaikat Israfil meniup sangkakala.",
+            "<strong>Urutan Peristiwa Hari Akhir:</strong><br/>1. <em>Yaumul Qiyamah</em>: hari kehancuran seluruh alam semesta.<br/>2. <em>Yaumul Ba’ats</em>: hari dibangkitkannya manusia dari alam kubur.<br/>3. <em>Yaumul Mahsyar</em>: hari dikumpulkannya manusia di Padang Mahsyar.<br/>4. <em>Yaumul Hisab</em>: hari perhitungan seluruh amal perbuatan manusia.<br/>5. <em>Yaumul Mizan</em>: hari penimbangan amal baik dan amal buruk.<br/>6. <em>Shirath</em>: jembatan yang membentang di atas neraka menuju surga.<br/>7. <em>Yaumul Jaza’</em>: hari pembalasan amal (Surga bagi yang bertakwa, Neraka bagi yang ingkar).",
+            "<strong>5 Fase Kehidupan Manusia yang Pasti Dilalui:</strong> (1) <em>Alam Ruh</em> (sebelum masuk ke rahim) → (2) <em>Alam Rahim</em> (di dalam kandungan ibu) → (3) <em>Alam Dunia</em> (tempat hidup sementara untuk beramal saleh) → (4) <em>Alam Barzakh / Alam Kubur</em> (alam penantian/pembatas setelah kematian hingga kiamat) → (5) <em>Alam Akhirat</em> (kehidupan yang kekal abadi).",
+            "<strong>Penerapan & Refleksi Iman kepada Hari Akhir:</strong> Membiasakan diri selalu mawas diri (berhati-hati dalam bersikap dan berucap), jujur meski tidak diawasi, memperbanyak ibadah dan amal saleh, gemar bergotong royong, serta mengucapkan kalimat <em>tarji’</em> (<strong>Inna lillahi wa inna ilaihi raji’un</strong>) saat tertimpa musibah atau mendengar kabar duka."
+          ]
+        },
+        {
+          bab: "Bagian 2: Introspeksi Diri (Muhasabah) — Pengertian, Cara, Manfaat, dan Penerapan",
+          poin: [
+            "<strong>Pengertian Introspeksi Diri:</strong> Menurut KBBI, introspeksi adalah peninjauan atau koreksi terhadap perbuatan, sikap, kelemahan, dan kesalahan diri sendiri. Dalam bahasa Arab/ajaran Islam, introspeksi diri disebut <strong>muhasabah</strong>.",
+            "<strong>Cara Melakukan Introspeksi Diri:</strong> (1) Meluruskan niat hanya karena Allah Swt.; (2) Merenungkan kembali perbuatan hari ini dan mengakui kesalahan/kekurangan diri; (3) Segera beristighfar dan meminta maaf jika bersalah kepada orang lain; (4) Terbuka menerima nasihat atau saran baik dari orang tua, guru, dan teman; (5) Berjanji memperbaiki diri dan tidak mengulangi kesalahan yang sama.",
+            "<strong>Manfaat Introspeksi Diri:</strong> Mengenali kelemahan diri sendiri, tidak mudah menyalahkan orang lain, hati menjadi lebih tenang dan rendah hati, hubungan dengan sesama lebih rukun, serta menjadikan hari esok lebih baik daripada hari ini.",
+            "<strong>Penerapan & Refleksi Sehari-hari:</strong> Misalnya ketika mendapat nilai ulangan kurang baik, tidak menyalahkan guru, tetapi mengevaluasi kebiasaan belajar; atau ketika ditegur teman karena berkata kurang sopan, berlapang dada berterima kasih lalu memperbaiki ucapan."
+          ]
+        }
+      ],
+      pilihan_ganda: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Meyakini dengan sepenuh hati bahwa seluruh alam semesta akan hancur dan manusia akan dibangkitkan kembali untuk menerima balasan amal perbuatannya merupakan pengamalan dari ....",
+          opsi: {
+            A: "rukun iman yang ketiga",
+            B: "rukun iman yang keempat",
+            C: "rukun iman yang kelima",
+            D: "rukun iman yang keenam"
+          },
+          jawaban: "C",
+          pembahasan: "Iman kepada hari akhir termasuk rukun iman yang kelima. Rukun iman berurutan: (1) Allah, (2) Malaikat, (3) Kitab-kitab Allah, (4) Rasul, (5) Hari Akhir, dan (6) Qada dan Qadar."
+        },
+        {
+          no: 2,
+          indikator: 1,
+          pertanyaan: "Peristiwa kiamat terbagi menjadi kiamat sugra dan kiamat kubra. Pernyataan yang tepat mengenai perbedaan keduanya adalah ....",
+          opsi: {
+            A: "kiamat sugra adalah hancurnya seluruh alam semesta, sedangkan kiamat kubra adalah kematian seseorang",
+            B: "kiamat sugra adalah hancurnya sebagian alam atau kematian makhluk, sedangkan kiamat kubra adalah kehancuran total seluruh alam semesta",
+            C: "kiamat sugra hanya terjadi di luar angkasa, sedangkan kiamat kubra terjadi di satu desa saja",
+            D: "kiamat sugra terjadi setelah Yaumul Mizan, sedangkan kiamat kubra terjadi sebelum kehidupan di dunia"
+          },
+          jawaban: "B",
+          pembahasan: "Kiamat sugra (kiamat kecil) adalah berakhirnya kehidupan sebagian makhluk atau kerusakan alam tertentu seperti kematian dan bencana alam. Kiamat kubra (kiamat besar) adalah kehancuran total seluruh alam semesta beserta isinya."
+        },
+        {
+          no: 3,
+          indikator: 2,
+          pertanyaan: "Pada hari akhir, seluruh amal perbuatan manusia selama hidup di dunia—baik sekecil zarah maupun yang besar—akan ditimbang dengan seadil-adilnya. Peristiwa tersebut dinamakan ....",
+          opsi: {
+            A: "Yaumul Ba’ats",
+            B: "Yaumul Mahsyar",
+            C: "Yaumul Mizan",
+            D: "Yaumul Qiyamah"
+          },
+          jawaban: "C",
+          pembahasan: "Yaumul Mizan berarti hari penimbangan amal baik dan buruk manusia. Sedangkan Yaumul Ba’ats adalah hari kebangkitan dari kubur, dan Yaumul Mahsyar adalah hari dikumpulkannya manusia di Padang Mahsyar."
+        },
+        {
+          no: 4,
+          indikator: 2,
+          pertanyaan: "Perhatikan peristiwa hari akhir berikut: (1) Yaumul Hisab, (2) Yaumul Ba’ats, (3) Yaumul Mizan, (4) Yaumul Mahsyar. Urutan peristiwa yang akan dialami manusia setelah kehancuran alam semesta adalah ....",
+          opsi: {
+            A: "(2) - (4) - (1) - (3)",
+            B: "(4) - (2) - (1) - (3)",
+            C: "(2) - (1) - (4) - (3)",
+            D: "(1) - (2) - (3) - (4)"
+          },
+          jawaban: "A",
+          pembahasan: "Setelah kiamat, manusia dibangkitkan dari kubur (Yaumul Ba’ats), dikumpulkan di Padang Mahsyar (Yaumul Mahsyar), dihitung amalnya (Yaumul Hisab), lalu ditimbang amal baik dan buruknya (Yaumul Mizan)."
+        },
+        {
+          no: 5,
+          indikator: 2,
+          pertanyaan: "Di suatu hari nanti, matahari didekatkan dan seluruh manusia menunggu dengan cemas tanpa bisa saling menolong, namun orang yang rajin beramal saleh mendapat naungan dari amalnya sendiri sebelum memasuki tahap penghitungan amal. Berdasarkan rangkaian peristiwa hari akhir, tahap berikutnya yang langsung dihadapi manusia setelah situasi tersebut adalah ....",
+          opsi: {
+            A: "kembali ke alam rahim untuk dilahirkan lagi",
+            B: "memasuki Yaumul Hisab untuk pemeriksaan catatan amal lalu ditimbang di Yaumul Mizan",
+            C: "menunggu tiupan sangkakala pertama oleh Malaikat Israfil",
+            D: "ditanyai oleh Malaikat Munkar dan Nakir pertama kali di dalam liang lahat"
+          },
+          jawaban: "B",
+          pembahasan: "Deskripsi suasana panas menunggu penghakiman dengan naungan amal saleh adalah peristiwa di Padang Mahsyar (Yaumul Mahsyar). Setelah Yaumul Mahsyar, rangkaian berikutnya adalah Yaumul Hisab (perhitungan amal) kemudian Yaumul Mizan (penimbangan amal)."
+        },
+        {
+          no: 6,
+          indikator: 3,
+          pertanyaan: "Alam pembatas atau alam penantian yang dimasuki manusia setelah meninggal dunia hingga datangnya hari kiamat disebut ....",
+          opsi: {
+            A: "alam ruh",
+            B: "alam rahim",
+            C: "alam barzakh",
+            D: "alam dunia"
+          },
+          jawaban: "C",
+          pembahasan: "Alam barzakh (sering disebut alam kubur) adalah fase kehidupan di antara kematian di dunia dan kebangkitan pada hari akhir. Di alam ini manusia menunggu datangnya Yaumul Ba’ats."
+        },
+        {
+          no: 7,
+          indikator: 3,
+          pertanyaan: "Setiap manusia pasti akan melewati lima fase kehidupan secara berurutan. Urutan fase kehidupan manusia yang benar dari awal hingga akhir adalah ....",
+          opsi: {
+            A: "alam rahim - alam ruh - alam dunia - alam barzakh - alam akhirat",
+            B: "alam ruh - alam rahim - alam dunia - alam barzakh - alam akhirat",
+            C: "alam dunia - alam rahim - alam ruh - alam akhirat - alam barzakh",
+            D: "alam ruh - alam dunia - alam rahim - alam barzakh - alam akhirat"
+          },
+          jawaban: "B",
+          pembahasan: "Urutan fase kehidupan manusia yang pasti dilalui dimulai dari alam ruh, berlanjut di alam rahim ibu, lahir dan beramal di alam dunia, menanti di alam barzakh setelah wafat, lalu hidup kekal di alam akhirat."
+        },
+        {
+          no: 8,
+          indikator: 4,
+          pertanyaan: "Saat mendengar kabar bahwa nenek teman sekelasnya meninggal dunia, ucapan yang paling tepat dibaca untuk menunjukkan ketundukan dan keimanan kepada hari akhir adalah ....",
+          opsi: {
+            A: "Subhanallah",
+            B: "Alhamdulillah",
+            C: "Inna lillahi wa inna ilaihi raji’un",
+            D: "Allahu Akbar"
+          },
+          jawaban: "C",
+          pembahasan: "Kalimat tarji’ (‘Inna lillahi wa inna ilaihi raji’un’) artinya ‘Sesungguhnya kami milik Allah dan hanya kepada-Nya kami kembali’. Mengucapkannya saat musibah menunjukkan kesadaran bahwa hidup dunia sementara dan semuanya kembali kepada Allah Swt."
+        },
+        {
+          no: 9,
+          indikator: 4,
+          pertanyaan: "Ketika mengerjakan ulangan di kelas, pengawas keluar ruangan sebentar. Meskipun teman di sebelahnya mengajak mencontek dari buku catatan, Rafi tetap menolak dan mengerjakan sesuai kemampuannya. Sikap Rafi mencerminkan makna iman kepada hari akhir karena ia meyakini bahwa ....",
+          opsi: {
+            A: "setiap perbuatan baik maupun buruk dicatat oleh Allah dan akan dimintai pertanggungjawaban di akhirat",
+            B: "guru tidak akan pernah tahu jika murid menyontek saat pengawas pergi",
+            C: "nilai ulangan yang tinggi lebih penting daripada kejujuran",
+            D: "kehidupan manusia berakhir begitu saja setelah lulus sekolah"
+          },
+          jawaban: "A",
+          pembahasan: "Salah satu wujud penerapan iman kepada hari akhir adalah sikap mawas diri dan jujur setiap saat, karena sadar sekecil apa pun perbuatan akan dicatat dan dihisab pada hari pembalasan."
+        },
+        {
+          no: 10,
+          indikator: 4,
+          pertanyaan: "Perhatikan dua sikap berikut: Andi rajin menabung sebagian uang jajannya untuk bersedekah dan senang membantu kegiatan kerja bakti kelas, sedangkan Doni sering membuang waktu bermain sepanjang hari dan merasa tidak perlu berbuat baik selama tidak dilihat orang tua. Dari sudut pandang iman kepada hari akhir, kesimpulan refleksi yang paling tepat adalah ....",
+          opsi: {
+            A: "sikap Doni lebih menguntungkan karena hidup di dunia hanya untuk bersenang-senang",
+            B: "sikap Andi menunjukkan pemahaman bahwa kehidupan dunia adalah ladang amal untuk bekal kehidupan akhirat yang kekal",
+            C: "amal kebaikan baru perlu dilakukan ketika seseorang sudah berusia lanjut",
+            D: "gotong royong di kelas tidak memiliki hubungan apa pun dengan bekal akhirat"
+          },
+          jawaban: "B",
+          pembahasan: "Iman kepada hari akhir mendorong seseorang memanfaatkan waktu di dunia untuk beramal saleh, ikhlas beribadah, dan peduli sosial (gotong royong/sedekah) sebagai bekal menuju alam akhirat."
+        },
+        {
+          no: 11,
+          indikator: 5,
+          pertanyaan: "Peninjauan atau koreksi terhadap perbuatan, sikap, kelemahan, dan kesalahan diri sendiri agar menjadi pribadi yang lebih baik disebut introspeksi diri, yang dalam istilah Islam dikenal sebagai ....",
+          opsi: {
+            A: "musyawarah",
+            B: "muhasabah",
+            C: "muamalah",
+            D: "mubazir"
+          },
+          jawaban: "B",
+          pembahasan: "Dalam ajaran Islam, introspeksi diri disebut muhasabah, yaitu menilai dan mengevaluasi perbuatan diri sendiri supaya dapat memperbaiki kekurangan dan tidak mengulangi kesalahan."
+        },
+        {
+          no: 12,
+          indikator: 5,
+          pertanyaan: "Berikut ini yang merupakan cara yang tepat dalam melakukan introspeksi diri adalah ....",
+          opsi: {
+            A: "mengingat-ingat kesalahan teman sambil membandingkan kebaikan diri sendiri",
+            B: "menolak semua kritik atau saran dari guru karena merasa selalu benar",
+            C: "merenungkan kekurangan diri dengan jujur, meminta saran yang membangun, dan berjanji memperbaikinya",
+            D: "menyalahkan keadaan setiap kali gagal meraih sesuatu"
+          },
+          jawaban: "C",
+          pembahasan: "Cara melakukan introspeksi diri antara lain meluruskan niat, jujur mengakui kesalahan sendiri, terbuka menerima saran dari orang yang mengenal kita, serta bertekad memperbaikinya."
+        },
+        {
+          no: 13,
+          indikator: 5,
+          pertanyaan: "Manfaat utama yang diperoleh murid apabila membiasakan diri melakukan introspeksi diri sebelum tidur setiap malam adalah ....",
+          opsi: {
+            A: "menjadi sombong karena merasa tidak pernah berbuat salah",
+            B: "mengetahui kelemahan diri, terdorong memperbaiki kesalahan, dan bersikap lebih rendah hati",
+            C: "mudah mencari-cari alasan untuk menyalahkan teman sekelas",
+            D: "membuat seseorang takut mencoba hal-hal baru yang bermanfaat"
+          },
+          jawaban: "B",
+          pembahasan: "Introspeksi diri bermanfaat membantu kita mengenali kelemahan pribadi, menumbuhkan kerendahan hati, mencegah mengulangi kesalahan yang sama, dan mendorong perbaikan diri terus-menerus."
+        },
+        {
+          no: 14,
+          indikator: 6,
+          pertanyaan: "Nilai ulangan Matematika Farhan minggu ini menurun dibanding bulan lalu. Setelah merenung, ia sadar selama seminggu terakhir terlalu banyak bermain gim dan jarang berlatih soal. Tindakan penerapan introspeksi diri yang paling tepat dilakukan Farhan adalah ....",
+          opsi: {
+            A: "menyalahkan soal ujian yang terlalu sulit dan tidak mau belajar lagi",
+            B: "mengakui kelalaiannya, mengurangi waktu bermain gim, dan menyusun jadwal belajar yang lebih teratur",
+            C: "menyembunyikan kertas ulangan agar tidak diketahui oleh orang tua",
+            D: "meminta temannya untuk mengerjakan seluruh tugas rumahnya"
+          },
+          jawaban: "B",
+          pembahasan: "Penerapan introspeksi diri tidak berhenti pada menyadari kesalahan, tetapi dilanjutkan dengan langkah nyata memperbaiki kebiasaan buruk agar hasilnya menjadi lebih baik."
+        },
+        {
+          no: 15,
+          indikator: 6,
+          pertanyaan: "Saat diskusi kelompok, Siti mengingatkan Raka dengan sopan bahwa nada bicaranya tadi agak keras sehingga membuat teman lain kurang nyaman. Raka pun langsung terdiam sejenak, menyadari kesalahannya, mengucapkan terima kasih kepada Siti, dan meminta maaf kepada kelompoknya. Refleksi yang dapat diambil dari sikap Raka adalah ....",
+          opsi: {
+            A: "menerima masukan dengan lapang dada adalah bagian dari introspeksi diri yang menjaga keharmonisan",
+            B: "meminta maaf di depan teman membuat seseorang terlihat lemah dan tidak berwibawa",
+            C: "peringatan dari teman sebaiknya dibalas dengan membela diri terus-menerus",
+            D: "introspeksi diri hanya dilakukan jika ditegur oleh kepala sekolah"
+          },
+          jawaban: "A",
+          pembahasan: "Sikap Raka mencerminkan kematangan dalam bermuhasabah: tidak tersinggung saat diingatkan, mau memeriksa sikap diri, menghargai saran teman, dan segera memperbaiki hubungan dengan meminta maaf."
+        }
+      ],
+      isian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Meyakini bahwa alam semesta akan hancur pada waktunya dan setiap manusia akan dibalas sesuai amalnya merupakan rukun iman yang ke- ....",
+          kunci_utama: "lima",
+          kunci_alternatif: ["5", "lima", "kelima"],
+          pembahasan: "Iman kepada hari akhir adalah rukun iman yang kelima dalam ajaran Islam."
+        },
+        {
+          no: 2,
+          indikator: 2,
+          pertanyaan: "Setelah dibangkitkan dari kubur pada Yaumul Ba’ats, seluruh manusia akan dikumpulkan di suatu tempat yang sangat luas untuk menunggu perhitungan amal yang disebut Yaumul ....",
+          kunci_utama: "Mahsyar",
+          kunci_alternatif: ["mahsyar", "yaumul mahsyar", "padang mahsyar"],
+          pembahasan: "Yaumul Mahsyar adalah hari berkumpulnya seluruh umat manusia di Padang Mahsyar setelah dibangkitkan dari alam kubur."
+        },
+        {
+          no: 3,
+          indikator: 3,
+          pertanyaan: "Fase kehidupan manusia yang menjadi alam penantian setelah meninggal dunia sebelum datangnya hari kiamat disebut alam kubur atau alam ....",
+          kunci_utama: "barzakh",
+          kunci_alternatif: ["barzakh", "barzah"],
+          pembahasan: "Alam barzakh artinya pembatas atau alam penantian antara kehidupan dunia dan kehidupan akhirat."
+        },
+        {
+          no: 4,
+          indikator: 5,
+          pertanyaan: "Dalam ajaran Islam, sikap meninjau, menilai, dan mengevaluasi perbuatan serta kesalahan diri sendiri agar menjadi pribadi yang lebih baik disebut ....",
+          kunci_utama: "muhasabah",
+          kunci_alternatif: ["muhasabah", "introspeksi", "introspeksi diri", "mawas diri"],
+          pembahasan: "Muhasabah adalah istilah Islam untuk introspeksi diri, yakni menilai kekurangan dan amal perbuatan sendiri demi perbaikan diri."
+        },
+        {
+          no: 5,
+          indikator: 6,
+          pertanyaan: "Ketika menyadari diri telah berbuat dosa atau kekhilafan saat melakukan introspeksi diri, kita segera memohon ampun kepada Allah Swt. dengan mengucapkan kalimat ....",
+          kunci_utama: "istighfar",
+          kunci_alternatif: ["istighfar", "istigfar", "astaghfirullah", "astagfirullah", "astaghfirullahaladzim", "astaghfirullah al adzim"],
+          pembahasan: "Mengucapkan istighfar (Astaghfirullahal‘azhim) adalah bentuk pengakuan kesalahan dan permohonan ampun kepada Allah Swt. setelah bermuhasabah."
+        }
+      ],
+      uraian: [
+        {
+          no: 1,
+          indikator: 1,
+          pertanyaan: "Jelaskan apa yang dimaksud dengan beriman kepada hari akhir, lalu jelaskan perbedaan antara kiamat sugra dan kiamat kubra beserta contohnya!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Beriman kepada hari akhir berarti meyakini dengan sepenuh hati bahwa seluruh alam semesta akan hancur dan manusia akan dibangkitkan kembali untuk mempertanggungjawabkan amalnya di akhirat. Kiamat sugra (kiamat kecil) adalah kerusakan sebagian alam atau kematian makhluk (contoh: wafatnya manusia, gempa bumi), sedangkan kiamat kubra (kiamat besar) adalah kehancuran total seluruh alam semesta saat sangkakala ditiup.",
+          pembahasan: "Skor 4: menjelaskan makna iman kepada hari akhir dan perbedaan kiamat sugra vs kubra beserta contoh dengan tepat. Skor 2–3: hanya salah satu bagian yang lengkap. Skor 1: jawaban kurang tepat."
+        },
+        {
+          no: 2,
+          indikator: 3,
+          pertanyaan: "Sebutkan secara berurutan 5 fase kehidupan manusia yang pasti akan dilalui beserta penjelasan singkat tiap fasenya!",
+          skor_maksimal: 4,
+          jawaban_ideal: "1) Alam ruh: fase awal sebelum ruh ditiupkan ke dalam tubuh. 2) Alam rahim: fase pertumbuhan janin di dalam kandungan ibu. 3) Alam dunia: kehidupan sementara tempat manusia beribadah dan beramal saleh. 4) Alam barzakh (kubur): fase penantian setelah meninggal dunia sebelum kiamat. 5) Alam akhirat: kehidupan yang kekal abadi untuk menerima balasan amal.",
+          pembahasan: "Skor 4: menyebutkan kelima fase secara berurutan beserta penjelasan singkatnya dengan benar. Skor 2–3: urutan tepat namun penjelasan kurang lengkap atau ada 1 fase terlewat. Skor 1: kurang runtut."
+        },
+        {
+          no: 3,
+          indikator: 4,
+          pertanyaan: "Bagaimana sikap seorang muslim ketika menghadapi musibah sebagai cerminan iman kepada hari akhir, dan berikan 2 contoh penerapan iman kepada hari akhir dalam kehidupanmu di sekolah!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Ketika menghadapi musibah, seorang muslim bersabar, ikhlas, dan mengucapkan kalimat tarji’ (Inna lillahi wa inna ilaihi raji’un) karena sadar semua milik Allah akan kembali kepada-Nya. Contoh penerapan di sekolah: (1) bersikap jujur dan tidak menyontek saat ujian karena yakin amal dicatat dan dihisab; (2) rajin menolong teman dan bergotong royong menjaga kebersihan kelas dengan ikhlas sebagai bekal amal saleh.",
+          pembahasan: "Skor 4: menjelaskan sikap saat musibah (sabar & kalimat tarji’) serta 2 contoh penerapan yang tepat di sekolah. Skor 2–3: hanya menyebutkan 1 contoh atau tidak mencantumkan sikap saat musibah. Skor 1: jawaban terlalu umum."
+        },
+        {
+          no: 4,
+          indikator: 5,
+          pertanyaan: "Jelaskan pengertian introspeksi diri, sebutkan 2 cara melakukannya, dan sebutkan 2 manfaatnya bagi dirimu!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Introspeksi diri (muhasabah) adalah meninjau atau mengoreksi perbuatan, sikap, dan kekurangan diri sendiri agar menjadi lebih baik. Cara melakukannya: (1) merenungkan kesalahan hari ini dan berjanji tidak mengulanginya; (2) terbuka menerima nasihat baik dari orang tua, guru, atau teman. Manfaatnya: (1) mengetahui kelemahan diri agar bisa memperbaikinya; (2) tidak mudah menyalahkan orang lain dan hidup lebih tenang.",
+          pembahasan: "Skor 4: mencakup pengertian, 2 cara, dan 2 manfaat dengan tepat. Skor 2–3: hanya 2 dari 3 aspek yang terjawab lengkap. Skor 1: hanya menjawab satu aspek."
+        },
+        {
+          no: 5,
+          indikator: 6,
+          pertanyaan: "Misalnya suatu hari kamu tanpa sadar berbicara kurang sopan kepada orang tua atau temanmu. Ceritakan langkah refleksi dan penerapan introspeksi diri yang akan kamu lakukan setelah menyadari hal tersebut!",
+          skor_maksimal: 4,
+          jawaban_ideal: "Langkah yang saya lakukan: (1) berhenti dan mengakui kesalahan bahwa ucapan tersebut tidak pantas dan dapat menyakiti perasaan orang lain; (2) segera beristighfar memohon ampun kepada Allah Swt.; (3) mendatangi orang tua atau teman tersebut untuk meminta maaf dengan tulus; (4) berjanji menjaga lisan dan berlatih berkata santun agar tidak mengulangi kesalahan yang sama.",
+          pembahasan: "Skor 4: menyebutkan refleksi pengakuan salah, permohonan ampun (istighfar), permintaan maaf tulus, dan tekad perbaikan perilaku ke depan. Skor 2–3: hanya menyebut 2 langkah nyata. Skor 1: jawaban terlalu singkat."
+        }
+      ]
+    };
+
+    // =========================================================================
+    // LOGIKA RENDER & PENILAIAN OTOMATIS
+    // =========================================================================
+    let isSubmitted = false;
+    const essayScores = {};
+
+    function init() {
+      if (QUIZ_DATA.index_url) {
+        document.querySelectorAll("[data-index-link]").forEach(el => {
+          el.setAttribute("href", QUIZ_DATA.index_url);
+        });
+      }
+      document.title = QUIZ_DATA.judul;
+      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
+      document.getElementById("quiz-meta").innerHTML = `
+        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
+        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
+        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
+      `;
+
+      // Render Materi
+      document.getElementById("materi-content").innerHTML = QUIZ_DATA.materi.map(m => `
+        <div class="bab-box">
+          <h3>${m.bab}</h3>
+          <ul>${m.poin.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      `).join("");
+
+      // Render Kisi-kisi
+      document.getElementById("kisi-tbody").innerHTML = QUIZ_DATA.kisi_kisi.map(k => `
+        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
+      `).join("");
+
+      renderQuestions();
+      bindEvents();
+    }
+
+    function renderQuestions() {
+      // 1. Pilihan Ganda
+      const pgContainer = document.getElementById("section-pg");
+      if (QUIZ_DATA.pilihan_ganda.length > 0) {
+        pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
+          QUIZ_DATA.pilihan_ganda.map(q => {
+            const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
+              <label class="option-label" id="pg-${q.no}-lbl-${key}">
+                <input type="radio" name="pg-${q.no}" value="${key}" />
+                <span><strong>${key}.</strong> ${val}</span>
+              </label>
+            `).join("");
+
+            return `
+              <div class="question-card" id="card-pg-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal PG #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="explanation-box" id="exp-pg-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 2. Isian Singkat
+      const isianContainer = document.getElementById("section-isian");
+      if (QUIZ_DATA.isian.length > 0) {
+        isianContainer.innerHTML = `<h2 class="section-title">Bagian B: Isian Singkat</h2>` +
+          QUIZ_DATA.isian.map(q => `
+            <div class="question-card" id="card-isian-${q.no}">
+              <div class="q-header">
+                <span class="q-num">Soal Isian #${q.no}</span>
+                <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+              </div>
+              <div class="q-text">${q.pertanyaan}</div>
+              <input type="text" id="input-isian-${q.no}" placeholder="Ketik jawaban singkat di sini..." autocomplete="off" />
+              <div class="explanation-box" id="exp-isian-${q.no}"></div>
+            </div>
+          `).join("");
+      }
+
+      // 3. Uraian
+      const uraianContainer = document.getElementById("section-uraian");
+      if (QUIZ_DATA.uraian && QUIZ_DATA.uraian.length > 0) {
+        uraianContainer.innerHTML = `<h2 class="section-title">Bagian C: Uraian (Essay)</h2>` +
+          QUIZ_DATA.uraian.map(q => {
+            essayScores[q.no] = 0;
+            return `
+              <div class="question-card" id="card-uraian-${q.no}">
+                <div class="q-header">
+                  <span class="q-num">Soal Uraian #${q.no}</span>
+                  <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..."></textarea>
+                <div class="explanation-box" id="exp-uraian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+    }
+
+    function normalizeText(str) {
+      return (str || "").toLowerCase().trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkAnswers() {
+      const wasSubmitted = isSubmitted;
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      const kisiStats = {};
+      QUIZ_DATA.kisi_kisi.forEach(k => { kisiStats[k.no] = { total: 0, correct: 0, indikator: k.indikator }; });
+
+      // Evaluasi PG
+      QUIZ_DATA.pilihan_ganda.forEach(q => {
+        const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
+        const userVal = selected ? selected.value : null;
+        const isRight = userVal === q.jawaban;
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) pgCorrect++;
+
+        const card = document.getElementById(`card-pg-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        // Highlight opsi
+        Object.keys(q.opsi).forEach(key => {
+          const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+          lbl.classList.remove("opt-correct", "opt-wrong");
+          if (key === q.jawaban) lbl.classList.add("opt-correct");
+          else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+        });
+
+        // Disable inputs
+        document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => el.disabled = true);
+
+        const exp = document.getElementById(`exp-pg-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: ${userVal || "Kosong"})`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Evaluasi Isian
+      QUIZ_DATA.isian.forEach(q => {
+        const inputEl = document.getElementById(`input-isian-${q.no}`);
+        const userRaw = inputEl.value;
+        const userNorm = normalizeText(userRaw);
+        const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
+        const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
+
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) isianCorrect++;
+
+        inputEl.disabled = true;
+        const card = document.getElementById(`card-isian-${q.no}`);
+        card.classList.remove("correct", "incorrect");
+        card.classList.add(isRight ? "correct" : "incorrect");
+
+        const exp = document.getElementById(`exp-isian-${q.no}`);
+        exp.innerHTML = `
+          <div class="status-tag ${isRight ? "ok" : "no"}">
+            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: "${userRaw || "Kosong"}")`}
+          </div>
+          <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
+          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+        `;
+        exp.classList.add("visible");
+      });
+
+      // Tampilkan Kunci & Rubrik Uraian
+      (QUIZ_DATA.uraian || []).forEach(q => {
+        const inputEl = document.getElementById(`input-uraian-${q.no}`);
+        inputEl.disabled = true;
+
+        if (!wasSubmitted) {
+          let scoreButtons = "";
+          for (let s = 0; s <= q.skor_maksimal; s++) {
+            scoreButtons += `<button type="button" class="btn-outline" style="padding:4px 10px;" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
+          }
+
+          const exp = document.getElementById(`exp-uraian-${q.no}`);
+          exp.innerHTML = `
+            <div><strong>Jawaban Ideal:</strong> ${q.jawaban_ideal}</div>
+            <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${q.pembahasan}</div>
+            <div class="essay-self-score">
+              <span><strong>Nilai Mandiri (0–${q.skor_maksimal}):</strong></span>
+              ${scoreButtons}
+            </div>
+          `;
+          exp.classList.add("visible");
+        }
+      });
+
+      isSubmitted = true;
+      updateScoreBoard(pgCorrect, isianCorrect, kisiStats);
+      document.getElementById("result-panel").classList.add("visible");
+      if (!wasSubmitted) {
+        document.getElementById("result-panel").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    window.setEssayScore = function(no, val, btnEl) {
+      essayScores[no] = val;
+      const parent = btnEl.parentElement;
+      parent.querySelectorAll("button").forEach(b => {
+        b.style.background = "#fff";
+        b.style.color = "var(--text)";
+      });
+      btnEl.style.background = "var(--primary)";
+      btnEl.style.color = "#fff";
+
+      checkAnswers();
+    };
+
+    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats) {
+      const totalPG = QUIZ_DATA.pilihan_ganda.length;
+      const totalIsian = QUIZ_DATA.isian.length;
+      const uraianList = QUIZ_DATA.uraian || [];
+
+      const maxPoints = (totalPG * 1) + (totalIsian * 2) + uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const earnedEssay = Object.values(essayScores).reduce((a, b) => a + b, 0);
+      const earnedPoints = (pgCorrect * 1) + (isianCorrect * 2) + earnedEssay;
+      const finalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
+
+      document.getElementById("final-score").textContent = finalScore;
+      let predicate = "Perlu Belajar Lagi — Baca kembali ringkasan materi dan pembahasan di atas.";
+      if (finalScore >= 85) predicate = "Sangat Baik! Penguasaan materi sudah matang.";
+      else if (finalScore >= 70) predicate = "Baik! Tingkatkan lagi ketelitian pada bagian yang keliru.";
+      document.getElementById("score-predicate").textContent = predicate;
+
+      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      document.getElementById("score-breakdown").innerHTML = `
+        <div class="stat-box"><span>Pilihan Ganda</span><strong>${pgCorrect} / ${totalPG}</strong></div>
+        <div class="stat-box"><span>Isian Singkat</span><strong>${isianCorrect} / ${totalIsian}</strong></div>
+        ${uraianList.length > 0 ? `<div class="stat-box"><span>Poin Uraian (Mandiri)</span><strong>${earnedEssay} / ${maxEssay}</strong></div>` : ""}
+      `;
+
+      document.getElementById("rekap-kisi-tbody").innerHTML = Object.values(kisiStats).map(st => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong>${pct}%</strong></td></tr>`;
+      }).join("");
+    }
+
+    function bindEvents() {
+      document.getElementById("btn-toggle-materi").addEventListener("click", () => {
+        document.getElementById("panel-materi").classList.toggle("open");
+      });
+      document.getElementById("btn-toggle-kisi").addEventListener("click", () => {
+        document.getElementById("panel-kisi").classList.toggle("open");
+      });
+      document.getElementById("btn-submit").addEventListener("click", checkAnswers);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        isSubmitted = false;
+        document.getElementById("result-panel").classList.remove("visible");
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
