@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Isi Latihan Soal Interaktif</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --badge-bg: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .search-box:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: var(--primary);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .kelas-section {
+      margin-top: 24px;
+    }
+
+    .kelas-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.2rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .kelas-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--badge-bg);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--muted);
+    }
+
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .quiz-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      line-height: 1.35;
+    }
+
+    .quiz-meta {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .quiz-topics {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #334155;
+      flex: 1;
+    }
+
+    .quiz-topics li {
+      margin-bottom: 4px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .q-summary {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .btn-open {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-open:hover {
+      background: var(--primary-dark);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 32px 20px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>📚 Daftar Isi Latihan Soal Interaktif</h1>
+      <p>
+        Pilih mata pelajaran di bawah ini untuk membaca ringkasan materi, melihat kisi-kisi, dan mengerjakan latihan soal interaktif dengan pemeriksaan jawaban serta pembahasan otomatis.
+      </p>
+
+      <div class="controls">
+        <input
+          type="search"
+          id="search-input"
+          class="search-box"
+          placeholder="Cari mata pelajaran, materi, atau topik (mis. Pancasila, Akhlak, BPUPKI)..."
+          aria-label="Cari latihan soal"
+        />
+        <div class="filter-group" id="kelas-filters"></div>
+      </div>
+    </header>
+
+    <main id="catalog-root">
+      <!-- Konten dirender otomatis dari QUIZ_CATALOG; tautan langsung tetap tersedia untuk akses cepat -->
+      <noscript>
+        <section class="kelas-section">
+          <h2 class="kelas-heading">Kelas 6 SD</h2>
+          <div class="cards-grid">
+            <article class="quiz-card">
+              <h3>Pendidikan Agama Islam &amp; Budi Pekerti (Semester 1)</h3>
+              <p class="quiz-meta">Rujukan: Moh. Masrun S., dkk. — Penerbit Erlangga</p>
+              <div class="card-footer">
+                <span class="q-summary">25 Soal</span>
+                <a class="btn-open" href="kelas-6/latihan-pai-kelas6-sem1.html">Mulai Latihan →</a>
+              </div>
+            </article>
+            <article class="quiz-card">
+              <h3>Pendidikan Pancasila (Semester 1)</h3>
+              <p class="quiz-meta">Rujukan: Tim Harmoni Garuda — Penerbit Erlangga</p>
+              <div class="card-footer">
+                <span class="q-summary">25 Soal</span>
+                <a class="btn-open" href="kelas-6/latihan-pancasila-kelas6-sem1.html">Mulai Latihan →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </noscript>
+    </main>
+
+    <div id="empty-state" class="empty-state">
+      Tidak ada latihan soal yang cocok dengan kata kunci pencarian. Coba hapus filter atau gunakan kata kunci lain.
+    </div>
+
+    <footer>
+      Semua paket latihan berjalan langsung di browser tanpa memerlukan koneksi internet setelah dimuat.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DAFTAR LATIHAN SOAL (TAMBAHKAN ENTRI BARU DI SINI SAAT MEMBUAT SOAL BARU)
+    // Gunakan path relatif (tanpa "/" di awal) agar kompatibel dengan GitHub Pages
+    // =========================================================================
+    const QUIZ_CATALOG = [
+      {
+        kelas: "Kelas 6 SD",
+        semester: "Semester 1",
+        mapel: "Pendidikan Agama Islam & Budi Pekerti",
+        judul: "PAI & Budi Pekerti — Kelas 6 Semester 1",
+        href: "kelas-6/latihan-pai-kelas6-sem1.html",
+        rujukan: "Buku PAI & Budi Pekerti Kelas VI (Kurikulum Merdeka Revisi), Moh. Masrun S., dkk. — Erlangga",
+        jumlah_soal: "15 PG • 5 Isian • 5 Uraian",
+        topik: [
+          "Arti akhlak kepada sesama & penerapannya sehari-hari",
+          "Menjaga kerukunan beragama dengan sikap toleransi (tasamuh)",
+          "Arti, pengorbanan, dan jasa-jasa Al-Khulafa Al-Rasyidin"
+        ]
+      },
+      {
+        kelas: "Kelas 6 SD",
+        semester: "Semester 1",
+        mapel: "Pendidikan Pancasila",
+        judul: "Pendidikan Pancasila — Kelas 6 Semester 1",
+        href: "kelas-6/latihan-pancasila-kelas6-sem1.html",
+        rujukan: "Buku Pendidikan Pancasila Kelas VI (Kurikulum Merdeka Revisi — PM), Tim Harmoni Garuda — Erlangga",
+        jumlah_soal: "15 PG • 5 Isian • 5 Uraian",
+        topik: [
+          "Masa pendudukan Jepang hingga pembentukan BPUPKI",
+          "Perumusan Pancasila (Sidang BPUPKI & Panitia Sembilan)",
+          "Proklamasi, penetapan Pancasila, peran tokoh, & keteladanan"
+        ]
+      }
+    ];
+
+    let activeKelas = "Semua";
+    let searchQuery = "";
+
+    function renderFilters() {
+      const container = document.getElementById("kelas-filters");
+      const kelasList = ["Semua", ...new Set(QUIZ_CATALOG.map(q => q.kelas))];
+      container.innerHTML = kelasList.map(k => `
+        <button
+          type="button"
+          class="filter-btn ${k === activeKelas ? "active" : ""}"
+          data-kelas="${k}"
+        >${k}</button>
+      `).join("");
+
+      container.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeKelas = btn.dataset.kelas;
+          renderFilters();
+          renderCatalog();
+        });
+      });
+    }
+
+    function matchesFilter(item) {
+      if (activeKelas !== "Semua" && item.kelas !== activeKelas) return false;
+      if (!searchQuery) return true;
+      const q = searchQuery.toLowerCase();
+      const haystack = [
+        item.kelas,
+        item.semester,
+        item.mapel,
+        item.judul,
+        item.rujukan,
+        ...(item.topik || [])
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
+    }
+
+    function renderCatalog() {
+      const root = document.getElementById("catalog-root");
+      const empty = document.getElementById("empty-state");
+      const filtered = QUIZ_CATALOG.filter(matchesFilter);
+
+      if (filtered.length === 0) {
+        root.innerHTML = "";
+        empty.classList.add("visible");
+        return;
+      }
+
+      empty.classList.remove("visible");
+
+      const grouped = {};
+      filtered.forEach(item => {
+        if (!grouped[item.kelas]) grouped[item.kelas] = [];
+        grouped[item.kelas].push(item);
+      });
+
+      root.innerHTML = Object.entries(grouped).map(([kelas, items]) => `
+        <section class="kelas-section">
+          <h2 class="kelas-heading">
+            <span>${kelas}</span>
+            <span class="kelas-count">${items.length} Paket Latihan</span>
+          </h2>
+          <div class="cards-grid">
+            ${items.map(item => `
+              <article class="quiz-card">
+                <div class="card-badges">
+                  <span class="badge badge-primary">${item.mapel}</span>
+                  <span class="badge">${item.semester}</span>
+                </div>
+                <h3>${item.judul}</h3>
+                <p class="quiz-meta"><strong>Rujukan:</strong> ${item.rujukan}</p>
+                <ul class="quiz-topics">
+                  ${(item.topik || []).map(t => `<li>${t}</li>`).join("")}
+                </ul>
+                <div class="card-footer">
+                  <span class="q-summary">${item.jumlah_soal}</span>
+                  <a class="btn-open" href="${item.href}">Mulai Latihan →</a>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderCatalog();
+    });
+
+    renderFilters();
+    renderCatalog();
+  </script>
+</body>
+</html>
