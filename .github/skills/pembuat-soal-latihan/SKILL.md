@@ -25,12 +25,17 @@ Susun konten menjadi struktur data JSON yang meliputi:
 4. **Bagian C — Uraian / Essay (standar 5 soal):**
    - Sertakan `jawaban_ideal`, `rubrik` (poin penilaian), dan `skor_maksimal` untuk fitur penilaian mandiri (*self-assessment*) di halaman HTML.
 
-## Fase 3: Perakitan Output Single-Page HTML + JavaScript
+## Fase 3: Perakitan Output Single-Page HTML + JavaScript & Pembaruan Daftar Isi
 1. Baca file template di `assets/template-kuis.html`.
-2. Buat file HTML baru di workspace pengguna dengan penamaan deskriptif (contoh: `latihan-pai-kelas6-bab3-5.html`).
+2. Buat atau perbarui file HTML latihan di folder jenjang/kelas yang sesuai di workspace pengguna dengan penamaan deskriptif (contoh: `kelas-6/latihan-pai-kelas6-sem1.html`).
 3. Salin seluruh isi `assets/template-kuis.html` ke file tujuan, lalu ganti blok `const QUIZ_DATA = { ... };` dengan data JSON lengkap hasil Fase 2.
-4. **Aturan Validasi Teknis:**
+4. **Pembaruan Wajib `index.html` (Daftar Isi GitHub Pages):**
+   - Setiap kali ada **penambahan latihan soal baru** maupun **perubahan/pembaruan latihan soal yang sudah ada** (judul, jumlah soal, topik, rujukan, atau nama/lokasi file), **selalu perbarui `index.html`** di root workspace.
+   - Tambahkan atau sesuaikan entri pada array `const QUIZ_CATALOG = [ ... ];` (`kelas`, `semester`, `mapel`, `judul`, `href`, `rujukan`, `jumlah_soal`, `topik`) serta sinkronkan daftar cadangan di dalam blok `<noscript>`.
+   - Gunakan **path relatif** pada `href` tanpa diawali `/` (contoh: `kelas-6/latihan-pai-kelas6-sem1.html`) agar tetap berfungsi baik secara lokal maupun saat dipublikasikan melalui GitHub Pages.
+5. **Aturan Validasi Teknis:**
    - Pastikan seluruh indikator kisi-kisi terwakili secara merata pada soal.
    - Pastikan tidak ada karakter kutip tidak ter-escape di dalam string JSON yang dapat memicu *SyntaxError* JavaScript.
    - Jangan gunakan library CDN eksternal agar file dapat dijalankan 100% offline.
-5. Setelah file selesai dibuat, sampaikan lokasi file dan cara membukanya di browser kepada pengguna.
+   - Pastikan setiap `href` di `index.html` valid, relatif, dan merujuk ke file HTML yang benar-benar ada di workspace.
+6. Setelah file latihan dan `index.html` selesai dibuat/diperbarui, sampaikan lokasi file, ringkasan pembaruan `index.html`, dan cara membukanya di browser kepada pengguna.
