@@ -28,7 +28,7 @@ Susun konten menjadi struktur data JSON yang meliputi:
 ## Fase 3: Perakitan Output Single-Page HTML + JavaScript & Pembaruan Daftar Isi
 1. Baca file template di `assets/template-kuis.html`.
 2. Buat atau perbarui file HTML latihan di folder jenjang/kelas yang sesuai di workspace pengguna dengan penamaan deskriptif (contoh: `kelas-6/latihan-pai-kelas6-sem1.html`).
-3. Salin seluruh isi `assets/template-kuis.html` ke file tujuan, lalu ganti blok `const QUIZ_DATA = { ... };` dengan data JSON lengkap hasil Fase 2.
+3. Salin seluruh isi `assets/template-kuis.html` ke file tujuan, lalu ganti blok `const QUIZ_DATA = { ... };` dengan data JSON lengkap hasil Fase 2. Pastikan properti `index_url` diisi path relatif menuju `index.html` (misalnya `"../index.html"` untuk file di dalam subfolder `kelas-6/` atau `"index.html"` jika di root) agar tombol navigasi kembali ke daftar isi selalu akurat.
 4. **Pembaruan Wajib `index.html` (Daftar Isi GitHub Pages):**
    - Setiap kali ada **penambahan latihan soal baru** maupun **perubahan/pembaruan latihan soal yang sudah ada** (judul, jumlah soal, topik, rujukan, atau nama/lokasi file), **selalu perbarui `index.html`** di root workspace.
    - Tambahkan atau sesuaikan entri pada array `const QUIZ_CATALOG = [ ... ];` (`kelas`, `semester`, `mapel`, `judul`, `href`, `rujukan`, `jumlah_soal`, `topik`) serta sinkronkan daftar cadangan di dalam blok `<noscript>`.

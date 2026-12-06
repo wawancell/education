@@ -63,7 +63,7 @@
       border-top: 1px solid var(--border);
     }
 
-    button {
+    button, .btn-link {
       cursor: pointer;
       font-size: 0.95rem;
       font-weight: 600;
@@ -71,6 +71,10 @@
       border-radius: 8px;
       border: 1px solid transparent;
       transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
@@ -244,6 +248,7 @@
       <h1 id="quiz-title">Latihan Soal Ujian</h1>
       <div class="meta-grid" id="quiz-meta"></div>
       <div class="toolbar">
+        <a href="../index.html" class="btn-outline btn-link" data-index-link="true" id="btn-back-index">← Kembali ke Daftar Isi</a>
         <button type="button" class="btn-outline" id="btn-toggle-materi">📖 Buka Ringkasan Materi</button>
         <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
       </div>
@@ -275,6 +280,7 @@
       <div class="action-footer">
         <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Periksa Jawaban & Hitung Skor</button>
         <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Ulangi Latihan</button>
+        <a href="../index.html" class="btn-outline btn-link btn-lg" data-index-link="true" id="btn-back-index-bottom">🏠 Daftar Isi</a>
       </div>
     </form>
 
@@ -647,6 +653,11 @@
     const essayScores = {};
 
     function init() {
+      if (QUIZ_DATA.index_url) {
+        document.querySelectorAll("[data-index-link]").forEach(el => {
+          el.setAttribute("href", QUIZ_DATA.index_url);
+        });
+      }
       document.title = QUIZ_DATA.judul;
       document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
       document.getElementById("quiz-meta").innerHTML = `
