@@ -580,6 +580,85 @@
       white-space: pre;
     }
 
+    /* Welcome Gate Overlay (Pilih Keluarga & Profil Awal) */
+    .welcome-modal-box {
+      max-width: 580px;
+      border-top: 5px solid var(--primary);
+    }
+    .welcome-code-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .welcome-profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .welcome-profile-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding: 14px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .welcome-profile-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
+    }
+    .welcome-profile-avatar {
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+    .welcome-profile-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .welcome-profile-grade {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .welcome-profile-xp {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .welcome-parent-card {
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .welcome-parent-card:hover {
+      border-color: #0f172a;
+      background: #f1f5f9;
+    }
+
     footer {
       margin-top: 40px;
       text-align: center;
@@ -598,6 +677,7 @@
       </div>
 
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-small-action" id="btn-open-welcome-gate" title="Pilih ulang pengguna atau ganti Kode Keluarga">🔄 Ganti Profil</button>
         <button type="button" class="sync-badge-btn" id="btn-open-sync-modal">📴 Lokal / Cloud</button>
         <div class="role-toggle-group" role="group" aria-label="Pilih tampilan Anak atau Orang Tua">
           <button type="button" class="role-btn active" id="btn-role-anak">🎒 Mode Anak</button>
@@ -732,6 +812,55 @@
     <footer>
       Semua paket latihan berjalan langsung di browser (100% Offline-First) dengan dukungan sinkronisasi keluarga ke Cloud saat terhubung internet.
     </footer>
+  </div>
+
+  <!-- Overlay Awal: Input Kode Keluarga & Pilih Profil Anak / Orang Tua -->
+  <div class="modal-backdrop" id="welcome-gate-modal" style="z-index: 200;">
+    <div class="modal-box welcome-modal-box">
+      <h3>👋 Selamat Datang! Siapa yang Belajar Hari Ini?</h3>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0 0 14px;">
+        Pastikan <strong>Kode Keluarga</strong> benar, lalu pilih namamu sebelum membuka daftar latihan agar skor, XP, dan lencana tercatat di profil yang tepat.
+      </p>
+
+      <div class="welcome-code-box">
+        <label for="welcome-family-code" style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">
+          🏠 Kode Keluarga
+        </label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input
+            type="text"
+            id="welcome-family-code"
+            value="PAMBUDI"
+            placeholder="Contoh: PAMBUDI"
+            style="flex:1; min-width:140px; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; font-size:0.95rem; text-transform:uppercase; font-weight:700;"
+          />
+          <button type="button" class="btn-small-action btn-small-primary" id="btn-welcome-load-code">🔄 Muat Kode</button>
+          <button type="button" class="btn-small-action" id="btn-welcome-new-code" title="Buat kode keluarga baru dengan profil awal">🎲 Buat Kode Baru</button>
+        </div>
+        <div id="welcome-sync-status" style="font-size:0.79rem; color:var(--muted); margin-top:6px;">
+          Memeriksa profil keluarga...
+        </div>
+      </div>
+
+      <div style="font-size:0.83rem; font-weight:700; margin-bottom:8px; color:var(--text);">
+        🎒 Pilih Profil Anak:
+      </div>
+      <div class="welcome-profiles-grid" id="welcome-profiles-grid"></div>
+
+      <div style="font-size:0.83rem; font-weight:700; margin:12px 0 8px; color:var(--text);">
+        🛡️ Atau Masuk Sebagai Orang Tua:
+      </div>
+      <button type="button" class="welcome-parent-card" id="btn-welcome-parent">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:1.75rem;">👨‍👩‍👧‍👦</span>
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:var(--text);">Orang Tua (Mode Pantauan)</strong>
+            <span style="font-size:0.78rem; color:var(--muted);">Lihat rekap skor, kisi-kisi lemah, &amp; setujui hadiah anak</span>
+          </div>
+        </div>
+        <span style="font-weight:700; color:var(--primary-dark); font-size:0.86rem;">Masuk →</span>
+      </button>
+    </div>
   </div>
 
   <!-- Modal Tambah / Ubah Profil Anak -->
@@ -934,7 +1063,15 @@
 
     const STORAGE_KEY = "edu_gamifikasi_v2";
     const AUTH_STORAGE_KEY = "edu_firebase_auth_v1";
+    const SESSION_PROFILE_CONFIRMED_KEY = "edu_session_profile_confirmed_v1";
+    const DEFAULT_FAMILY_CODE = "PAMBUDI";
     const AVATAR_OPTIONS = ["🦊", "🐯", "🐼", "🦁", "🐰", "🦉", "🚀", "🌟"];
+
+    const PAMBUDI_PRESETS = [
+      { id: "jeslyn", name: "Jeslyn", avatar: "🚀", grade: "Kelas 8 SMP" },
+      { id: "razqa", name: "Razqa", avatar: "🦊", grade: "Kelas 6 SD" },
+      { id: "emrick", name: "Emrick", avatar: "🦁", grade: "Kelas 5 SD" }
+    ];
 
     const BADGE_CATALOG = [
       { id: "kutu_buku", icon: "📚", name: "Kutu Buku", desc: "Baca 100% kartu rangkuman" },
@@ -969,18 +1106,8 @@
         };
       }
 
-      function createDefaultStore() {
-        return {
-          version: 2,
-          family_code: "",
-          active_child_id: "anak-1",
-          role_view: "anak",
-          preferences: { muted: false, quiz_mode: "latihan" },
-          children: {
-            "anak-1": createDefaultChild("anak-1", "Petualang Cilik", "🦊", "Kelas 6 SD")
-          },
-          pending_sync_queue: []
-        };
+      function isPlaceholderPetualangCilik(child) {
+        return String(child?.profile?.name || "").trim().toLowerCase() === "petualang cilik";
       }
 
       function sanitizeFamilyCode(code) {
@@ -1000,11 +1127,55 @@
         return out;
       }
 
+      function seedChildrenForFamily(storeObj, familyCode) {
+        const code = sanitizeFamilyCode(familyCode);
+        if (!storeObj.children || typeof storeObj.children !== "object") {
+          storeObj.children = {};
+        }
+        if (code === DEFAULT_FAMILY_CODE) {
+          // Hapus default profil "Petualang Cilik" untuk keluarga PAMBUDI
+          Object.keys(storeObj.children).forEach(cid => {
+            if (isPlaceholderPetualangCilik(storeObj.children[cid])) {
+              delete storeObj.children[cid];
+            }
+          });
+          // Pastikan profil preset PAMBUDI tersedia (cocokkan berdasarkan nama agar tidak duplikat)
+          const existingNames = new Set(
+            Object.values(storeObj.children).map(c => String(c?.profile?.name || "").trim().toLowerCase())
+          );
+          PAMBUDI_PRESETS.forEach(preset => {
+            if (!existingNames.has(preset.name.toLowerCase())) {
+              storeObj.children[preset.id] = createDefaultChild(preset.id, preset.name, preset.avatar, preset.grade);
+            }
+          });
+        } else if (code) {
+          // Hanya gunakan default profil "Petualang Cilik" saat kode keluarga baru/lain belum punya profil anak
+          if (Object.keys(storeObj.children).length === 0) {
+            storeObj.children["anak-1"] = createDefaultChild("anak-1", "Petualang Cilik", "🦊", "Kelas 6 SD");
+          }
+        }
+        return storeObj;
+      }
+
+      function createDefaultStore() {
+        return {
+          version: 2,
+          family_code: "",
+          active_child_id: "",
+          role_view: "anak",
+          onboarding_done: false,
+          preferences: { muted: false, quiz_mode: "latihan" },
+          children: {},
+          pending_sync_queue: []
+        };
+      }
+
       function ensureValidStore(raw) {
         const base = createDefaultStore();
         if (!raw || typeof raw !== "object") return base;
         base.family_code = typeof raw.family_code === "string" ? sanitizeFamilyCode(raw.family_code) : "";
         base.role_view = raw.role_view === "orang_tua" ? "orang_tua" : "anak";
+        base.onboarding_done = Boolean(raw.onboarding_done);
         if (raw.preferences && typeof raw.preferences === "object") {
           base.preferences.muted = Boolean(raw.preferences.muted);
           base.preferences.quiz_mode = raw.preferences.quiz_mode === "ujian" ? "ujian" : "latihan";
@@ -1035,10 +1206,13 @@
             base.children[safeCid] = def;
           });
         }
-        if (!base.children[raw.active_child_id]) {
-          base.active_child_id = Object.keys(base.children)[0];
-        } else {
+        if (base.family_code) {
+          seedChildrenForFamily(base, base.family_code);
+        }
+        if (raw.active_child_id && base.children[raw.active_child_id]) {
           base.active_child_id = raw.active_child_id;
+        } else {
+          base.active_child_id = Object.keys(base.children)[0] || "";
         }
         base.pending_sync_queue = Array.isArray(raw.pending_sync_queue) ? raw.pending_sync_queue.slice(-30) : [];
         return base;
@@ -1070,7 +1244,7 @@
 
       function getActiveChild(storeObj) {
         const s = storeObj || load();
-        return s.children[s.active_child_id] || Object.values(s.children)[0];
+        return s.children[s.active_child_id] || Object.values(s.children)[0] || null;
       }
 
       function computeChildTotalXp(child) {
@@ -1099,11 +1273,101 @@
         };
       }
 
+      function mergeChildRecords(lChild, rChild, cid) {
+        if ((rChild.profile?.updatedAt || 0) >= (lChild.profile?.updatedAt || 0)) {
+          lChild.profile = { ...lChild.profile, ...(rChild.profile || {}), id: cid };
+        }
+
+        Object.entries(rChild.progress?.claimed_cards || {}).forEach(([k, v]) => {
+          if (!lChild.progress.claimed_cards[k]) lChild.progress.claimed_cards[k] = v;
+        });
+
+        Object.entries(rChild.progress?.badges || {}).forEach(([k, v]) => {
+          if (!lChild.progress.badges[k]) {
+            lChild.progress.badges[k] = v;
+          } else {
+            lChild.progress.badges[k].count = Math.max(lChild.progress.badges[k].count || 1, v.count || 1);
+          }
+        });
+
+        Object.entries(rChild.progress?.quiz_stats || {}).forEach(([qid, rStat]) => {
+          const lStat = lChild.progress.quiz_stats[qid];
+          if (!lStat) {
+            lChild.progress.quiz_stats[qid] = rStat;
+          } else {
+            lChild.progress.quiz_stats[qid] = {
+              ...lStat,
+              ...((rStat.lastPlayedAt || 0) >= (lStat.lastPlayedAt || 0) ? rStat : {}),
+              bestScore: Math.max(lStat.bestScore || 0, rStat.bestScore || 0),
+              remediatedScore: Math.max(lStat.remediatedScore || 0, rStat.remediatedScore || 0),
+              attempts: Math.max(lStat.attempts || 0, rStat.attempts || 0),
+              readAllMateri: Boolean(lStat.readAllMateri || rStat.readAllMateri),
+              masterAchieved: Boolean(lStat.masterAchieved || rStat.masterAchieved)
+            };
+          }
+        });
+
+        Object.entries(rChild.progress?.daily_log || {}).forEach(([day, rLog]) => {
+          const lLog = lChild.progress.daily_log[day];
+          if (!lLog || (rLog.xpEarned || 0) > (lLog.xpEarned || 0)) {
+            lChild.progress.daily_log[day] = rLog;
+          }
+        });
+
+        if ((rChild.progress?.companion_request?.requestedAt || 0) > (lChild.progress?.companion_request?.requestedAt || 0)) {
+          lChild.progress.companion_request = rChild.progress.companion_request;
+        }
+
+        Object.entries(rChild.session_logs || {}).forEach(([sid, rSess]) => {
+          const lSess = lChild.session_logs[sid];
+          if (!lSess || (rSess.finalScore || 0) >= (lSess.finalScore || 0)) {
+            lChild.session_logs[sid] = rSess;
+          }
+        });
+
+        if (rChild.parent_controls) {
+          const rAppr = Array.isArray(rChild.parent_controls.approvedClaimsHistory) ? rChild.parent_controls.approvedClaimsHistory : [];
+          const lAppr = Array.isArray(lChild.parent_controls.approvedClaimsHistory) ? lChild.parent_controls.approvedClaimsHistory : [];
+          if ((rChild.parent_controls.updatedAt || 0) >= (lChild.parent_controls.updatedAt || 0) || rAppr.length > lAppr.length) {
+            lChild.parent_controls = {
+              ...lChild.parent_controls,
+              ...rChild.parent_controls,
+              approvedClaimsHistory: rAppr.length >= lAppr.length ? rAppr : lAppr
+            };
+          }
+        }
+      }
+
       function mergeRemoteFamily(remoteData) {
         if (!remoteData || typeof remoteData !== "object" || !remoteData.children) return load();
         const local = load();
+        const isPambudi = local.family_code === DEFAULT_FAMILY_CODE;
+        const presetIds = new Set(PAMBUDI_PRESETS.map(p => p.id));
+
         Object.entries(remoteData.children).forEach(([cid, rChild]) => {
           if (!rChild || typeof rChild !== "object") return;
+          if (isPambudi && isPlaceholderPetualangCilik(rChild)) {
+            return;
+          }
+
+          // Jika ada profil preset lokal (mis. "jeslyn") dengan nama sama tetapi ID di cloud berbeda (mis. "anak-xxx"),
+          // migrasi ke ID cloud agar tidak muncul tab ganda.
+          const remoteNameLower = String(rChild.profile?.name || "").trim().toLowerCase();
+          if (!local.children[cid] && remoteNameLower) {
+            const matchedLocalId = Object.keys(local.children).find(lid => {
+              const lc = local.children[lid];
+              return lid !== cid && presetIds.has(lid) && String(lc?.profile?.name || "").trim().toLowerCase() === remoteNameLower;
+            });
+            if (matchedLocalId) {
+              local.children[cid] = local.children[matchedLocalId];
+              local.children[cid].profile.id = cid;
+              delete local.children[matchedLocalId];
+              if (local.active_child_id === matchedLocalId) {
+                local.active_child_id = cid;
+              }
+            }
+          }
+
           if (!local.children[cid]) {
             local.children[cid] = createDefaultChild(
               cid,
@@ -1112,74 +1376,14 @@
               rChild.profile?.grade || "Kelas 6 SD"
             );
           }
-          const lChild = local.children[cid];
-
-          if ((rChild.profile?.updatedAt || 0) >= (lChild.profile?.updatedAt || 0)) {
-            lChild.profile = { ...lChild.profile, ...(rChild.profile || {}), id: cid };
-          }
-
-          Object.entries(rChild.progress?.claimed_cards || {}).forEach(([k, v]) => {
-            if (!lChild.progress.claimed_cards[k]) lChild.progress.claimed_cards[k] = v;
-          });
-
-          Object.entries(rChild.progress?.badges || {}).forEach(([k, v]) => {
-            if (!lChild.progress.badges[k]) {
-              lChild.progress.badges[k] = v;
-            } else {
-              lChild.progress.badges[k].count = Math.max(lChild.progress.badges[k].count || 1, v.count || 1);
-            }
-          });
-
-          Object.entries(rChild.progress?.quiz_stats || {}).forEach(([qid, rStat]) => {
-            const lStat = lChild.progress.quiz_stats[qid];
-            if (!lStat) {
-              lChild.progress.quiz_stats[qid] = rStat;
-            } else {
-              lChild.progress.quiz_stats[qid] = {
-                ...lStat,
-                ...((rStat.lastPlayedAt || 0) >= (lStat.lastPlayedAt || 0) ? rStat : {}),
-                bestScore: Math.max(lStat.bestScore || 0, rStat.bestScore || 0),
-                remediatedScore: Math.max(lStat.remediatedScore || 0, rStat.remediatedScore || 0),
-                attempts: Math.max(lStat.attempts || 0, rStat.attempts || 0),
-                readAllMateri: Boolean(lStat.readAllMateri || rStat.readAllMateri),
-                masterAchieved: Boolean(lStat.masterAchieved || rStat.masterAchieved)
-              };
-            }
-          });
-
-          Object.entries(rChild.progress?.daily_log || {}).forEach(([day, rLog]) => {
-            const lLog = lChild.progress.daily_log[day];
-            if (!lLog || (rLog.xpEarned || 0) > (lLog.xpEarned || 0)) {
-              lChild.progress.daily_log[day] = rLog;
-            }
-          });
-
-          if ((rChild.progress?.companion_request?.requestedAt || 0) > (lChild.progress?.companion_request?.requestedAt || 0)) {
-            lChild.progress.companion_request = rChild.progress.companion_request;
-          }
-
-          Object.entries(rChild.session_logs || {}).forEach(([sid, rSess]) => {
-            const lSess = lChild.session_logs[sid];
-            if (!lSess || (rSess.finalScore || 0) >= (lSess.finalScore || 0)) {
-              lChild.session_logs[sid] = rSess;
-            }
-          });
-
-          if (rChild.parent_controls) {
-            const rAppr = Array.isArray(rChild.parent_controls.approvedClaimsHistory) ? rChild.parent_controls.approvedClaimsHistory : [];
-            const lAppr = Array.isArray(lChild.parent_controls.approvedClaimsHistory) ? lChild.parent_controls.approvedClaimsHistory : [];
-            if ((rChild.parent_controls.updatedAt || 0) >= (lChild.parent_controls.updatedAt || 0) || rAppr.length > lAppr.length) {
-              lChild.parent_controls = {
-                ...lChild.parent_controls,
-                ...rChild.parent_controls,
-                approvedClaimsHistory: rAppr.length >= lAppr.length ? rAppr : lAppr
-              };
-            }
-          }
+          mergeChildRecords(local.children[cid], rChild, cid);
         });
 
+        if (local.family_code) {
+          seedChildrenForFamily(local, local.family_code);
+        }
         if (!local.children[local.active_child_id]) {
-          local.active_child_id = Object.keys(local.children)[0];
+          local.active_child_id = Object.keys(local.children)[0] || "";
         }
         return save(local);
       }
@@ -1190,6 +1394,8 @@
         sanitizeFamilyCode,
         sanitizeRtdbKey,
         createDefaultChild,
+        isPlaceholderPetualangCilik,
+        seedChildrenForFamily,
         getActiveChild,
         computeChildTotalXp,
         getMasterCycleStats,
@@ -1307,6 +1513,18 @@
         return `${base}/edu_gamifikasi/${cleanPath}.json${token ? `?auth=${encodeURIComponent(token)}` : ""}`;
       }
 
+      async function deleteChildFromCloud(familyCode, childId) {
+        const code = StorageManager.sanitizeFamilyCode(familyCode);
+        if (!code || !childId || !navigator.onLine) return false;
+        try {
+          const url = await buildUrl(`families/${code}/children/${childId}`);
+          await FirebaseAuthClient.fetchWithTimeout(url, { method: "DELETE" });
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
       async function pullFamily(familyCode) {
         const code = StorageManager.sanitizeFamilyCode(familyCode || StorageManager.load().family_code);
         if (!code) { setStatus("local"); return null; }
@@ -1327,6 +1545,14 @@
           const data = await res.json();
           if (data && typeof data === "object") {
             StorageManager.mergeRemoteFamily(data);
+            // Bersihkan profil placeholder "Petualang Cilik" dari cloud PAMBUDI bila masih tersisa
+            if (code === DEFAULT_FAMILY_CODE && data.children) {
+              Object.entries(data.children).forEach(([cid, cval]) => {
+                if (StorageManager.isPlaceholderPetualangCilik(cval)) {
+                  deleteChildFromCloud(DEFAULT_FAMILY_CODE, cid);
+                }
+              });
+            }
           }
           setStatus("synced");
           return data;
@@ -1334,6 +1560,29 @@
           setStatus("offline");
           return null;
         }
+      }
+
+      async function switchFamilyAndPull(newCode) {
+        const clean = StorageManager.sanitizeFamilyCode(newCode);
+        const store = StorageManager.load();
+        if (!clean) {
+          store.family_code = "";
+          StorageManager.save(store);
+          setStatus("local");
+          return null;
+        }
+        if (store.family_code !== clean) {
+          store.family_code = clean;
+          store.children = {};
+          store.active_child_id = "";
+          StorageManager.seedChildrenForFamily(store, clean);
+          StorageManager.save(store);
+        } else {
+          StorageManager.seedChildrenForFamily(store, clean);
+          StorageManager.save(store);
+        }
+        const remote = await pullFamily(clean);
+        return remote;
       }
 
       async function pushChildProfileAndProgress(childId) {
@@ -1417,6 +1666,7 @@
         getLastSyncedAt: () => lastSyncedAt,
         onStatus(fn) { onStatusChange = fn; },
         pullFamily,
+        switchFamilyAndPull,
         pushChildProfileAndProgress,
         pushParentControls,
         pushAllLocalChildren
@@ -1490,6 +1740,40 @@
         .replace(/"/g, "&quot;");
     }
 
+    function sortChildrenForDisplay(childrenObj, familyCode) {
+      const list = Object.values(childrenObj || {});
+      if (StorageManager.sanitizeFamilyCode(familyCode) === DEFAULT_FAMILY_CODE) {
+        const order = { jeslyn: 1, razqa: 2, emrick: 3 };
+        list.sort((a, b) => {
+          const na = String(a?.profile?.name || "").trim().toLowerCase();
+          const nb = String(b?.profile?.name || "").trim().toLowerCase();
+          const oa = order[na] || 99;
+          const ob = order[nb] || 99;
+          if (oa !== ob) return oa - ob;
+          return (a?.profile?.createdAt || 0) - (b?.profile?.createdAt || 0);
+        });
+      }
+      return list;
+    }
+
+    function resolveDefaultKelasForChild(child) {
+      const grade = String(child?.profile?.grade || "").trim();
+      if (!grade) return "Semua";
+      const availableKelas = [...new Set(QUIZ_CATALOG.map(q => q.kelas))];
+      const exact = availableKelas.find(k => k.toLowerCase() === grade.toLowerCase());
+      if (exact) return exact;
+      const numMatch = grade.match(/\b(\d{1,2})\b/);
+      if (numMatch) {
+        const byNum = availableKelas.find(k => new RegExp(`\\b${numMatch[1]}\\b`).test(k));
+        if (byNum) return byNum;
+      }
+      return "Semua";
+    }
+
+    function applyDefaultKelasFilterForChild(child) {
+      activeKelas = resolveDefaultKelasForChild(child);
+    }
+
     function applyUrlParams() {
       try {
         const params = new URLSearchParams(window.location.search);
@@ -1499,6 +1783,7 @@
         let changed = false;
         if (fc && fc !== store.family_code) {
           store.family_code = fc;
+          StorageManager.seedChildrenForFamily(store, fc);
           changed = true;
         }
         if (childParam && store.children[childParam] && store.active_child_id !== childParam) {
@@ -1506,7 +1791,10 @@
           changed = true;
         }
         if (changed) StorageManager.save(store);
-      } catch (_) {}
+        return { fc, childParam };
+      } catch (_) {
+        return { fc: "", childParam: "" };
+      }
     }
 
     // =========================================================================
@@ -1515,7 +1803,7 @@
     function renderTopBar() {
       const store = StorageManager.load();
       const tabsRoot = document.getElementById("child-tabs-root");
-      tabsRoot.innerHTML = Object.values(store.children).map(c => {
+      tabsRoot.innerHTML = sortChildrenForDisplay(store.children, store.family_code).map(c => {
         const isActive = c.profile.id === store.active_child_id;
         return `
           <button
@@ -1562,16 +1850,19 @@
       store.active_child_id = childId;
       parentSelectedChildId = childId;
       StorageManager.save(store);
+      if (store.role_view !== "orang_tua") {
+        applyDefaultKelasFilterForChild(store.children[childId]);
+      }
       renderAll();
     };
 
     function renderChildDashboard() {
       const store = StorageManager.load();
       const dashSection = document.getElementById("adventurer-dashboard");
-      dashSection.style.display = store.role_view === "orang_tua" ? "none" : "block";
-      if (store.role_view === "orang_tua") return;
-
       const child = StorageManager.getActiveChild(store);
+      dashSection.style.display = (store.role_view === "orang_tua" || !child) ? "none" : "block";
+      if (store.role_view === "orang_tua" || !child) return;
+
       const theme = detectThemeFromGrade(child.profile.grade);
       const totalXp = StorageManager.computeChildTotalXp(child);
       const lvl = calculateLevel(totalXp, theme);
@@ -1693,7 +1984,7 @@
       const weekAgo = now - 7 * 24 * 3600 * 1000;
 
       // 1. Overview Lintas Anak
-      document.getElementById("parent-children-overview").innerHTML = Object.values(store.children).map(c => {
+      document.getElementById("parent-children-overview").innerHTML = sortChildrenForDisplay(store.children, store.family_code).map(c => {
         const cid = c.profile.id;
         const xp = StorageManager.computeChildTotalXp(c);
         const lvl = calculateLevel(xp, detectThemeFromGrade(c.profile.grade));
@@ -2046,7 +2337,7 @@
       const targetId = editChildId || store.active_child_id;
       const child = store.children[targetId];
 
-      document.getElementById("existing-children-manage-list").innerHTML = Object.values(store.children).map(c => {
+      document.getElementById("existing-children-manage-list").innerHTML = sortChildrenForDisplay(store.children, store.family_code).map(c => {
         const xp = StorageManager.computeChildTotalXp(c);
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border:1px solid var(--border); border-radius:8px; background:#f8fafc; font-size:0.84rem;">
@@ -2112,6 +2403,7 @@
         const store = StorageManager.load();
         store.role_view = "anak";
         StorageManager.save(store);
+        applyDefaultKelasFilterForChild(StorageManager.getActiveChild(store));
         renderAll();
       });
 
@@ -2151,12 +2443,44 @@
         store.active_child_id = targetId;
         parentSelectedChildId = targetId;
         StorageManager.save(store);
+        if (store.role_view !== "orang_tua") {
+          applyDefaultKelasFilterForChild(store.children[targetId]);
+        }
 
         document.getElementById("child-profile-modal").classList.remove("open");
         renderAll();
         await FirebaseSyncManager.pushChildProfileAndProgress(targetId);
         renderTopBar();
       });
+
+      document.getElementById("btn-open-welcome-gate").addEventListener("click", openWelcomeGate);
+
+      document.getElementById("btn-welcome-load-code").addEventListener("click", async () => {
+        const raw = document.getElementById("welcome-family-code").value;
+        const clean = StorageManager.sanitizeFamilyCode(raw) || DEFAULT_FAMILY_CODE;
+        document.getElementById("welcome-family-code").value = clean;
+        await loadWelcomeFamilyCode(clean);
+      });
+
+      document.getElementById("welcome-family-code").addEventListener("keydown", async (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const clean = StorageManager.sanitizeFamilyCode(e.target.value) || DEFAULT_FAMILY_CODE;
+          e.target.value = clean;
+          await loadWelcomeFamilyCode(clean);
+        }
+      });
+
+      document.getElementById("btn-welcome-new-code").addEventListener("click", async () => {
+        const words = ["CERIA", "PINTAR", "JUARA", "BINTANG", "GARUDA", "HEBAT"];
+        const w = words[Math.floor(Math.random() * words.length)];
+        const num = Math.floor(1000 + Math.random() * 9000);
+        const newCode = `${w}-${num}`;
+        document.getElementById("welcome-family-code").value = newCode;
+        await loadWelcomeFamilyCode(newCode, { isNewCode: true });
+      });
+
+      document.getElementById("btn-welcome-parent").addEventListener("click", selectWelcomeParent);
 
       document.getElementById("btn-open-sync-modal").addEventListener("click", openCloudSyncModal);
       document.getElementById("btn-parent-sync-settings").addEventListener("click", openCloudSyncModal);
@@ -2173,19 +2497,19 @@
 
       document.getElementById("btn-connect-code").addEventListener("click", async () => {
         const clean = StorageManager.sanitizeFamilyCode(document.getElementById("input-family-code").value);
-        const store = StorageManager.load();
-        store.family_code = clean;
-        StorageManager.save(store);
         const fb = document.getElementById("sync-modal-feedback");
 
         if (!clean) {
+          const store = StorageManager.load();
+          store.family_code = "";
+          StorageManager.save(store);
           fb.textContent = "Kode Keluarga dikosongkan. Mode penyimpanan lokal aktif.";
           renderAll();
           return;
         }
 
         fb.textContent = "🔄 Menghubungkan & menyinkronkan dengan Firebase Realtime Database...";
-        await FirebaseSyncManager.pullFamily(clean);
+        await FirebaseSyncManager.switchFamilyAndPull(clean);
         await FirebaseSyncManager.pushAllLocalChildren();
         renderAll();
 
@@ -2233,15 +2557,199 @@
       });
     }
 
-    async function initPortal() {
-      applyUrlParams();
-      FirebaseSyncManager.onStatus(() => renderTopBar());
-      bindIndexEvents();
+    // =========================================================================
+    // OVERLAY AWAL: INPUT KODE KELUARGA & PILIH PROFIL ANAK / ORANG TUA
+    // =========================================================================
+    function renderWelcomeProfiles() {
+      const store = StorageManager.load();
+      const grid = document.getElementById("welcome-profiles-grid");
+      const children = sortChildrenForDisplay(store.children, store.family_code);
+
+      if (children.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.85rem; color:var(--muted);">Belum ada profil anak. Klik "Muat Kode" atau "Buat Kode Baru".</div>`;
+        return;
+      }
+
+      grid.innerHTML = children.map(c => {
+        const xp = StorageManager.computeChildTotalXp(c);
+        const lvl = calculateLevel(xp, detectThemeFromGrade(c.profile.grade));
+        return `
+          <button
+            type="button"
+            class="welcome-profile-card"
+            onclick="selectWelcomeChild('${c.profile.id}')"
+          >
+            <span class="welcome-profile-avatar">${c.profile.avatar || "🦊"}</span>
+            <span class="welcome-profile-name">${escapeHtml(c.profile.name)}</span>
+            <span class="welcome-profile-grade">${escapeHtml(c.profile.grade || "SD")}</span>
+            <span class="welcome-profile-xp">${lvl.icon} Lv.${lvl.level} • ${xp} XP</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateWelcomeStatusText(msg) {
+      const el = document.getElementById("welcome-sync-status");
+      if (el) el.textContent = msg;
+    }
+
+    async function loadWelcomeFamilyCode(code, opts = {}) {
+      const clean = StorageManager.sanitizeFamilyCode(code) || DEFAULT_FAMILY_CODE;
+      updateWelcomeStatusText(`🔄 Memuat profil keluarga ${clean}...`);
+      const store = StorageManager.load();
+      if (store.family_code !== clean) {
+        store.family_code = clean;
+        store.children = {};
+        store.active_child_id = "";
+        StorageManager.seedChildrenForFamily(store, clean);
+        StorageManager.save(store);
+      } else {
+        StorageManager.seedChildrenForFamily(store, clean);
+        StorageManager.save(store);
+      }
+      renderWelcomeProfiles();
+
+      const remote = await FirebaseSyncManager.pullFamily(clean);
+      renderWelcomeProfiles();
+
+      const st = FirebaseSyncManager.getStatus();
+      if (opts.isNewCode) {
+        if (st === "synced") {
+          await FirebaseSyncManager.pushAllLocalChildren();
+          updateWelcomeStatusText(`✨ Kode keluarga baru ${clean} siap digunakan (profil awal: Petualang Cilik).`);
+        } else {
+          updateWelcomeStatusText(`✨ Kode baru ${clean} dibuat (mode lokal/offline, profil awal: Petualang Cilik).`);
+        }
+      } else if (st === "synced") {
+        updateWelcomeStatusText(
+          remote && remote.children
+            ? `☁️ Tersinkron dengan keluarga ${clean}. Silakan pilih profilmu!`
+            : `☁️ Terhubung dengan kode ${clean}. Silakan pilih profil!`
+        );
+      } else if (st === "permission_denied") {
+        updateWelcomeStatusText(`⚠️ Cloud menolak akses untuk ${clean}. Kamu tetap bisa memilih profil secara lokal.`);
+      } else {
+        updateWelcomeStatusText(`📴 Offline — profil keluarga ${clean} siap dipilih secara lokal.`);
+      }
+    }
+
+    window.selectWelcomeChild = async function(childId) {
+      const rawCode = document.getElementById("welcome-family-code").value;
+      const cleanCode = StorageManager.sanitizeFamilyCode(rawCode) || DEFAULT_FAMILY_CODE;
+      const store = StorageManager.load();
+      if (store.family_code !== cleanCode) {
+        store.family_code = cleanCode;
+        store.children = {};
+        StorageManager.seedChildrenForFamily(store, cleanCode);
+      }
+      if (!store.children[childId]) return;
+      store.active_child_id = childId;
+      store.role_view = "anak";
+      store.onboarding_done = true;
+      parentSelectedChildId = childId;
+      StorageManager.save(store);
+
+      try { window.sessionStorage.setItem(SESSION_PROFILE_CONFIRMED_KEY, "1"); } catch (_) {}
+      document.getElementById("welcome-gate-modal").classList.remove("open");
+      applyDefaultKelasFilterForChild(store.children[childId]);
       renderAll();
 
+      // Tarik dulu data terbaru dari cloud agar tidak menimpa progres yang sudah ada;
+      // hanya unggah bila profil anak tersebut belum ada di cloud.
+      const activeName = String(store.children[childId]?.profile?.name || "").trim().toLowerCase();
+      const remote = await FirebaseSyncManager.pullFamily(cleanCode);
+      const afterPull = StorageManager.load();
+      const matchedAfterPull = Object.values(afterPull.children).find(
+        c => String(c?.profile?.name || "").trim().toLowerCase() === activeName
+      );
+      if (matchedAfterPull && matchedAfterPull.profile.id !== afterPull.active_child_id) {
+        afterPull.active_child_id = matchedAfterPull.profile.id;
+        StorageManager.save(afterPull);
+      }
+      const remoteHasChild = Boolean(
+        remote?.children && Object.values(remote.children).some(
+          rc => String(rc?.profile?.name || "").trim().toLowerCase() === activeName
+        )
+      );
+      if (!remoteHasChild && FirebaseSyncManager.getStatus() === "synced") {
+        await FirebaseSyncManager.pushChildProfileAndProgress(StorageManager.load().active_child_id);
+      }
+      applyDefaultKelasFilterForChild(StorageManager.getActiveChild(StorageManager.load()));
+      renderAll();
+    };
+
+    async function selectWelcomeParent() {
+      const rawCode = document.getElementById("welcome-family-code").value;
+      const cleanCode = StorageManager.sanitizeFamilyCode(rawCode) || DEFAULT_FAMILY_CODE;
       const store = StorageManager.load();
-      if (store.family_code) {
+      if (store.family_code !== cleanCode) {
+        store.family_code = cleanCode;
+        StorageManager.seedChildrenForFamily(store, cleanCode);
+      }
+      store.role_view = "orang_tua";
+      store.onboarding_done = true;
+      if (!store.active_child_id || !store.children[store.active_child_id]) {
+        store.active_child_id = Object.keys(store.children)[0] || "";
+      }
+      parentSelectedChildId = store.active_child_id;
+      StorageManager.save(store);
+
+      try { window.sessionStorage.setItem(SESSION_PROFILE_CONFIRMED_KEY, "1"); } catch (_) {}
+      document.getElementById("welcome-gate-modal").classList.remove("open");
+      activeKelas = "Semua";
+      renderAll();
+
+      await FirebaseSyncManager.pullFamily(cleanCode);
+      renderAll();
+    }
+
+    async function openWelcomeGate() {
+      const store = StorageManager.load();
+      const targetCode = store.family_code || DEFAULT_FAMILY_CODE;
+      document.getElementById("welcome-family-code").value = targetCode;
+      document.getElementById("welcome-gate-modal").classList.add("open");
+      await loadWelcomeFamilyCode(targetCode);
+    }
+
+    async function initPortal() {
+      const urlInfo = applyUrlParams();
+      FirebaseSyncManager.onStatus(() => renderTopBar());
+      bindIndexEvents();
+      const initialStore = StorageManager.load();
+      if (initialStore.role_view !== "orang_tua") {
+        applyDefaultKelasFilterForChild(StorageManager.getActiveChild(initialStore));
+      }
+      renderAll();
+
+      let sessionConfirmed = false;
+      try {
+        sessionConfirmed = window.sessionStorage.getItem(SESSION_PROFILE_CONFIRMED_KEY) === "1";
+      } catch (_) {}
+
+      const store = StorageManager.load();
+      const returnedFromQuiz = Boolean(urlInfo.fc && urlInfo.child && store.children[urlInfo.child]);
+
+      if (returnedFromQuiz) {
+        try { window.sessionStorage.setItem(SESSION_PROFILE_CONFIRMED_KEY, "1"); } catch (_) {}
+        if (store.family_code) {
+          await FirebaseSyncManager.pullFamily(store.family_code);
+          const refreshed = StorageManager.load();
+          if (refreshed.role_view !== "orang_tua") {
+            applyDefaultKelasFilterForChild(StorageManager.getActiveChild(refreshed));
+          }
+          renderAll();
+        }
+        return;
+      }
+
+      if (!sessionConfirmed || !store.onboarding_done || !store.family_code || !StorageManager.getActiveChild(store)) {
+        await openWelcomeGate();
+      } else if (store.family_code) {
         await FirebaseSyncManager.pullFamily(store.family_code);
+        const refreshed = StorageManager.load();
+        if (refreshed.role_view !== "orang_tua") {
+          applyDefaultKelasFilterForChild(StorageManager.getActiveChild(refreshed));
+        }
         renderAll();
       }
     }
