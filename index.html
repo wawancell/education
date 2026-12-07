@@ -715,6 +715,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-small-action" id="btn-parent-refresh">🔄 Muat Data Cloud Terbaru</button>
           <button type="button" class="btn-small-action" id="btn-parent-sync-settings">☁️ Kode Keluarga &amp; Cadangan</button>
+          <button type="button" class="btn-small-action" id="btn-scroll-pin-settings">🔐 Pengaturan PIN</button>
         </div>
       </div>
 
@@ -725,6 +726,8 @@
       <div class="parent-subbox" id="parent-weak-kisi-box"></div>
 
       <div class="parent-subbox" id="parent-sessions-history-box"></div>
+
+      <div class="parent-subbox" id="parent-pin-settings-box"></div>
     </section>
 
     <header class="hero">
@@ -864,6 +867,33 @@
         </div>
         <span style="font-weight:700; color:var(--primary-dark); font-size:0.86rem;">Masuk →</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Modal Proteksi PIN Orang Tua -->
+  <div class="modal-backdrop" id="parent-pin-modal" style="z-index: 220;">
+    <div class="modal-box" style="max-width: 400px;">
+      <h3>🔐 Masukkan PIN Orang Tua</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin:0 0 12px;">
+        Masukkan PIN Orang Tua (4–8 digit angka) untuk membuka Dashboard Pantauan &amp; pengaturan keluarga.
+      </p>
+      <div class="form-field">
+        <label for="parent-pin-input">PIN Orang Tua</label>
+        <input
+          type="password"
+          id="parent-pin-input"
+          inputmode="numeric"
+          maxlength="8"
+          autocomplete="off"
+          placeholder="••••"
+          style="letter-spacing: 0.25em; font-size: 1.15rem; font-weight: 700; text-align: center;"
+        />
+        <div id="parent-pin-error" style="font-size:0.81rem; color:#dc2626; margin-top:6px; min-height:18px;"></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button type="button" class="btn-small-action" id="btn-cancel-parent-pin">Batal</button>
+        <button type="button" class="btn-small-action btn-small-primary" id="btn-submit-parent-pin">🔓 Buka Dashboard</button>
+      </div>
     </div>
   </div>
 
@@ -1068,7 +1098,9 @@
     const STORAGE_KEY = "edu_gamifikasi_v2";
     const AUTH_STORAGE_KEY = "edu_firebase_auth_v1";
     const SESSION_PROFILE_CONFIRMED_KEY = "edu_session_profile_confirmed_v1";
+    const SESSION_PARENT_UNLOCKED_KEY = "edu_session_parent_unlocked_v1";
     const DEFAULT_FAMILY_CODE = "PAMBUDI";
+    const DEFAULT_PARENT_PIN = "1234";
     const AVATAR_OPTIONS = ["🦊", "🐯", "🐼", "🦁", "🐰", "🦉", "🚀", "🌟"];
 
     const PAMBUDI_PRESETS = [
@@ -1116,6 +1148,10 @@
 
       function sanitizeFamilyCode(code) {
         return (code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      }
+
+      function sanitizePin(pin) {
+        return String(pin || "").replace(/\D/g, "").slice(0, 8);
       }
 
       function sanitizeRtdbKey(key) {
@@ -1168,6 +1204,8 @@
           active_child_id: "",
           role_view: "anak",
           onboarding_done: false,
+          parent_pin: DEFAULT_PARENT_PIN,
+          parent_pin_updated_at: 0,
           preferences: { muted: false, quiz_mode: "latihan" },
           children: {},
           pending_sync_queue: []
@@ -1180,6 +1218,9 @@
         base.family_code = typeof raw.family_code === "string" ? sanitizeFamilyCode(raw.family_code) : "";
         base.role_view = raw.role_view === "orang_tua" ? "orang_tua" : "anak";
         base.onboarding_done = Boolean(raw.onboarding_done);
+        const cleanPin = sanitizePin(raw.parent_pin);
+        base.parent_pin = cleanPin.length >= 4 ? cleanPin : DEFAULT_PARENT_PIN;
+        base.parent_pin_updated_at = Number(raw.parent_pin_updated_at) || 0;
         if (raw.preferences && typeof raw.preferences === "object") {
           base.preferences.muted = Boolean(raw.preferences.muted);
           base.preferences.quiz_mode = raw.preferences.quiz_mode === "ujian" ? "ujian" : "latihan";
@@ -1343,8 +1384,19 @@
       }
 
       function mergeRemoteFamily(remoteData) {
-        if (!remoteData || typeof remoteData !== "object" || !remoteData.children) return load();
+        if (!remoteData || typeof remoteData !== "object") return load();
         const local = load();
+
+        if (remoteData.settings && typeof remoteData.settings === "object") {
+          const rPin = sanitizePin(remoteData.settings.parent_pin);
+          const rUpdated = Number(remoteData.settings.updatedAt) || 0;
+          if (rPin.length >= 4 && rUpdated >= (local.parent_pin_updated_at || 0)) {
+            local.parent_pin = rPin;
+            local.parent_pin_updated_at = rUpdated;
+          }
+        }
+
+        if (!remoteData.children) return save(local);
         const isPambudi = local.family_code === DEFAULT_FAMILY_CODE;
         const presetIds = new Set(PAMBUDI_PRESETS.map(p => p.id));
 
@@ -1396,6 +1448,7 @@
         load,
         save,
         sanitizeFamilyCode,
+        sanitizePin,
         sanitizeRtdbKey,
         createDefaultChild,
         isPlaceholderPetualangCilik,
@@ -1579,6 +1632,8 @@
           store.family_code = clean;
           store.children = {};
           store.active_child_id = "";
+          store.parent_pin = DEFAULT_PARENT_PIN;
+          store.parent_pin_updated_at = 0;
           StorageManager.seedChildrenForFamily(store, clean);
           StorageManager.save(store);
         } else {
@@ -1587,6 +1642,36 @@
         }
         const remote = await pullFamily(clean);
         return remote;
+      }
+
+      async function pushFamilySettings() {
+        const store = StorageManager.load();
+        const code = StorageManager.sanitizeFamilyCode(store.family_code);
+        if (!code) { setStatus("local"); return false; }
+        if (!navigator.onLine) { setStatus("offline"); return false; }
+
+        setStatus("syncing");
+        try {
+          const url = await buildUrl(`families/${code}/settings`);
+          const res = await FirebaseAuthClient.fetchWithTimeout(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              parent_pin: store.parent_pin || DEFAULT_PARENT_PIN,
+              updatedAt: store.parent_pin_updated_at || Date.now()
+            })
+          });
+          if (res.status === 401 || res.status === 403) {
+            setStatus("permission_denied");
+            return false;
+          }
+          if (!res.ok) throw new Error("PUT_SETTINGS_FAILED");
+          setStatus("synced");
+          return true;
+        } catch (_) {
+          setStatus("offline");
+          return false;
+        }
       }
 
       async function pushChildProfileAndProgress(childId) {
@@ -1673,6 +1758,7 @@
         switchFamilyAndPull,
         pushChildProfileAndProgress,
         pushParentControls,
+        pushFamilySettings,
         pushAllLocalChildren
       };
     })();
@@ -2163,7 +2249,86 @@
              </div>`
         }
       `;
+
+      // 5. Pengaturan PIN Orang Tua
+      const isDefaultPin = (store.parent_pin || DEFAULT_PARENT_PIN) === DEFAULT_PARENT_PIN && !(store.parent_pin_updated_at > 0);
+      document.getElementById("parent-pin-settings-box").innerHTML = `
+        <h3>🔐 Pengaturan PIN Orang Tua</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin:0 0 12px;">
+          Status PIN saat ini: <strong>${isDefaultPin ? "PIN Default (1234)" : `PIN Khusus Aktif (diubah ${formatDateTime(store.parent_pin_updated_at)})`}</strong>.
+          PIN digunakan setiap kali membuka Mode Pantauan Orang Tua.
+        </p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; align-items:end;">
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="input-current-pin">PIN Saat Ini</label>
+            <input type="password" id="input-current-pin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="input-new-pin">PIN Baru (4–8 digit)</label>
+            <input type="password" id="input-new-pin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4–8 angka" />
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="input-confirm-pin">Konfirmasi PIN Baru</label>
+            <input type="password" id="input-confirm-pin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Ulangi PIN baru" />
+          </div>
+          <div>
+            <button type="button" class="btn-small-action btn-small-primary" style="width:100%; justify-content:center; padding:10px 12px;" onclick="saveParentPin()">
+              💾 Simpan PIN Baru
+            </button>
+          </div>
+        </div>
+        <div id="pin-settings-feedback" style="font-size:0.82rem; margin-top:8px; color:var(--muted);"></div>
+      `;
     }
+
+    window.saveParentPin = async function() {
+      const curEl = document.getElementById("input-current-pin");
+      const newEl = document.getElementById("input-new-pin");
+      const confEl = document.getElementById("input-confirm-pin");
+      const fb = document.getElementById("pin-settings-feedback");
+      if (!curEl || !newEl || !confEl || !fb) return;
+
+      const store = StorageManager.load();
+      const activePin = store.parent_pin || DEFAULT_PARENT_PIN;
+      const curVal = StorageManager.sanitizePin(curEl.value);
+      const newVal = StorageManager.sanitizePin(newEl.value);
+      const confVal = StorageManager.sanitizePin(confEl.value);
+
+      if (curVal !== activePin) {
+        fb.style.color = "#dc2626";
+        fb.textContent = "❌ PIN Saat Ini tidak cocok.";
+        curEl.focus();
+        return;
+      }
+      if (newVal.length < 4 || newVal.length > 8) {
+        fb.style.color = "#dc2626";
+        fb.textContent = "❌ PIN Baru harus terdiri dari 4 sampai 8 digit angka.";
+        newEl.focus();
+        return;
+      }
+      if (newVal !== confVal) {
+        fb.style.color = "#dc2626";
+        fb.textContent = "❌ Konfirmasi PIN Baru tidak sama.";
+        confEl.focus();
+        return;
+      }
+
+      store.parent_pin = newVal;
+      store.parent_pin_updated_at = Date.now();
+      StorageManager.save(store);
+
+      curEl.value = "";
+      newEl.value = "";
+      confEl.value = "";
+
+      await FirebaseSyncManager.pushFamilySettings();
+      renderTopBar();
+      const st = FirebaseSyncManager.getStatus();
+      fb.style.color = "#15803d";
+      fb.textContent = st === "synced"
+        ? "✅ PIN Orang Tua berhasil diubah & disinkronkan ke Cloud!"
+        : "✅ PIN Orang Tua berhasil diubah (tersimpan lokal & akan tersinkron saat online).";
+    };
 
     window.selectParentChild = function(childId) {
       parentSelectedChildId = childId;
@@ -2424,18 +2589,33 @@
         const store = StorageManager.load();
         store.role_view = "anak";
         StorageManager.save(store);
+        try { window.sessionStorage.removeItem(SESSION_PARENT_UNLOCKED_KEY); } catch (_) {}
         applyDefaultKelasFilterForChild(StorageManager.getActiveChild(store));
         renderAll();
       });
 
-      document.getElementById("btn-role-ortu").addEventListener("click", async () => {
-        const store = StorageManager.load();
-        store.role_view = "orang_tua";
-        StorageManager.save(store);
-        renderAll();
-        if (store.family_code) {
-          await FirebaseSyncManager.pullFamily(store.family_code);
-          renderAll();
+      document.getElementById("btn-role-ortu").addEventListener("click", () => {
+        openParentPinModal({ source: "role_toggle" });
+      });
+
+      document.getElementById("btn-scroll-pin-settings").addEventListener("click", () => {
+        const box = document.getElementById("parent-pin-settings-box");
+        if (box) {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          const inp = document.getElementById("input-current-pin");
+          if (inp) setTimeout(() => inp.focus(), 250);
+        }
+      });
+
+      document.getElementById("btn-submit-parent-pin").addEventListener("click", submitParentPin);
+      document.getElementById("btn-cancel-parent-pin").addEventListener("click", cancelParentPin);
+      document.getElementById("parent-pin-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submitParentPin();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          cancelParentPin();
         }
       });
 
@@ -2501,7 +2681,9 @@
         await loadWelcomeFamilyCode(newCode, { isNewCode: true });
       });
 
-      document.getElementById("btn-welcome-parent").addEventListener("click", selectWelcomeParent);
+      document.getElementById("btn-welcome-parent").addEventListener("click", () => {
+        openParentPinModal({ source: "welcome" });
+      });
 
       document.getElementById("btn-open-sync-modal").addEventListener("click", openCloudSyncModal);
       document.getElementById("btn-parent-sync-settings").addEventListener("click", openCloudSyncModal);
@@ -2670,7 +2852,10 @@
       parentSelectedChildId = childId;
       StorageManager.save(store);
 
-      try { window.sessionStorage.setItem(SESSION_PROFILE_CONFIRMED_KEY, "1"); } catch (_) {}
+      try {
+        window.sessionStorage.setItem(SESSION_PROFILE_CONFIRMED_KEY, "1");
+        window.sessionStorage.removeItem(SESSION_PARENT_UNLOCKED_KEY);
+      } catch (_) {}
       document.getElementById("welcome-gate-modal").classList.remove("open");
       applyDefaultKelasFilterForChild(store.children[childId]);
       renderAll();
@@ -2699,13 +2884,78 @@
       renderAll();
     };
 
-    async function selectWelcomeParent() {
-      const rawCode = document.getElementById("welcome-family-code").value;
-      const cleanCode = StorageManager.sanitizeFamilyCode(rawCode) || DEFAULT_FAMILY_CODE;
+    let pendingParentPinContext = { source: "welcome" };
+
+    function isParentSessionUnlocked() {
+      try {
+        return window.sessionStorage.getItem(SESSION_PARENT_UNLOCKED_KEY) === "1";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function openParentPinModal(ctx = { source: "welcome" }) {
+      pendingParentPinContext = ctx;
+      if (isParentSessionUnlocked() && ctx.source !== "welcome") {
+        enterParentModeAfterPin();
+        return;
+      }
+      const inp = document.getElementById("parent-pin-input");
+      const err = document.getElementById("parent-pin-error");
+      inp.value = "";
+      err.textContent = "";
+      document.getElementById("parent-pin-modal").classList.add("open");
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function cancelParentPin() {
+      document.getElementById("parent-pin-modal").classList.remove("open");
       const store = StorageManager.load();
-      if (store.family_code !== cleanCode) {
-        store.family_code = cleanCode;
-        StorageManager.seedChildrenForFamily(store, cleanCode);
+      if (pendingParentPinContext.source === "init" && store.role_view === "orang_tua" && !isParentSessionUnlocked()) {
+        store.role_view = "anak";
+        StorageManager.save(store);
+        openWelcomeGate();
+      }
+    }
+
+    async function submitParentPin() {
+      const inp = document.getElementById("parent-pin-input");
+      const err = document.getElementById("parent-pin-error");
+      const entered = StorageManager.sanitizePin(inp.value);
+
+      if (pendingParentPinContext.source === "welcome") {
+        const rawCode = document.getElementById("welcome-family-code").value;
+        const cleanCode = StorageManager.sanitizeFamilyCode(rawCode) || DEFAULT_FAMILY_CODE;
+        const currentStore = StorageManager.load();
+        if (currentStore.family_code !== cleanCode) {
+          await FirebaseSyncManager.switchFamilyAndPull(cleanCode);
+        }
+      }
+
+      const store = StorageManager.load();
+      const expected = store.parent_pin || DEFAULT_PARENT_PIN;
+      if (!entered || entered !== expected) {
+        err.textContent = "❌ PIN salah. Silakan coba lagi.";
+        inp.select();
+        inp.focus();
+        return;
+      }
+
+      try { window.sessionStorage.setItem(SESSION_PARENT_UNLOCKED_KEY, "1"); } catch (_) {}
+      document.getElementById("parent-pin-modal").classList.remove("open");
+      await enterParentModeAfterPin();
+    }
+
+    async function enterParentModeAfterPin() {
+      const store = StorageManager.load();
+      let targetCode = store.family_code;
+      if (pendingParentPinContext.source === "welcome") {
+        const rawCode = document.getElementById("welcome-family-code").value;
+        targetCode = StorageManager.sanitizeFamilyCode(rawCode) || DEFAULT_FAMILY_CODE;
+        if (store.family_code !== targetCode) {
+          store.family_code = targetCode;
+          StorageManager.seedChildrenForFamily(store, targetCode);
+        }
       }
       store.role_view = "orang_tua";
       store.onboarding_done = true;
@@ -2720,8 +2970,10 @@
       activeKelas = "Semua";
       renderAll();
 
-      await FirebaseSyncManager.pullFamily(cleanCode);
-      renderAll();
+      if (targetCode) {
+        await FirebaseSyncManager.pullFamily(targetCode);
+        renderAll();
+      }
     }
 
     async function openWelcomeGate() {
@@ -2737,6 +2989,11 @@
       FirebaseSyncManager.onStatus(() => renderTopBar());
       bindIndexEvents();
       const initialStore = StorageManager.load();
+      if (initialStore.role_view === "orang_tua" && !isParentSessionUnlocked()) {
+        // Jangan tampilkan dashboard orang tua sebelum PIN terverifikasi
+        initialStore.role_view = "anak";
+        StorageManager.save(initialStore);
+      }
       if (initialStore.role_view !== "orang_tua") {
         applyDefaultKelasFilterForChild(StorageManager.getActiveChild(initialStore));
       }
