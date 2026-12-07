@@ -245,6 +245,341 @@
       display: block;
     }
 
+    /* Family Sync Bar, Child Dashboard & Parent Monitor */
+    .family-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .profile-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .child-tab-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .child-tab-btn:hover { background: #f1f5f9; }
+    .child-tab-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .btn-small-action {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn-small-action:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-small-action:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-small-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-small-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-small-amber {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #fff;
+    }
+    .btn-small-amber:hover:not(:disabled) { background: #d97706; }
+    .btn-small-green {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+    .btn-small-green:hover:not(:disabled) { background: #15803d; }
+
+    .role-toggle-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .role-btn {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-family: inherit;
+    }
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .sync-badge-btn {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-family: inherit;
+    }
+    .sync-badge-btn.ok { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .sync-badge-btn.warn { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+
+    /* Adventurer Dashboard */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .dash-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .dash-card.companion-card {
+      background: linear-gradient(135deg, #fefce8 0%, #f0fdf4 100%);
+      border-color: #fde047;
+    }
+    .level-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .avatar-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      border: 2px solid #bfdbfe;
+    }
+    .xp-bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7e22ce, #2563eb);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .habit-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.81rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .stamps-row {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .stamp-slot {
+      flex: 1;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 2px dashed #cbd5e1;
+      background: rgba(255, 255, 255, 0.75);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stamp-slot.filled {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .badges-shelf {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    .badges-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .badge-mini-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      opacity: 0.52;
+      font-size: 0.81rem;
+    }
+    .badge-mini-item.unlocked {
+      opacity: 1;
+      background: #fefce8;
+      border-color: #facc15;
+    }
+
+    /* Card Gamification Badges */
+    .badge-success { background: #dcfce7; color: #166534; }
+    .badge-gold { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #f3e8ff; color: #6b21a8; }
+
+    /* Parent Remote Monitoring Panel */
+    .parent-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid #0f172a;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .parent-panel.visible { display: block; }
+    .parent-children-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .parent-child-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .parent-child-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .parent-subbox {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #fff;
+    }
+    .parent-subbox h3 { margin: 0 0 8px; font-size: 1.04rem; }
+
+    .parent-table-wrap { overflow-x: auto; }
+    .parent-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    .parent-table th, .parent-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .parent-table th { background: #f1f5f9; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    }
+    .modal-box h3 { margin: 0 0 8px; }
+    .form-field { margin-bottom: 12px; }
+    .form-field label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 4px; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .avatar-picker { display: flex; gap: 6px; flex-wrap: wrap; }
+    .avatar-choice {
+      cursor: pointer;
+      font-size: 1.3rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .avatar-choice.active { border-color: var(--primary); background: var(--primary-soft); }
+    .code-snippet {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.77rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     footer {
       margin-top: 40px;
       text-align: center;
@@ -255,10 +590,63 @@
 </head>
 <body>
   <div class="container">
+    <!-- Top Multi-Child & Cloud Sync Bar -->
+    <div class="family-sync-bar" id="family-sync-bar">
+      <div class="profile-pills">
+        <div id="child-tabs-root" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+        <button type="button" class="btn-small-action" id="btn-manage-child" title="Tambah atau Ubah Profil Anak">➕ Profil Anak</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="sync-badge-btn" id="btn-open-sync-modal">📴 Lokal / Cloud</button>
+        <div class="role-toggle-group" role="group" aria-label="Pilih tampilan Anak atau Orang Tua">
+          <button type="button" class="role-btn active" id="btn-role-anak">🎒 Mode Anak</button>
+          <button type="button" class="role-btn" id="btn-role-ortu">👨‍👩‍👧‍👦 Pantauan Orang Tua</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 1: Dashboard Petualang Anak -->
+    <section id="adventurer-dashboard">
+      <div class="dashboard-grid">
+        <div class="dash-card" id="child-status-card"></div>
+        <div class="dash-card companion-card" id="child-companion-card"></div>
+      </div>
+      <div class="badges-shelf">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:0.95rem;">🏅 Koleksi Lencana Pencapaian</strong>
+          <span id="badges-counter-label" style="font-size:0.81rem; color:var(--muted); font-weight:600;">0 / 6 Terbuka</span>
+        </div>
+        <div class="badges-mini-grid" id="child-badges-shelf"></div>
+      </div>
+    </section>
+
+    <!-- Mode 2: Panel Pantauan Orang Tua Jarak Jauh -->
+    <section class="parent-panel" id="parent-monitor-panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px;">
+        <div>
+          <h2 style="margin:0 0 4px; font-size:1.3rem;">👨‍👩‍👧‍👦 Dashboard Pantauan Orang Tua (Jarak Jauh)</h2>
+          <div id="parent-sync-subtitle" style="font-size:0.86rem; color:var(--muted);"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-small-action" id="btn-parent-refresh">🔄 Muat Data Cloud Terbaru</button>
+          <button type="button" class="btn-small-action" id="btn-parent-sync-settings">☁️ Kode Keluarga &amp; Cadangan</button>
+        </div>
+      </div>
+
+      <div class="parent-children-grid" id="parent-children-overview"></div>
+
+      <div class="parent-subbox" id="parent-reward-control-box"></div>
+
+      <div class="parent-subbox" id="parent-weak-kisi-box"></div>
+
+      <div class="parent-subbox" id="parent-sessions-history-box"></div>
+    </section>
+
     <header class="hero">
-      <h1>📚 Daftar Isi Latihan Soal Interaktif</h1>
+      <h1>📚 Daftar Isi Misi Latihan Soal Interaktif</h1>
       <p>
-        Pilih mata pelajaran di bawah ini untuk membaca ringkasan materi, melihat kisi-kisi, dan mengerjakan latihan soal interaktif dengan pemeriksaan jawaban serta pembahasan otomatis.
+        Pilih mata pelajaran di bawah ini untuk mengumpulkan Kartu Bekal Rangkuman, membuka Petunjuk 50:50, dan menaklukkan misi soal lengkap dengan pembahasan serta Misi Perbaikan!
       </p>
 
       <div class="controls">
@@ -318,8 +706,100 @@
     </div>
 
     <footer>
-      Semua paket latihan berjalan langsung di browser tanpa memerlukan koneksi internet setelah dimuat.
+      Semua paket latihan berjalan langsung di browser (100% Offline-First) dengan dukungan sinkronisasi keluarga ke Cloud saat terhubung internet.
     </footer>
+  </div>
+
+  <!-- Modal Tambah / Ubah Profil Anak -->
+  <div class="modal-backdrop" id="child-profile-modal">
+    <div class="modal-box">
+      <h3>👦👧 Kelola Profil Anak</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin:0 0 12px;">
+        Satu Kode Keluarga dapat menaungi beberapa profil anak (misal Kakak &amp; Adik) agar XP, Lencana, dan pantauan kisi-kisi tercatat terpisah.
+      </p>
+
+      <div id="existing-children-manage-list" style="display:flex; flex-direction:column; gap:6px; margin-bottom:14px;"></div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <strong id="child-form-heading" style="display:block; font-size:0.9rem; margin-bottom:8px;">Ubah Profil Aktif / Tambah Baru</strong>
+        <input type="hidden" id="child-edit-id" value="" />
+        <div class="form-field">
+          <label for="child-input-name">Nama Panggilan Anak</label>
+          <input type="text" id="child-input-name" placeholder="Contoh: Kakak Raka / Adik Dinda" maxlength="32" />
+        </div>
+        <div class="form-field">
+          <label for="child-input-grade">Jenjang / Kelas</label>
+          <select id="child-input-grade">
+            <option value="Kelas 1-4 SD">SD (Kelas 1–4)</option>
+            <option value="Kelas 5 SD">Kelas 5 SD</option>
+            <option value="Kelas 6 SD" selected>Kelas 6 SD</option>
+            <option value="Kelas 7 SMP">Kelas 7 SMP</option>
+            <option value="Kelas 8 SMP">Kelas 8 SMP</option>
+            <option value="Kelas 9 SMP">Kelas 9 SMP</option>
+            <option value="SMA / SMK">SMA / SMK</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Pilih Avatar</label>
+          <div class="avatar-picker" id="avatar-picker"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:14px;">
+          <button type="button" class="btn-small-action" id="btn-prepare-new-child">➕ Mode Tambah Anak Baru</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-small-action" id="btn-close-child-modal">Tutup</button>
+            <button type="button" class="btn-small-action btn-small-primary" id="btn-save-child-profile">💾 Simpan Profil</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kode Keluarga (Firebase Sync) & Cadangan JSON -->
+  <div class="modal-backdrop" id="cloud-sync-modal">
+    <div class="modal-box">
+      <h3>☁️ Sinkronisasi Pantauan Jarak Jauh &amp; Cadangan</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin:0 0 12px;">
+        Gunakan <strong>Kode Keluarga</strong> yang sama di perangkat anak (tablet/laptop) dan HP Orang Tua untuk memantau skor, kisi-kisi, serta menyetujui hadiah dari jarak jauh.
+      </p>
+
+      <div class="form-field">
+        <label for="input-family-code">Kode Keluarga</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="input-family-code" placeholder="Contoh: CERIA-4829" style="flex:1; text-transform:uppercase; font-weight:700;" />
+          <button type="button" class="btn-small-action" id="btn-generate-code">🎲 Buat Kode</button>
+          <button type="button" class="btn-small-action btn-small-primary" id="btn-connect-code">☁️ Hubungkan &amp; Sync</button>
+        </div>
+        <div id="sync-modal-feedback" style="font-size:0.81rem; margin-top:6px; color:var(--muted);"></div>
+      </div>
+
+      <div id="firebase-rules-guide" style="display:none; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px; margin-bottom:14px; font-size:0.8rem; color:#78350f;">
+        <strong>⚠️ Catatan Konfigurasi Firebase Console (`puspensi-engineering-culture`):</strong>
+        <p style="margin:4px 0 8px;">
+          Agar sinkronisasi cloud berjalan tanpa mengganggu aplikasi lain di project yang sama, tambahkan izin sub-node <code>"edu_gamifikasi"</code> pada <strong>Realtime Database → Rules</strong> (dan opsional aktifkan <em>Authentication → Sign-in method → Anonymous</em>):
+        </p>
+        <div class="code-snippet">"edu_gamifikasi": {
+  "families": {
+    "$familyCode": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}</div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:12px;">
+        <label style="display:block; font-size:0.83rem; font-weight:700; margin-bottom:6px;">📦 Cadangan Offline Manual (Ekspor / Impor JSON)</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <button type="button" class="btn-small-action" id="btn-export-json">📋 Tampilkan / Salin Kode Cadangan</button>
+          <button type="button" class="btn-small-action" id="btn-import-json">📥 Impor dari Kotak di Bawah</button>
+        </div>
+        <textarea id="backup-json-box" rows="3" placeholder="Kode JSON cadangan akan muncul di sini untuk disalin atau ditempel..." style="width:100%; font-size:0.78rem; font-family:monospace; padding:8px; border:1px solid #cbd5e1; border-radius:8px;"></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn-small-action btn-small-primary" id="btn-close-sync-modal">Selesai</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -372,9 +852,970 @@
       }
     ];
 
+    // =========================================================================
+    // KONFIGURASI FIREBASE REST API & STORAGE MULTI-PROFIL (OFFLINE-FIRST)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCYpi2RC-hYJjferrwXUkf3VYBaw2kwT1s",
+      authDomain: "puspensi-engineering-culture.firebaseapp.com",
+      databaseURL: "https://puspensi-engineering-culture-default-rtdb.firebaseio.com",
+      projectId: "puspensi-engineering-culture",
+      storageBucket: "puspensi-engineering-culture.firebasestorage.app",
+      messagingSenderId: "897580513816",
+      appId: "1:897580513816:web:1e75b3cc9bdd31de49a16d",
+      measurementId: "G-TK6WJYT7W0"
+    };
+
+    const STORAGE_KEY = "edu_gamifikasi_v2";
+    const AUTH_STORAGE_KEY = "edu_firebase_auth_v1";
+    const AVATAR_OPTIONS = ["🦊", "🐯", "🐼", "🦁", "🐰", "🦉", "🚀", "🌟"];
+
+    const BADGE_CATALOG = [
+      { id: "kutu_buku", icon: "📚", name: "Kutu Buku", desc: "Baca 100% kartu rangkuman" },
+      { id: "penembak_jitu", icon: "🎯", name: "Penembak Jitu", desc: "Benar 100% Pilihan Ganda" },
+      { id: "bintang_combo", icon: "🔥", name: "Bintang Combo", desc: "Minimal 5x Combo beruntun" },
+      { id: "perisai_tangguh", icon: "🛡️", name: "Perisai Tangguh", desc: "Tuntas dengan 3 Nyawa utuh" },
+      { id: "pantang_menyerah", icon: "💪", name: "Pantang Menyerah", desc: "Tuntaskan Misi Perbaikan" },
+      { id: "master_kisi", icon: "👑", name: "Master Kisi-Kisi", desc: "Skor >= 85 & baca rangkuman" }
+    ];
+
+    const StorageManager = (() => {
+      let memoryFallback = null;
+
+      function createDefaultChild(id, name, avatar, grade) {
+        const now = Date.now();
+        return {
+          profile: { id, name, avatar, grade: grade || "Kelas 6 SD", createdAt: now, updatedAt: now },
+          progress: {
+            claimed_cards: {},
+            badges: {},
+            quiz_stats: {},
+            companion_request: null,
+            daily_log: {},
+            updatedAt: now
+          },
+          session_logs: {},
+          parent_controls: {
+            rewardAgreementText: "Pilih menu makan malam favorit atau ekstra waktu bermain 15 menit",
+            approvedClaimsHistory: [],
+            updatedAt: now
+          }
+        };
+      }
+
+      function createDefaultStore() {
+        return {
+          version: 2,
+          family_code: "",
+          active_child_id: "anak-1",
+          role_view: "anak",
+          preferences: { muted: false, quiz_mode: "latihan" },
+          children: {
+            "anak-1": createDefaultChild("anak-1", "Petualang Cilik", "🦊", "Kelas 6 SD")
+          },
+          pending_sync_queue: []
+        };
+      }
+
+      function sanitizeFamilyCode(code) {
+        return (code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      }
+
+      function ensureValidStore(raw) {
+        const base = createDefaultStore();
+        if (!raw || typeof raw !== "object") return base;
+        base.family_code = typeof raw.family_code === "string" ? sanitizeFamilyCode(raw.family_code) : "";
+        base.role_view = raw.role_view === "orang_tua" ? "orang_tua" : "anak";
+        if (raw.preferences && typeof raw.preferences === "object") {
+          base.preferences.muted = Boolean(raw.preferences.muted);
+          base.preferences.quiz_mode = raw.preferences.quiz_mode === "ujian" ? "ujian" : "latihan";
+        }
+        if (raw.children && typeof raw.children === "object" && Object.keys(raw.children).length > 0) {
+          base.children = {};
+          Object.entries(raw.children).forEach(([cid, cval]) => {
+            if (!cval || typeof cval !== "object") return;
+            const def = createDefaultChild(cid, cval.profile?.name || "Anak", cval.profile?.avatar || "🦊", cval.profile?.grade || "Kelas 6 SD");
+            def.profile = { ...def.profile, ...(cval.profile || {}), id: cid };
+            def.progress = {
+              ...def.progress,
+              ...(cval.progress || {}),
+              claimed_cards: { ...(cval.progress?.claimed_cards || {}) },
+              badges: { ...(cval.progress?.badges || {}) },
+              quiz_stats: { ...(cval.progress?.quiz_stats || {}) },
+              daily_log: { ...(cval.progress?.daily_log || {}) }
+            };
+            def.session_logs = { ...(cval.session_logs || {}) };
+            def.parent_controls = {
+              ...def.parent_controls,
+              ...(cval.parent_controls || {}),
+              approvedClaimsHistory: Array.isArray(cval.parent_controls?.approvedClaimsHistory)
+                ? cval.parent_controls.approvedClaimsHistory
+                : []
+            };
+            base.children[cid] = def;
+          });
+        }
+        if (!base.children[raw.active_child_id]) {
+          base.active_child_id = Object.keys(base.children)[0];
+        } else {
+          base.active_child_id = raw.active_child_id;
+        }
+        base.pending_sync_queue = Array.isArray(raw.pending_sync_queue) ? raw.pending_sync_queue.slice(-30) : [];
+        return base;
+      }
+
+      function load() {
+        try {
+          const str = window.localStorage.getItem(STORAGE_KEY);
+          if (!str) {
+            const initStore = createDefaultStore();
+            save(initStore);
+            return initStore;
+          }
+          return ensureValidStore(JSON.parse(str));
+        } catch (_) {
+          if (!memoryFallback) memoryFallback = createDefaultStore();
+          return ensureValidStore(memoryFallback);
+        }
+      }
+
+      function save(storeObj) {
+        const clean = ensureValidStore(storeObj);
+        memoryFallback = clean;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+        } catch (_) {}
+        return clean;
+      }
+
+      function getActiveChild(storeObj) {
+        const s = storeObj || load();
+        return s.children[s.active_child_id] || Object.values(s.children)[0];
+      }
+
+      function computeChildTotalXp(child) {
+        if (!child) return 0;
+        const cardXp = Object.values(child.progress?.claimed_cards || {}).reduce((acc, c) => acc + (Number(c.xp) || 0), 0);
+        const sessionXp = Object.values(child.session_logs || {}).reduce((acc, s) => acc + (Number(s.xpEarned) || 0), 0);
+        return cardXp + sessionXp;
+      }
+
+      function getMasterCycleStats(child) {
+        const logs = Object.values(child?.session_logs || {});
+        const masterSessions = logs.filter(l => Boolean(l.masterQualified));
+        const approvedList = Array.isArray(child?.parent_controls?.approvedClaimsHistory)
+          ? child.parent_controls.approvedClaimsHistory
+          : [];
+        const approvedCount = approvedList.length;
+        const currentCycle = approvedCount + 1;
+        const rawInCycle = Math.max(0, masterSessions.length - (approvedCount * 3));
+        const cycleProgress = Math.min(3, rawInCycle);
+        return {
+          totalMasterSessions: masterSessions.length,
+          approvedCount,
+          currentCycle,
+          cycleProgress,
+          rewardText: child?.parent_controls?.rewardAgreementText || "Pilih menu makan malam favorit atau ekstra bermain 15 menit"
+        };
+      }
+
+      function mergeRemoteFamily(remoteData) {
+        if (!remoteData || typeof remoteData !== "object" || !remoteData.children) return load();
+        const local = load();
+        Object.entries(remoteData.children).forEach(([cid, rChild]) => {
+          if (!rChild || typeof rChild !== "object") return;
+          if (!local.children[cid]) {
+            local.children[cid] = createDefaultChild(
+              cid,
+              rChild.profile?.name || "Anak",
+              rChild.profile?.avatar || "🦊",
+              rChild.profile?.grade || "Kelas 6 SD"
+            );
+          }
+          const lChild = local.children[cid];
+
+          if ((rChild.profile?.updatedAt || 0) >= (lChild.profile?.updatedAt || 0)) {
+            lChild.profile = { ...lChild.profile, ...(rChild.profile || {}), id: cid };
+          }
+
+          Object.entries(rChild.progress?.claimed_cards || {}).forEach(([k, v]) => {
+            if (!lChild.progress.claimed_cards[k]) lChild.progress.claimed_cards[k] = v;
+          });
+
+          Object.entries(rChild.progress?.badges || {}).forEach(([k, v]) => {
+            if (!lChild.progress.badges[k]) {
+              lChild.progress.badges[k] = v;
+            } else {
+              lChild.progress.badges[k].count = Math.max(lChild.progress.badges[k].count || 1, v.count || 1);
+            }
+          });
+
+          Object.entries(rChild.progress?.quiz_stats || {}).forEach(([qid, rStat]) => {
+            const lStat = lChild.progress.quiz_stats[qid];
+            if (!lStat) {
+              lChild.progress.quiz_stats[qid] = rStat;
+            } else {
+              lChild.progress.quiz_stats[qid] = {
+                ...lStat,
+                ...((rStat.lastPlayedAt || 0) >= (lStat.lastPlayedAt || 0) ? rStat : {}),
+                bestScore: Math.max(lStat.bestScore || 0, rStat.bestScore || 0),
+                remediatedScore: Math.max(lStat.remediatedScore || 0, rStat.remediatedScore || 0),
+                attempts: Math.max(lStat.attempts || 0, rStat.attempts || 0),
+                readAllMateri: Boolean(lStat.readAllMateri || rStat.readAllMateri),
+                masterAchieved: Boolean(lStat.masterAchieved || rStat.masterAchieved)
+              };
+            }
+          });
+
+          Object.entries(rChild.progress?.daily_log || {}).forEach(([day, rLog]) => {
+            const lLog = lChild.progress.daily_log[day];
+            if (!lLog || (rLog.xpEarned || 0) > (lLog.xpEarned || 0)) {
+              lChild.progress.daily_log[day] = rLog;
+            }
+          });
+
+          if ((rChild.progress?.companion_request?.requestedAt || 0) > (lChild.progress?.companion_request?.requestedAt || 0)) {
+            lChild.progress.companion_request = rChild.progress.companion_request;
+          }
+
+          Object.entries(rChild.session_logs || {}).forEach(([sid, rSess]) => {
+            const lSess = lChild.session_logs[sid];
+            if (!lSess || (rSess.finalScore || 0) >= (lSess.finalScore || 0)) {
+              lChild.session_logs[sid] = rSess;
+            }
+          });
+
+          if (rChild.parent_controls) {
+            const rAppr = Array.isArray(rChild.parent_controls.approvedClaimsHistory) ? rChild.parent_controls.approvedClaimsHistory : [];
+            const lAppr = Array.isArray(lChild.parent_controls.approvedClaimsHistory) ? lChild.parent_controls.approvedClaimsHistory : [];
+            if ((rChild.parent_controls.updatedAt || 0) >= (lChild.parent_controls.updatedAt || 0) || rAppr.length > lAppr.length) {
+              lChild.parent_controls = {
+                ...lChild.parent_controls,
+                ...rChild.parent_controls,
+                approvedClaimsHistory: rAppr.length >= lAppr.length ? rAppr : lAppr
+              };
+            }
+          }
+        });
+
+        if (!local.children[local.active_child_id]) {
+          local.active_child_id = Object.keys(local.children)[0];
+        }
+        return save(local);
+      }
+
+      return {
+        load,
+        save,
+        sanitizeFamilyCode,
+        createDefaultChild,
+        getActiveChild,
+        computeChildTotalXp,
+        getMasterCycleStats,
+        mergeRemoteFamily
+      };
+    })();
+
+    const FirebaseAuthClient = (() => {
+      let authDisabledInConsole = false;
+
+      function loadCachedAuth() {
+        try {
+          const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+
+      function saveCachedAuth(data) {
+        try { window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs = 6000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function getIdToken() {
+        if (authDisabledInConsole || !navigator.onLine) return null;
+        const cached = loadCachedAuth();
+        const now = Date.now();
+        if (cached && cached.idToken && cached.expiresAt && cached.expiresAt > now + 120000) {
+          return cached.idToken;
+        }
+        if (cached && cached.refreshToken) {
+          try {
+            const res = await fetchWithTimeout(
+              `https://securetoken.googleapis.com/v1/token?key=${FIREBASE_CONFIG.apiKey}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(cached.refreshToken)}`
+              }
+            );
+            if (res.ok) {
+              const d = await res.json();
+              const next = {
+                idToken: d.id_token,
+                refreshToken: d.refresh_token,
+                uid: d.user_id,
+                expiresAt: now + (Number(d.expires_in) || 3600) * 1000
+              };
+              saveCachedAuth(next);
+              return next.idToken;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const res = await fetchWithTimeout(
+            `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_CONFIG.apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ returnSecureToken: true })
+            }
+          );
+          if (res.ok) {
+            const d = await res.json();
+            const next = {
+              idToken: d.idToken,
+              refreshToken: d.refreshToken,
+              uid: d.localId,
+              expiresAt: now + (Number(d.expiresIn) || 3600) * 1000
+            };
+            saveCachedAuth(next);
+            return next.idToken;
+          } else {
+            const errBody = await res.json().catch(() => ({}));
+            const msg = errBody?.error?.message || "";
+            if (
+              msg.includes("CONFIGURATION_NOT_FOUND") ||
+              msg.includes("OPERATION_NOT_ALLOWED") ||
+              msg.includes("ADMIN_ONLY_OPERATION")
+            ) {
+              authDisabledInConsole = true;
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      return { getIdToken, fetchWithTimeout };
+    })();
+
+    const FirebaseSyncManager = (() => {
+      let status = "local";
+      let lastSyncedAt = null;
+      let onStatusChange = null;
+
+      function setStatus(next) {
+        status = next;
+        if (next === "synced") lastSyncedAt = Date.now();
+        if (typeof onStatusChange === "function") onStatusChange(status);
+      }
+
+      async function buildUrl(subPath) {
+        const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, "");
+        const token = await FirebaseAuthClient.getIdToken();
+        const cleanPath = subPath.replace(/^\//, "");
+        return `${base}/edu_gamifikasi/${cleanPath}.json${token ? `?auth=${encodeURIComponent(token)}` : ""}`;
+      }
+
+      async function pullFamily(familyCode) {
+        const code = StorageManager.sanitizeFamilyCode(familyCode || StorageManager.load().family_code);
+        if (!code) { setStatus("local"); return null; }
+        if (!navigator.onLine) { setStatus("offline"); return null; }
+
+        setStatus("syncing");
+        try {
+          const url = await buildUrl(`families/${code}`);
+          const res = await FirebaseAuthClient.fetchWithTimeout(url, { method: "GET" });
+          if (res.status === 401 || res.status === 403) {
+            setStatus("permission_denied");
+            return null;
+          }
+          if (!res.ok) {
+            setStatus("offline");
+            return null;
+          }
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            StorageManager.mergeRemoteFamily(data);
+          }
+          setStatus("synced");
+          return data;
+        } catch (_) {
+          setStatus("offline");
+          return null;
+        }
+      }
+
+      async function pushChildProfileAndProgress(childId) {
+        const store = StorageManager.load();
+        const code = StorageManager.sanitizeFamilyCode(store.family_code);
+        const child = store.children[childId];
+        if (!code || !child) { setStatus("local"); return false; }
+        if (!navigator.onLine) { setStatus("offline"); return false; }
+
+        setStatus("syncing");
+        try {
+          const url = await buildUrl(`families/${code}/children/${childId}`);
+          const res = await FirebaseAuthClient.fetchWithTimeout(url, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              profile: child.profile,
+              progress: child.progress
+            })
+          });
+          if (res.status === 401 || res.status === 403) {
+            setStatus("permission_denied");
+            return false;
+          }
+          if (!res.ok) throw new Error("PATCH_CHILD_FAILED");
+          setStatus("synced");
+          return true;
+        } catch (_) {
+          setStatus("offline");
+          return false;
+        }
+      }
+
+      // Khusus HP Orang Tua: hanya menulis sub-node parent_controls agar tidak menimpa progres tablet anak
+      async function pushParentControls(childId) {
+        const store = StorageManager.load();
+        const code = StorageManager.sanitizeFamilyCode(store.family_code);
+        const child = store.children[childId];
+        if (!code || !child) { setStatus("local"); return false; }
+        if (!navigator.onLine) { setStatus("offline"); return false; }
+
+        setStatus("syncing");
+        try {
+          const url = await buildUrl(`families/${code}/children/${childId}/parent_controls`);
+          const res = await FirebaseAuthClient.fetchWithTimeout(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(child.parent_controls)
+          });
+          if (res.status === 401 || res.status === 403) {
+            setStatus("permission_denied");
+            return false;
+          }
+          if (!res.ok) throw new Error("PUT_PARENT_CONTROLS_FAILED");
+          setStatus("synced");
+          return true;
+        } catch (_) {
+          setStatus("offline");
+          return false;
+        }
+      }
+
+      async function pushAllLocalChildren() {
+        const store = StorageManager.load();
+        if (!store.family_code) return false;
+        let ok = true;
+        for (const cid of Object.keys(store.children)) {
+          const r = await pushChildProfileAndProgress(cid);
+          if (!r) { ok = false; break; }
+        }
+        return ok;
+      }
+
+      window.addEventListener("online", () => {
+        const code = StorageManager.load().family_code;
+        if (code) pullFamily(code).then(() => renderAll());
+      });
+
+      return {
+        getStatus: () => status,
+        getLastSyncedAt: () => lastSyncedAt,
+        onStatus(fn) { onStatusChange = fn; },
+        pullFamily,
+        pushChildProfileAndProgress,
+        pushParentControls,
+        pushAllLocalChildren
+      };
+    })();
+
+    // =========================================================================
+    // HELPER LEVEL, TEMA JENJANG, & FORMAT WAKTU
+    // =========================================================================
     let activeKelas = "Semua";
     let searchQuery = "";
+    let parentSelectedChildId = null;
+    let selectedModalAvatar = "🦊";
 
+    function detectThemeFromGrade(gradeStr) {
+      if (/\b(SMP|MTS|7|8|9|SMA|SMK|MA)\b/i.test(gradeStr || "")) return "SMP";
+      return "SD";
+    }
+
+    function calculateLevel(totalXp, theme) {
+      const tiers = theme === "SD"
+        ? [
+            { level: 1, min: 0, next: 250, icon: "🌱", title: "Penjelajah Pemula" },
+            { level: 2, min: 250, next: 600, icon: "📖", title: "Pembaca Tekun" },
+            { level: 3, min: 600, next: 1200, icon: "🦉", title: "Sahabat Bijak" },
+            { level: 4, min: 1200, next: 2000, icon: "👑", title: "Master Kisi-Kisi" }
+          ]
+        : [
+            { level: 1, min: 0, next: 250, icon: "🧭", title: "Inisiator Materi" },
+            { level: 2, min: 250, next: 600, icon: "🔍", title: "Analis Muda" },
+            { level: 3, min: 600, next: 1200, icon: "⚡", title: "Strategis Akademik" },
+            { level: 4, min: 1200, next: 2000, icon: "🏆", title: "Master Kisi-Kisi" }
+          ];
+
+      let active = tiers[0];
+      for (const t of tiers) {
+        if (totalXp >= t.min) active = t;
+      }
+      const span = Math.max(1, active.next - active.min);
+      const pct = Math.min(100, Math.round(((totalXp - active.min) / span) * 100));
+      return { ...active, totalXp, pct };
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "Belum pernah";
+      try {
+        return new Date(ts).toLocaleString("id-ID", {
+          day: "numeric",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return "-";
+      }
+    }
+
+    function formatDuration(sec) {
+      const s = Number(sec) || 0;
+      if (s < 60) return `${s} dtk`;
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return rem > 0 ? `${m} mnt ${rem} dtk` : `${m} mnt`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyUrlParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fc = StorageManager.sanitizeFamilyCode(params.get("fc") || "");
+        const childParam = params.get("child") || "";
+        const store = StorageManager.load();
+        let changed = false;
+        if (fc && fc !== store.family_code) {
+          store.family_code = fc;
+          changed = true;
+        }
+        if (childParam && store.children[childParam] && store.active_child_id !== childParam) {
+          store.active_child_id = childParam;
+          changed = true;
+        }
+        if (changed) StorageManager.save(store);
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // RENDER TOP BAR, DASHBOARD ANAK, & MODE PANTAU ORANG TUA
+    // =========================================================================
+    function renderTopBar() {
+      const store = StorageManager.load();
+      const tabsRoot = document.getElementById("child-tabs-root");
+      tabsRoot.innerHTML = Object.values(store.children).map(c => {
+        const isActive = c.profile.id === store.active_child_id;
+        return `
+          <button
+            type="button"
+            class="child-tab-btn ${isActive ? "active" : ""}"
+            onclick="switchActiveChild('${c.profile.id}')"
+          >
+            <span>${c.profile.avatar || "🦊"}</span>
+            <span>${escapeHtml(c.profile.name)}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-role-anak").classList.toggle("active", store.role_view !== "orang_tua");
+      document.getElementById("btn-role-ortu").classList.toggle("active", store.role_view === "orang_tua");
+
+      const syncBtn = document.getElementById("btn-open-sync-modal");
+      const st = FirebaseSyncManager.getStatus();
+      syncBtn.classList.remove("ok", "warn");
+      if (!store.family_code) {
+        syncBtn.textContent = "☁️ Hubungkan Kode Keluarga";
+      } else if (st === "synced") {
+        syncBtn.textContent = `☁️ ${store.family_code} (Tersinkron)`;
+        syncBtn.classList.add("ok");
+      } else if (st === "syncing") {
+        syncBtn.textContent = `🔄 Menyinkronkan...`;
+      } else if (st === "permission_denied") {
+        syncBtn.textContent = `⚠️ ${store.family_code} (Cek Izin Cloud)`;
+        syncBtn.classList.add("warn");
+      } else {
+        syncBtn.textContent = `📴 ${store.family_code} (Offline/Lokal)`;
+        syncBtn.classList.add("warn");
+      }
+
+      const rulesBox = document.getElementById("firebase-rules-guide");
+      if (rulesBox) {
+        rulesBox.style.display = st === "permission_denied" ? "block" : "none";
+      }
+    }
+
+    window.switchActiveChild = function(childId) {
+      const store = StorageManager.load();
+      if (!store.children[childId]) return;
+      store.active_child_id = childId;
+      parentSelectedChildId = childId;
+      StorageManager.save(store);
+      renderAll();
+    };
+
+    function renderChildDashboard() {
+      const store = StorageManager.load();
+      const dashSection = document.getElementById("adventurer-dashboard");
+      dashSection.style.display = store.role_view === "orang_tua" ? "none" : "block";
+      if (store.role_view === "orang_tua") return;
+
+      const child = StorageManager.getActiveChild(store);
+      const theme = detectThemeFromGrade(child.profile.grade);
+      const totalXp = StorageManager.computeChildTotalXp(child);
+      const lvl = calculateLevel(totalXp, theme);
+
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayStat = child.progress.daily_log?.[todayKey] || { sessions: 0, minutes: 0 };
+      const habitMsg = todayStat.sessions > 0
+        ? `✅ Hari ini: <strong>${todayStat.sessions} sesi</strong> (${todayStat.minutes} mnt) — Target harian tercapai!`
+        : `🎯 Target Sehat Harian: Cukup <strong>1 sesi (15–20 menit)</strong> hari ini!`;
+
+      document.getElementById("child-status-card").innerHTML = `
+        <div class="level-header">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="avatar-circle">${child.profile.avatar || "🦊"}</div>
+            <div>
+              <strong style="font-size:1.05rem;">${escapeHtml(child.profile.name)}</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">${escapeHtml(child.profile.grade || "SD")}</div>
+            </div>
+          </div>
+          <span class="badge badge-purple" style="font-size:0.82rem; padding:5px 11px;">
+            ${lvl.icon} Lv.${lvl.level} ${lvl.title}
+          </span>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.83rem; font-weight:700;">
+          <span>Total Pengalaman: ${totalXp} XP</span>
+          <span style="color:var(--muted);">${lvl.level < 4 ? `Target Lv.${lvl.level + 1}: ${lvl.next} XP` : "Level Maksimal!"}</span>
+        </div>
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" style="width:${lvl.pct}%"></div>
+        </div>
+        <div class="habit-pill">${habitMsg}</div>
+      `;
+
+      // Companion Card (3x Master Kisi-Kisi)
+      const cycle = StorageManager.getMasterCycleStats(child);
+      const stampsHtml = [1, 2, 3].map(idx => {
+        const filled = idx <= cycle.cycleProgress;
+        return `<div class="stamp-slot ${filled ? "filled" : ""}">${filled ? `👑 Sesi #${idx}` : `⚪ Sesi #${idx}`}</div>`;
+      }).join("");
+
+      const pendingCycle = child.progress.companion_request?.cycle;
+      let companionActionHtml = "";
+      if (cycle.cycleProgress >= 3) {
+        if (pendingCycle === cycle.currentCycle) {
+          companionActionHtml = `<div style="font-size:0.82rem; font-weight:700; color:#b45309; margin-top:6px;">⏳ Pengajuan klaim hadiah telah dikirim! Tunggu ACC Orang Tua ya.</div>`;
+        } else {
+          companionActionHtml = `<button type="button" class="btn-small-action btn-small-amber" style="margin-top:6px; width:100%; justify-content:center;" onclick="requestRewardClaim()">🎁 Ajukan Klaim Hadiah ke Orang Tua!</button>`;
+        }
+      } else {
+        companionActionHtml = `<div style="font-size:0.8rem; color:#334155; margin-top:4px;">Kumpulkan <strong>${3 - cycle.cycleProgress} sesi Master Kisi-Kisi</strong> lagi (Skor &ge; 85 + Baca Semua Kartu Bekal).</div>`;
+      }
+
+      document.getElementById("child-companion-card").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="font-size:0.98rem; color:#14532d;">🎁 Misi Hadiah Rumah (Siklus #${cycle.currentCycle})</strong>
+          ${cycle.approvedCount > 0 ? `<span class="badge badge-success">🎉 ${cycle.approvedCount}x Disetujui</span>` : ""}
+        </div>
+        <div style="font-size:0.83rem; color:#166534; margin-top:3px;">
+          Hadiah: <strong>"${escapeHtml(cycle.rewardText)}"</strong>
+        </div>
+        <div class="stamps-row">${stampsHtml}</div>
+        ${companionActionHtml}
+      `;
+
+      // Rak Lencana
+      let unlockedCount = 0;
+      document.getElementById("child-badges-shelf").innerHTML = BADGE_CATALOG.map(b => {
+        const has = Boolean(child.progress.badges?.[b.id]);
+        if (has) unlockedCount++;
+        return `
+          <div class="badge-mini-item ${has ? "unlocked" : ""}" title="${b.desc}">
+            <span style="font-size:1.35rem;">${b.icon}</span>
+            <div>
+              <strong style="display:block; line-height:1.2;">${b.name}</strong>
+              <span style="font-size:0.72rem; color:var(--muted);">${b.desc}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("badges-counter-label").textContent = `${unlockedCount} / ${BADGE_CATALOG.length} Lencana Terbuka`;
+    }
+
+    window.requestRewardClaim = async function() {
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+      const cycle = StorageManager.getMasterCycleStats(child);
+      if (cycle.cycleProgress < 3) return;
+      child.progress.companion_request = {
+        cycle: cycle.currentCycle,
+        requestedAt: Date.now()
+      };
+      StorageManager.save(store);
+      renderAll();
+      await FirebaseSyncManager.pushChildProfileAndProgress(store.active_child_id);
+      renderTopBar();
+    };
+
+    // =========================================================================
+    // RENDER MODE PANTAU ORANG TUA JARAK JAUH
+    // =========================================================================
+    function renderParentMonitor() {
+      const store = StorageManager.load();
+      const panel = document.getElementById("parent-monitor-panel");
+      const isParent = store.role_view === "orang_tua";
+      panel.classList.toggle("visible", isParent);
+      if (!isParent) return;
+
+      if (!parentSelectedChildId || !store.children[parentSelectedChildId]) {
+        parentSelectedChildId = store.active_child_id;
+      }
+
+      const lastSync = FirebaseSyncManager.getLastSyncedAt();
+      const subEl = document.getElementById("parent-sync-subtitle");
+      subEl.textContent = store.family_code
+        ? `Kode Keluarga: ${store.family_code} • Sinkron terakhir: ${lastSync ? formatDateTime(lastSync) : "Baru saja / Lokal"}`
+        : "Mode Lokal Perangkat Ini — Hubungkan Kode Keluarga agar dapat memantau dari HP Orang Tua di luar rumah.";
+
+      const now = Date.now();
+      const weekAgo = now - 7 * 24 * 3600 * 1000;
+
+      // 1. Overview Lintas Anak
+      document.getElementById("parent-children-overview").innerHTML = Object.values(store.children).map(c => {
+        const cid = c.profile.id;
+        const xp = StorageManager.computeChildTotalXp(c);
+        const lvl = calculateLevel(xp, detectThemeFromGrade(c.profile.grade));
+        const logs = Object.values(c.session_logs || {}).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        const weekCount = logs.filter(l => (l.timestamp || 0) >= weekAgo).length;
+        const lastActive = logs[0]?.timestamp || null;
+        const cycle = StorageManager.getMasterCycleStats(c);
+        const waitingAcc = cycle.cycleProgress >= 3;
+
+        return `
+          <div class="parent-child-card ${cid === parentSelectedChildId ? "selected" : ""}" onclick="selectParentChild('${cid}')">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong>${c.profile.avatar || "🦊"} ${escapeHtml(c.profile.name)}</strong>
+              <span class="badge">${escapeHtml(c.profile.grade || "SD")}</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--primary-dark); font-weight:700; margin-top:4px;">
+              ${lvl.icon} Lv.${lvl.level} ${lvl.title} (${xp} XP)
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:6px;">
+              • Sesi 7 hari terakhir: <strong>${weekCount} sesi</strong> (Total: ${logs.length})<br/>
+              • Aktif terakhir: <strong>${formatDateTime(lastActive)}</strong><br/>
+              • Hadiah Siklus #${cycle.currentCycle}: <strong>${cycle.cycleProgress} / 3 Master</strong>
+            </div>
+            ${waitingAcc ? `<div style="margin-top:6px;"><span class="badge badge-gold">🔔 Siap Disetujui (3/3 Master)!</span></div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const targetChild = store.children[parentSelectedChildId];
+      if (!targetChild) return;
+
+      // 2. Kontrol Kesepakatan & Persetujuan Hadiah Jarak Jauh
+      const cycle = StorageManager.getMasterCycleStats(targetChild);
+      const req = targetChild.progress.companion_request;
+      const isRequested = req && req.cycle === cycle.currentCycle;
+      const historyList = targetChild.parent_controls?.approvedClaimsHistory || [];
+
+      document.getElementById("parent-reward-control-box").innerHTML = `
+        <h3>🎁 Kesepakatan &amp; Persetujuan Hadiah Rumah — ${escapeHtml(targetChild.profile.name)}</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input
+            type="text"
+            id="parent-reward-text-input"
+            value="${escapeHtml(cycle.rewardText)}"
+            placeholder="Tulis kesepakatan hadiah dunia nyata..."
+            style="flex:1; min-width:220px; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.88rem;"
+          />
+          <button type="button" class="btn-small-action btn-small-primary" onclick="saveParentRewardText('${targetChild.profile.id}')">
+            💾 Simpan Kesepakatan
+          </button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px 12px;">
+          <div style="font-size:0.86rem;">
+            Progres Siklus #${cycle.currentCycle}: <strong>${cycle.cycleProgress} / 3 Sesi Master Kisi-Kisi</strong>
+            ${isRequested ? `<span class="badge badge-gold" style="margin-left:6px;">🙋 Anak Mengajukan Klaim!</span>` : ""}
+          </div>
+          <button
+            type="button"
+            class="btn-small-action btn-small-green"
+            onclick="approveChildReward('${targetChild.profile.id}')"
+            ${cycle.cycleProgress >= 3 ? "" : "disabled"}
+          >
+            ✅ Setujui Klaim Hadiah (ACC Siklus #${cycle.currentCycle})
+          </button>
+        </div>
+        ${historyList.length > 0 ? `
+          <div style="margin-top:10px; font-size:0.8rem; color:var(--muted);">
+            <strong>Riwayat Hadiah Disetujui (${historyList.length}x):</strong>
+            ${historyList.slice(-3).reverse().map(h => `Siklus #${h.cycle} (${formatDateTime(h.approvedAt)}: "${escapeHtml(h.rewardText)}")`).join(" • ")}
+          </div>
+        ` : ""}
+      `;
+
+      // 3. Analitik Kisi-Kisi yang Perlu Pendampingan (< 75%)
+      const weakRows = [];
+      Object.values(targetChild.progress.quiz_stats || {}).forEach(qStat => {
+        (qStat.weakIndicators || []).forEach(w => {
+          weakRows.push({
+            quizTitle: qStat.quizTitle || qStat.mapel || "Paket Latihan",
+            indikator: w.indikator,
+            bab: w.bab,
+            pct: w.pct
+          });
+        });
+      });
+
+      document.getElementById("parent-weak-kisi-box").innerHTML = `
+        <h3>🎯 Analitik Indikator Kisi-Kisi yang Perlu Pendampingan (&lt; 75%)</h3>
+        ${weakRows.length === 0
+          ? `<div style="font-size:0.87rem; color:#15803d; background:#f0fdf4; padding:10px 12px; border-radius:8px;">
+               ✅ Mantap! Belum ada indikator kisi-kisi yang berada di bawah 75% pada pengerjaan terakhir ${escapeHtml(targetChild.profile.name)}.
+             </div>`
+          : `<div class="parent-table-wrap">
+               <table class="parent-table">
+                 <thead>
+                   <tr><th>Paket Latihan</th><th>Indikator yang Masih Lemah</th><th>Penguasaan</th><th>Rujukan Bab Buku untuk Dibaca Bersama</th></tr>
+                 </thead>
+                 <tbody>
+                   ${weakRows.map(r => `
+                     <tr>
+                       <td>${escapeHtml(r.quizTitle)}</td>
+                       <td>${escapeHtml(r.indikator)}</td>
+                       <td><strong style="color:#dc2626;">${r.pct}%</strong></td>
+                       <td>${escapeHtml(r.bab)}</td>
+                     </tr>
+                   `).join("")}
+                 </tbody>
+               </table>
+             </div>`
+        }
+      `;
+
+      // 4. Riwayat Sesi Real-Time (Skor Awal vs Perbaikan, Durasi, Hint)
+      const sortedLogs = Object.values(targetChild.session_logs || {})
+        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+        .slice(0, 15);
+
+      document.getElementById("parent-sessions-history-box").innerHTML = `
+        <h3>🕒 Riwayat Sesi Belajar Terbaru — ${escapeHtml(targetChild.profile.name)}</h3>
+        ${sortedLogs.length === 0
+          ? `<div style="font-size:0.87rem; color:var(--muted);">Belum ada sesi latihan yang diselesaikan pada profil ini.</div>`
+          : `<div class="parent-table-wrap">
+               <table class="parent-table">
+                 <thead>
+                   <tr>
+                     <th>Waktu</th>
+                     <th>Mata Pelajaran / Latihan</th>
+                     <th>Skor (Awal → Akhir)</th>
+                     <th>Durasi</th>
+                     <th>Perilaku Belajar</th>
+                   </tr>
+                 </thead>
+                 <tbody>
+                   ${sortedLogs.map(l => {
+                     const scoreDisplay = l.remediated && l.initialScore !== l.finalScore
+                       ? `<strong>${l.initialScore} → ${l.finalScore}</strong> <span class="badge badge-gold">🛠️ Remidi</span>`
+                       : `<strong>${l.finalScore}</strong>`;
+                     const behaviorTags = [
+                       l.readAllMateri ? "📚 Rangkuman 100%" : "📖 Rangkuman Sebagian",
+                       `💡 ${l.hintsUsed || 0} Hint`,
+                       l.masterQualified ? "👑 Master Kisi-Kisi" : ""
+                     ].filter(Boolean).join(" • ");
+                     return `
+                       <tr>
+                         <td style="white-space:nowrap;">${formatDateTime(l.timestamp)}</td>
+                         <td>${escapeHtml(l.quizTitle || l.mapel)}</td>
+                         <td>${scoreDisplay}</td>
+                         <td style="white-space:nowrap;">${formatDuration(l.durationSec)}</td>
+                         <td>${behaviorTags}</td>
+                       </tr>
+                     `;
+                   }).join("")}
+                 </tbody>
+               </table>
+             </div>`
+        }
+      `;
+    }
+
+    window.selectParentChild = function(childId) {
+      parentSelectedChildId = childId;
+      renderParentMonitor();
+    };
+
+    window.saveParentRewardText = async function(childId) {
+      const inp = document.getElementById("parent-reward-text-input");
+      if (!inp) return;
+      const store = StorageManager.load();
+      const child = store.children[childId];
+      if (!child) return;
+      child.parent_controls.rewardAgreementText = inp.value.trim() || "Pilih menu makan malam favorit atau ekstra bermain 15 menit";
+      child.parent_controls.updatedAt = Date.now();
+      StorageManager.save(store);
+      renderAll();
+      await FirebaseSyncManager.pushParentControls(childId);
+      renderTopBar();
+    };
+
+    window.approveChildReward = async function(childId) {
+      const store = StorageManager.load();
+      const child = store.children[childId];
+      if (!child) return;
+      const cycle = StorageManager.getMasterCycleStats(child);
+      if (cycle.cycleProgress < 3) return;
+
+      child.parent_controls.approvedClaimsHistory = Array.isArray(child.parent_controls.approvedClaimsHistory)
+        ? child.parent_controls.approvedClaimsHistory
+        : [];
+      child.parent_controls.approvedClaimsHistory.push({
+        cycle: cycle.currentCycle,
+        rewardText: cycle.rewardText,
+        approvedAt: Date.now()
+      });
+      child.parent_controls.updatedAt = Date.now();
+      StorageManager.save(store);
+      renderAll();
+      await FirebaseSyncManager.pushParentControls(childId);
+      renderTopBar();
+    };
+
+    // =========================================================================
+    // RENDER KATALOG DAFTAR ISI DENGAN STATUS PROGRES ANAK AKTIF
+    // =========================================================================
     function renderFilters() {
       const container = document.getElementById("kelas-filters");
       const kelasList = ["Semua", ...new Set(QUIZ_CATALOG.map(q => q.kelas))];
@@ -410,6 +1851,16 @@
       return haystack.includes(q);
     }
 
+    function buildQuizLink(baseHref, store) {
+      const params = new URLSearchParams();
+      if (store.family_code) params.set("fc", store.family_code);
+      if (store.active_child_id && (store.family_code || Object.keys(store.children).length > 1 || store.active_child_id !== "anak-1")) {
+        params.set("child", store.active_child_id);
+      }
+      const qs = params.toString();
+      return qs ? `${baseHref}?${qs}` : baseHref;
+    }
+
     function renderCatalog() {
       const root = document.getElementById("catalog-root");
       const empty = document.getElementById("empty-state");
@@ -422,6 +1873,10 @@
       }
 
       empty.classList.remove("visible");
+
+      const store = StorageManager.load();
+      const activeChild = StorageManager.getActiveChild(store);
+      const statsMap = activeChild?.progress?.quiz_stats || {};
 
       const grouped = {};
       filtered.forEach(item => {
@@ -436,35 +1891,280 @@
             <span class="kelas-count">${items.length} Paket Latihan</span>
           </h2>
           <div class="cards-grid">
-            ${items.map(item => `
-              <article class="quiz-card">
-                <div class="card-badges">
-                  <span class="badge badge-primary">${item.mapel}</span>
-                  <span class="badge">${item.semester}</span>
-                </div>
-                <h3>${item.judul}</h3>
-                <p class="quiz-meta"><strong>Rujukan:</strong> ${item.rujukan}</p>
-                <ul class="quiz-topics">
-                  ${(item.topik || []).map(t => `<li>${t}</li>`).join("")}
-                </ul>
-                <div class="card-footer">
-                  <span class="q-summary">${item.jumlah_soal}</span>
-                  <a class="btn-open" href="${item.href}">Mulai Latihan →</a>
-                </div>
-              </article>
-            `).join("")}
+            ${items.map(item => {
+              const st = statsMap[item.href];
+              const progressBadges = [];
+              if (st?.masterAchieved) {
+                progressBadges.push(`<span class="badge badge-gold">👑 Master Kisi-Kisi</span>`);
+              }
+              if (st?.readAllMateri) {
+                progressBadges.push(`<span class="badge badge-success">📚 Bekal Lengkap</span>`);
+              } else if (st?.readCardsCount > 0) {
+                progressBadges.push(`<span class="badge">📖 Bekal ${st.readCardsCount}/${st.totalCardsCount || "?"}</span>`);
+              }
+              if (typeof st?.bestScore === "number" && st.attempts > 0) {
+                progressBadges.push(`<span class="badge badge-purple">🏆 Skor Terbaik: ${st.bestScore}</span>`);
+              }
+
+              const targetHref = buildQuizLink(item.href, store);
+              const btnLabel = st?.attempts > 0 ? "Mainkan Lagi →" : "Mulai Misi →";
+
+              return `
+                <article class="quiz-card">
+                  <div class="card-badges">
+                    <span class="badge badge-primary">${item.mapel}</span>
+                    <span class="badge">${item.semester}</span>
+                    ${progressBadges.join("")}
+                  </div>
+                  <h3>${item.judul}</h3>
+                  <p class="quiz-meta"><strong>Rujukan:</strong> ${item.rujukan}</p>
+                  <ul class="quiz-topics">
+                    ${(item.topik || []).map(t => `<li>${t}</li>`).join("")}
+                  </ul>
+                  <div class="card-footer">
+                    <span class="q-summary">${item.jumlah_soal}</span>
+                    <a class="btn-open" href="${targetHref}">${btnLabel}</a>
+                  </div>
+                </article>
+              `;
+            }).join("")}
           </div>
         </section>
       `).join("");
     }
 
-    document.getElementById("search-input").addEventListener("input", (e) => {
-      searchQuery = e.target.value.trim();
+    function renderAll() {
+      renderTopBar();
+      renderChildDashboard();
+      renderParentMonitor();
+      renderFilters();
       renderCatalog();
-    });
+    }
 
-    renderFilters();
-    renderCatalog();
+    // =========================================================================
+    // MODAL KELOLA PROFIL ANAK & SINKRONISASI CLOUD
+    // =========================================================================
+    function renderAvatarPicker() {
+      document.getElementById("avatar-picker").innerHTML = AVATAR_OPTIONS.map(av => `
+        <button
+          type="button"
+          class="avatar-choice ${av === selectedModalAvatar ? "active" : ""}"
+          onclick="pickModalAvatar('${av}')"
+        >${av}</button>
+      `).join("");
+    }
+
+    window.pickModalAvatar = function(av) {
+      selectedModalAvatar = av;
+      renderAvatarPicker();
+    };
+
+    function openChildProfileModal(editChildId = null) {
+      const store = StorageManager.load();
+      const targetId = editChildId || store.active_child_id;
+      const child = store.children[targetId];
+
+      document.getElementById("existing-children-manage-list").innerHTML = Object.values(store.children).map(c => {
+        const xp = StorageManager.computeChildTotalXp(c);
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:7px 10px; border:1px solid var(--border); border-radius:8px; background:#f8fafc; font-size:0.84rem;">
+            <span>${c.profile.avatar || "🦊"} <strong>${escapeHtml(c.profile.name)}</strong> (${escapeHtml(c.profile.grade)}) • ${xp} XP</span>
+            <button type="button" class="btn-small-action" onclick="loadChildIntoForm('${c.profile.id}')">✏️ Ubah</button>
+          </div>
+        `;
+      }).join("");
+
+      if (child) {
+        loadChildIntoForm(targetId);
+      }
+      document.getElementById("child-profile-modal").classList.add("open");
+    }
+
+    window.loadChildIntoForm = function(childId) {
+      const store = StorageManager.load();
+      const child = store.children[childId];
+      if (!child) return;
+      document.getElementById("child-form-heading").textContent = `✏️ Ubah Profil: ${child.profile.name}`;
+      document.getElementById("child-edit-id").value = childId;
+      document.getElementById("child-input-name").value = child.profile.name || "";
+      const gradeSel = document.getElementById("child-input-grade");
+      if ([...gradeSel.options].some(o => o.value === child.profile.grade)) {
+        gradeSel.value = child.profile.grade;
+      }
+      selectedModalAvatar = child.profile.avatar || "🦊";
+      renderAvatarPicker();
+    };
+
+    function prepareNewChildForm() {
+      document.getElementById("child-form-heading").textContent = "➕ Tambah Profil Anak Baru";
+      document.getElementById("child-edit-id").value = "";
+      document.getElementById("child-input-name").value = "";
+      selectedModalAvatar = AVATAR_OPTIONS[Math.floor(Math.random() * AVATAR_OPTIONS.length)];
+      renderAvatarPicker();
+      document.getElementById("child-input-name").focus();
+    }
+
+    function openCloudSyncModal() {
+      const store = StorageManager.load();
+      document.getElementById("input-family-code").value = store.family_code || "";
+      const st = FirebaseSyncManager.getStatus();
+      const fb = document.getElementById("sync-modal-feedback");
+      if (st === "permission_denied") {
+        fb.textContent = "⚠️ Cloud menolak akses (401/403). Lihat panduan Rules Firebase di bawah.";
+        document.getElementById("firebase-rules-guide").style.display = "block";
+      } else if (store.family_code) {
+        fb.textContent = `Kode aktif: ${store.family_code}. Masukkan kode yang sama di perangkat lain untuk sinkronisasi.`;
+      } else {
+        fb.textContent = "Belum ada Kode Keluarga. Klik 'Buat Kode' atau masukkan kode dari perangkat lain.";
+      }
+      document.getElementById("cloud-sync-modal").classList.add("open");
+    }
+
+    function bindIndexEvents() {
+      document.getElementById("search-input").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderCatalog();
+      });
+
+      document.getElementById("btn-role-anak").addEventListener("click", () => {
+        const store = StorageManager.load();
+        store.role_view = "anak";
+        StorageManager.save(store);
+        renderAll();
+      });
+
+      document.getElementById("btn-role-ortu").addEventListener("click", async () => {
+        const store = StorageManager.load();
+        store.role_view = "orang_tua";
+        StorageManager.save(store);
+        renderAll();
+        if (store.family_code) {
+          await FirebaseSyncManager.pullFamily(store.family_code);
+          renderAll();
+        }
+      });
+
+      document.getElementById("btn-manage-child").addEventListener("click", () => openChildProfileModal());
+      document.getElementById("btn-prepare-new-child").addEventListener("click", prepareNewChildForm);
+      document.getElementById("btn-close-child-modal").addEventListener("click", () => {
+        document.getElementById("child-profile-modal").classList.remove("open");
+      });
+
+      document.getElementById("btn-save-child-profile").addEventListener("click", async () => {
+        const nameVal = document.getElementById("child-input-name").value.trim() || "Petualang";
+        const gradeVal = document.getElementById("child-input-grade").value;
+        const editId = document.getElementById("child-edit-id").value;
+        const store = StorageManager.load();
+
+        let targetId = editId;
+        if (!targetId || !store.children[targetId]) {
+          targetId = `anak-${Date.now().toString(36)}`;
+          store.children[targetId] = StorageManager.createDefaultChild(targetId, nameVal, selectedModalAvatar, gradeVal);
+        } else {
+          store.children[targetId].profile.name = nameVal;
+          store.children[targetId].profile.grade = gradeVal;
+          store.children[targetId].profile.avatar = selectedModalAvatar;
+          store.children[targetId].profile.updatedAt = Date.now();
+        }
+        store.active_child_id = targetId;
+        parentSelectedChildId = targetId;
+        StorageManager.save(store);
+
+        document.getElementById("child-profile-modal").classList.remove("open");
+        renderAll();
+        await FirebaseSyncManager.pushChildProfileAndProgress(targetId);
+        renderTopBar();
+      });
+
+      document.getElementById("btn-open-sync-modal").addEventListener("click", openCloudSyncModal);
+      document.getElementById("btn-parent-sync-settings").addEventListener("click", openCloudSyncModal);
+      document.getElementById("btn-close-sync-modal").addEventListener("click", () => {
+        document.getElementById("cloud-sync-modal").classList.remove("open");
+      });
+
+      document.getElementById("btn-generate-code").addEventListener("click", () => {
+        const words = ["CERIA", "PINTAR", "JUARA", "BINTANG", "GARUDA", "HEBAT"];
+        const w = words[Math.floor(Math.random() * words.length)];
+        const num = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("input-family-code").value = `${w}-${num}`;
+      });
+
+      document.getElementById("btn-connect-code").addEventListener("click", async () => {
+        const clean = StorageManager.sanitizeFamilyCode(document.getElementById("input-family-code").value);
+        const store = StorageManager.load();
+        store.family_code = clean;
+        StorageManager.save(store);
+        const fb = document.getElementById("sync-modal-feedback");
+
+        if (!clean) {
+          fb.textContent = "Kode Keluarga dikosongkan. Mode penyimpanan lokal aktif.";
+          renderAll();
+          return;
+        }
+
+        fb.textContent = "🔄 Menghubungkan & menyinkronkan dengan Firebase Realtime Database...";
+        await FirebaseSyncManager.pullFamily(clean);
+        await FirebaseSyncManager.pushAllLocalChildren();
+        renderAll();
+
+        const st = FirebaseSyncManager.getStatus();
+        if (st === "synced") {
+          fb.textContent = `✅ Berhasil tersinkron dengan Kode Keluarga: ${clean}!`;
+        } else if (st === "permission_denied") {
+          fb.textContent = "⚠️ Izin database ditolak (401/403). Ikuti panduan Rules /edu_gamifikasi di bawah.";
+          document.getElementById("firebase-rules-guide").style.display = "block";
+        } else {
+          fb.textContent = "📴 Perangkat sedang offline. Data disimpan lokal dan akan disinkronkan saat online.";
+        }
+      });
+
+      document.getElementById("btn-parent-refresh").addEventListener("click", async () => {
+        const store = StorageManager.load();
+        if (!store.family_code) {
+          openCloudSyncModal();
+          return;
+        }
+        await FirebaseSyncManager.pullFamily(store.family_code);
+        renderAll();
+      });
+
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const box = document.getElementById("backup-json-box");
+        const jsonStr = JSON.stringify(StorageManager.load());
+        box.value = jsonStr;
+        box.select();
+        try { navigator.clipboard.writeText(jsonStr); } catch (_) {}
+        document.getElementById("sync-modal-feedback").textContent = "📋 Kode JSON cadangan disalin! Simpan atau tempel di perangkat lain.";
+      });
+
+      document.getElementById("btn-import-json").addEventListener("click", () => {
+        const raw = document.getElementById("backup-json-box").value.trim();
+        if (!raw) return;
+        try {
+          const parsed = JSON.parse(raw);
+          StorageManager.mergeRemoteFamily(parsed);
+          renderAll();
+          document.getElementById("sync-modal-feedback").textContent = "✅ Data cadangan berhasil digabungkan!";
+        } catch (_) {
+          document.getElementById("sync-modal-feedback").textContent = "❌ Format JSON tidak valid. Pastikan seluruh teks cadangan disalin utuh.";
+        }
+      });
+    }
+
+    async function initPortal() {
+      applyUrlParams();
+      FirebaseSyncManager.onStatus(() => renderTopBar());
+      bindIndexEvents();
+      renderAll();
+
+      const store = StorageManager.load();
+      if (store.family_code) {
+        await FirebaseSyncManager.pullFamily(store.family_code);
+        renderAll();
+      }
+    }
+
+    initPortal();
   </script>
 </body>
 </html>

@@ -8,6 +8,12 @@
     :root {
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --accent-soft: #fef3c7;
+      --purple-soft: #f3e8ff;
+      --purple-text: #6b21a8;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #0f172a;
@@ -30,44 +36,165 @@
       color: var(--text);
       line-height: 1.6;
       margin: 0;
-      padding: 20px 16px 60px;
+      padding: 12px 14px 64px;
     }
 
-    .container { max-width: 860px; margin: 0 auto; }
+    .container { max-width: 900px; margin: 0 auto; }
 
+    /* Sticky Gamification HUD */
+    .gamification-hud {
+      position: sticky;
+      top: 8px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+    .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .hud-profile-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .child-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .child-pill:hover { background: #dbeafe; }
+    .sync-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .sync-pill.sync-ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .sync-pill.sync-warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple-soft);
+      color: var(--purple-text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+    .xp-mini-bar {
+      width: 64px;
+      height: 7px;
+      background: rgba(107, 33, 168, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .xp-mini-fill { height: 100%; background: #7e22ce; border-radius: 999px; transition: width 0.3s ease; }
+
+    .hud-stats-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .stat-chip.hearts { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .stat-chip.shields { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .stat-chip.hints { background: var(--accent-soft); border-color: #fcd34d; color: #92400e; }
+    .stat-chip.combo {
+      background: linear-gradient(135deg, #fef3c7, #ffedd5);
+      border-color: #fb923c;
+      color: #c2410c;
+      display: none;
+    }
+    .stat-chip.combo.active { display: inline-flex; animation: popScale 0.32s ease; }
+    .hud-btn-icon {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .hud-btn-icon:hover { background: #f1f5f9; }
+
+    .hud-bottom { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+    .progress-track { flex: 1; min-width: 160px; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-label { font-size: 0.79rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .mode-switch { display: inline-flex; background: #f1f5f9; border-radius: 999px; padding: 2px; border: 1px solid var(--border); }
+    .mode-btn { border: none; background: transparent; padding: 4px 10px; font-size: 0.76rem; font-weight: 700; border-radius: 999px; color: var(--muted); cursor: pointer; }
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .hud-toast {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .hud-toast.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .hud-toast.visible { display: block; }
+
+    /* Header & Welcome Banner */
     .header-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 5px solid var(--primary);
       border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
+      padding: 22px;
+      margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    .header-card h1 { margin: 0 0 8px; font-size: 1.5rem; }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px 16px;
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-top: 12px;
-    }
+    .header-card h1 { margin: 0 0 8px; font-size: 1.45rem; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; font-size: 0.9rem; color: var(--muted); margin-top: 10px; }
 
-    .toolbar {
+    .adventure-welcome {
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
       display: flex;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
     }
+    .welcome-text strong { display: block; font-size: 1rem; color: var(--primary-dark); margin-bottom: 2px; }
+    .welcome-text span { font-size: 0.9rem; color: #334155; }
+
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
 
     button, .btn-link {
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 600;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 8px;
       border: 1px solid transparent;
       transition: all 0.15s ease;
@@ -75,188 +202,286 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-family: inherit;
     }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-amber { background: var(--accent); color: #fff; }
+    .btn-amber:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
-    .btn-outline:hover { background: #f1f5f9; }
-    .btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-sm { padding: 6px 12px; font-size: 0.83rem; }
+    .btn-lg { padding: 13px 24px; font-size: 1.02rem; }
 
+    /* Collapsible Panels & Interactive Materi Cards */
     .collapsible-panel {
       display: none;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
       margin-bottom: 20px;
     }
     .collapsible-panel.open { display: block; }
-    .collapsible-panel h2 { margin-top: 0; font-size: 1.25rem; color: var(--primary-dark); }
-    .bab-box {
-      border-left: 3px solid var(--primary);
-      padding-left: 14px;
-      margin-bottom: 18px;
-    }
-    .bab-box h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .collapsible-panel h2 { margin-top: 0; font-size: 1.22rem; color: var(--primary-dark); }
 
-    .section-title {
-      font-size: 1.2rem;
-      margin: 28px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .question-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 16px;
-      transition: border-color 0.2s;
-    }
-    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
-    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
-
-    .q-header {
+    .materi-intro-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .q-num { font-weight: 700; color: var(--primary); }
-    .q-badge {
-      font-size: 0.78rem;
-      background: #f1f5f9;
-      color: var(--muted);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .q-text { font-weight: 500; margin-bottom: 14px; }
-
-    .options-list { display: flex; flex-direction: column; gap: 8px; }
-    .option-label {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .option-label:hover { background: #f8fafc; }
-    .option-label.opt-correct {
-      background: var(--success-bg);
-      border-color: var(--success-border);
-      color: var(--success-text);
-      font-weight: 600;
-    }
-    .option-label.opt-wrong {
-      background: var(--error-bg);
-      border-color: var(--error-border);
-      color: var(--error-text);
-    }
-
-    input[type="text"], textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    textarea { min-height: 85px; resize: vertical; }
-
-    .explanation-box {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 8px;
-      background: var(--info-bg);
-      border-left: 4px solid var(--info-border);
-      font-size: 0.93rem;
-    }
-    .explanation-box.visible { display: block; }
-    .status-tag {
-      display: inline-block;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .status-tag.ok { color: var(--success-border); }
-    .status-tag.no { color: var(--error-border); }
-
-    .essay-self-score {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #93c5fd;
-      display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
     }
+    .bab-mission-group { margin-bottom: 20px; }
+    .bab-mission-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; }
+    .bab-mission-header h3 { margin: 0; font-size: 1.04rem; color: var(--text); }
+    .shield-reward-tag { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .shield-reward-tag.done { background: var(--success-bg); color: var(--success-text); border-color: #86efac; }
 
-    .action-footer {
-      margin-top: 28px;
+    .materi-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; }
+    .materi-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .materi-card.claimed { border-color: #86efac; background: #f0fdf4; }
+    .materi-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .misi-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; background: #fef3c7; color: #92400e; padding: 2px 9px; border-radius: 999px; }
+    .materi-card h4 { margin: 0 0 8px; font-size: 1rem; color: var(--primary-dark); }
+    .materi-card-body { font-size: 0.91rem; color: #1e293b; margin-bottom: 14px; }
+    .btn-claim-materi { width: 100%; justify-content: center; position: relative; overflow: hidden; font-size: 0.85rem; padding: 9px 12px; }
+    .btn-claim-materi.waiting { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .btn-claim-materi.ready { background: #16a34a; color: #fff; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25); }
+    .btn-claim-materi.claimed-btn { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    /* Remedial Banner */
+    .remedial-banner {
+      display: none;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      justify-content: center;
       flex-wrap: wrap;
     }
+    .remedial-banner.visible { display: flex; }
 
+    /* Questions */
+    .section-title { font-size: 1.18rem; margin: 26px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
+    .question-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; transition: border-color 0.2s; }
+    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
+    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
+    .question-card.hidden-remedial { display: none; }
+
+    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .q-header-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-badge { font-size: 0.76rem; background: #f1f5f9; color: var(--muted); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .btn-hint { padding: 4px 10px; font-size: 0.78rem; border-radius: 999px; background: var(--accent-soft); border: 1px solid #fcd34d; color: #92400e; font-weight: 700; }
+    .btn-hint:hover:not(:disabled) { background: #fde68a; }
+
+    .q-text { font-weight: 500; margin-bottom: 14px; }
+
+    .hint-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      font-size: 0.89rem;
+      color: #78350f;
+    }
+    .hint-box.visible { display: block; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-label { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; transition: background 0.15s, opacity 0.2s; }
+    .option-label:hover { background: #f8fafc; }
+    .option-label.opt-eliminated { opacity: 0.42; text-decoration: line-through; background: #f1f5f9; pointer-events: none; }
+    .option-label.opt-correct { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); font-weight: 600; }
+    .option-label.opt-wrong { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+    input[type="text"], textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.95rem; }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .q-action-row { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .q-action-row.hidden-mode { display: none; }
+    .inline-nudge { font-size: 0.83rem; color: #b45309; font-weight: 600; }
+
+    .explanation-box { display: none; margin-top: 14px; padding: 14px; border-radius: 8px; background: var(--info-bg); border-left: 4px solid var(--info-border); font-size: 0.92rem; }
+    .explanation-box.visible { display: block; }
+    .status-tag { display: inline-block; font-weight: 700; margin-bottom: 4px; }
+    .status-tag.ok { color: var(--success-border); }
+    .status-tag.no { color: var(--error-border); }
+
+    .essay-self-score { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #93c5fd; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-essay-score { padding: 5px 12px; background: #fff; border: 1px solid var(--border); color: var(--text); border-radius: 6px; font-weight: 700; }
+    .btn-essay-score.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .action-footer { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Result Panel, Badges & Companion */
     .result-panel {
       display: none;
       background: var(--card);
       border: 2px solid var(--primary);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 24px;
       margin-top: 28px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
     }
     .result-panel.visible { display: block; }
     .score-hero {
       text-align: center;
-      padding: 16px;
-      background: var(--info-bg);
-      border-radius: 10px;
+      padding: 18px;
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border-radius: 12px;
       margin-bottom: 20px;
+      border: 1px solid #bfdbfe;
     }
     .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
-    .score-breakdown {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+    .score-compare-pill { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 0.85rem; font-weight: 700; }
+    .xp-earned-summary { margin-top: 10px; font-size: 0.88rem; color: var(--purple-text); font-weight: 700; }
+
+    .remedial-cta-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 16px;
       margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .stat-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      text-align: center;
-    }
+    .remedial-cta-box.visible { display: flex; }
+
+    .badges-section { margin-bottom: 22px; }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+    .badge-card { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; opacity: 0.58; }
+    .badge-card.unlocked { opacity: 1; background: #fefce8; border-color: #facc15; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.12); }
+    .badge-icon { font-size: 1.65rem; line-height: 1; }
+    .badge-info strong { display: block; font-size: 0.88rem; }
+    .badge-info span { font-size: 0.77rem; color: var(--muted); }
+
+    .companion-mini-card { background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 13px 16px; margin-bottom: 20px; font-size: 0.89rem; color: #14532d; }
+
+    .score-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box { border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
     .stat-box strong { display: block; font-size: 1.25rem; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin-top: 10px; }
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
     th { background: #f1f5f9; }
+
+    /* Profile & Sync Quick Modal */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 22px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2); }
+    .modal-card h3 { margin: 0 0 8px; }
+    .child-list-modal { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .child-option-btn { justify-content: space-between; width: 100%; background: #f8fafc; border: 1px solid var(--border); color: var(--text); }
+    .child-option-btn.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+
+    @keyframes popScale {
+      0% { transform: scale(0.88); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Sticky Gamification Status Bar -->
+    <div class="gamification-hud" id="gamification-hud">
+      <div class="hud-top">
+        <div class="hud-profile-group">
+          <button type="button" class="child-pill" id="btn-open-profile" title="Ganti Profil Anak / Kode Keluarga">
+            <span id="hud-child-avatar">🦊</span>
+            <span id="hud-child-name">Petualang</span>
+          </button>
+          <div class="level-pill" id="hud-level-pill">
+            <span id="hud-level-title">🌱 Lv.1 Penjelajah Pemula</span>
+            <span class="xp-mini-bar"><span class="xp-mini-fill" id="hud-xp-fill" style="width:0%"></span></span>
+            <span id="hud-xp-text">0 XP</span>
+          </div>
+          <button type="button" class="sync-pill" id="btn-sync-status" title="Status Sinkronisasi Cloud Keluarga">
+            📴 Lokal
+          </button>
+        </div>
+
+        <div class="hud-stats-group">
+          <div class="stat-chip hearts" id="hud-hearts" title="Nyawa Ketelitian (Tanpa Game Over!)">❤️❤️❤️</div>
+          <div class="stat-chip shields" id="hud-shields" title="Tameng Pelindung Nyawa dari menuntaskan Bab">🛡️ 0</div>
+          <div class="stat-chip hints" id="hud-hints" title="Kartu Petunjuk dari membaca Rangkuman">💡 0</div>
+          <div class="stat-chip combo" id="hud-combo">🔥 0x Combo!</div>
+          <button type="button" class="hud-btn-icon" id="btn-mute" title="Suara Efek">🔊</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="progress-track" aria-label="Progres pengerjaan soal">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+        </div>
+        <div class="progress-label" id="hud-progress-label">0 / 0 Soal</div>
+        <div class="mode-switch" role="group" aria-label="Pilih mode pengerjaan">
+          <button type="button" class="mode-btn active" id="mode-btn-latihan" data-mode="latihan">🎯 Latihan</button>
+          <button type="button" class="mode-btn" id="mode-btn-ujian" data-mode="ujian">📝 Ujian Akhir</button>
+        </div>
+      </div>
+
+      <div class="hud-toast" id="hud-toast"></div>
+    </div>
+
     <!-- Header -->
     <div class="header-card">
       <h1 id="quiz-title">Latihan Soal Ujian</h1>
       <div class="meta-grid" id="quiz-meta"></div>
       <div class="toolbar">
-        <a href="../index.html" class="btn-outline btn-link" data-index-link="true" id="btn-back-index">← Kembali ke Daftar Isi</a>
-        <button type="button" class="btn-outline" id="btn-toggle-materi">📖 Buka Ringkasan Materi</button>
+        <a href="../index.html" class="btn-outline btn-link" data-index-link="true" id="btn-back-index">← Daftar Isi &amp; Profil</a>
+        <button type="button" class="btn-amber" id="btn-toggle-materi">🎒 Fase 1: Bekal Rangkuman</button>
         <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
       </div>
     </div>
 
-    <!-- Panel Ringkasan Materi -->
+    <!-- Banner Sambutan Petualangan -->
+    <div class="adventure-welcome" id="adventure-welcome">
+      <div class="welcome-text">
+        <strong id="welcome-headline">🗺️ Siap Memulai Misi Belajar!</strong>
+        <span id="welcome-subtext">Kumpulkan Kartu Petunjuk dari Rangkuman Materi sebelum memulai Misi Soal!</span>
+      </div>
+      <button type="button" class="btn-primary btn-sm" id="btn-welcome-materi">📖 Kumpulkan Bekal (<span id="welcome-cards-stat">0/0</span>)</button>
+    </div>
+
+    <!-- Panel Ringkasan Materi (Fase 1: Gate Bekal Interaktif) -->
     <div class="collapsible-panel" id="panel-materi">
-      <h2>Ringkasan Materi Belajar</h2>
+      <h2 id="materi-panel-title">🎒 Fase 1: Bekal Petualangan (Rangkuman Materi)</h2>
+      <div class="materi-intro-bar">
+        <div>Baca setiap kartu minimal <strong>10 detik</strong> untuk mengklaim <strong>+50 XP &amp; +1 💡 Petunjuk</strong>. Tuntaskan 1 bab penuh untuk <strong>+1 🛡️ Tameng Nyawa</strong>!</div>
+        <strong id="materi-claimed-counter">0 / 0 Bekal Terklaim</strong>
+      </div>
       <div id="materi-content"></div>
     </div>
 
@@ -271,6 +496,15 @@
       </table>
     </div>
 
+    <!-- Banner Misi Perbaikan (Second Chance) -->
+    <div class="remedial-banner" id="remedial-banner">
+      <div>
+        <strong>🛠️ Misi Perbaikan Aktif!</strong>
+        <div style="font-size:0.87rem; color:#78350f;">Perbaiki nomor soal yang masih keliru di bawah ini untuk menebus poin dan membuka lencana <strong>💪 Pantang Menyerah</strong>.</div>
+      </div>
+      <button type="button" class="btn-outline btn-sm" id="btn-toggle-show-all">👁️ Tampilkan Semua Soal</button>
+    </div>
+
     <!-- Form Soal -->
     <form id="quiz-form">
       <div id="section-pg"></div>
@@ -278,8 +512,8 @@
       <div id="section-uraian"></div>
 
       <div class="action-footer">
-        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Periksa Jawaban & Hitung Skor</button>
-        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Ulangi Latihan</button>
+        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Selesai &amp; Hitung Skor Akhir</button>
+        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Mulai Ulang Misi</button>
         <a href="../index.html" class="btn-outline btn-link btn-lg" data-index-link="true" id="btn-back-index-bottom">🏠 Daftar Isi</a>
       </div>
     </form>
@@ -287,10 +521,30 @@
     <!-- Panel Hasil & Skor -->
     <div class="result-panel" id="result-panel">
       <div class="score-hero">
-        <div>Skor Total Akhir</div>
+        <div id="score-label-top" style="font-weight:700; color:var(--muted);">Skor Akhir Misi</div>
         <div class="score-number" id="final-score">0</div>
-        <div id="score-predicate" style="font-weight:600; margin-top:4px;"></div>
+        <div id="score-compare-wrap"></div>
+        <div id="score-predicate" style="font-weight:600; margin-top:6px;"></div>
+        <div class="xp-earned-summary" id="xp-earned-summary"></div>
       </div>
+
+      <!-- Tombol Misi Perbaikan -->
+      <div class="remedial-cta-box" id="remedial-cta-box">
+        <div>
+          <strong id="remedial-cta-title">🛠️ Kesempatan Kedua Tersedia!</strong>
+          <div id="remedial-cta-desc" style="font-size:0.87rem; color:#78350f;">Baca pembahasan soal yang keliru, lalu coba tebus kembali!</div>
+        </div>
+        <button type="button" class="btn-amber" id="btn-start-remedial">🛠️ Ulangi Soal yang Salah Saja</button>
+      </div>
+
+      <!-- Lencana Pencapaian -->
+      <div class="badges-section">
+        <h3 style="margin:0 0 4px;">🏅 Koleksi Lencana Pencapaian</h3>
+        <div class="badges-grid" id="result-badges-grid"></div>
+      </div>
+
+      <!-- Progres Offline Companion (Hadiah Rumah) -->
+      <div class="companion-mini-card" id="companion-mini-card"></div>
 
       <div class="score-breakdown" id="score-breakdown"></div>
 
@@ -302,17 +556,70 @@
         <tbody id="rekap-kisi-tbody"></tbody>
       </table>
       <p style="font-size:0.88rem; color:var(--muted); margin-top:14px;">
-        💡 Gulir ke atas untuk membaca pembahasan lengkap yang telah terbuka di bawah setiap nomor soal.
+        💡 Gulir ke atas untuk mempelajari pembahasan lengkap di bawah setiap nomor soal.
       </p>
     </div>
   </div>
 
+  <!-- Modal Profil Anak & Kode Keluarga -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-card">
+      <h3>👨‍👩‍👧‍👦 Profil Belajar &amp; Sinkronisasi Keluarga</h3>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">
+        Pilih profil anak agar XP dan lencana tersimpan di akun yang tepat. Pengaturan lengkap tersedia di halaman Daftar Isi.
+      </p>
+      <div class="child-list-modal" id="modal-child-list"></div>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <label style="font-size:0.83rem; font-weight:700; display:block; margin-bottom:4px;">Kode Pantau Keluarga (Firebase Cloud):</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="modal-family-code" placeholder="Contoh: CERIA-1234" style="text-transform:uppercase;" />
+          <button type="button" class="btn-primary btn-sm" id="btn-save-family-code">Simpan</button>
+        </div>
+        <div id="modal-sync-note" style="font-size:0.78rem; color:var(--muted); margin-top:6px;"></div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <a href="../index.html" class="btn-outline btn-link btn-sm" data-index-link="true">⚙️ Buka Dashboard Keluarga</a>
+        <button type="button" class="btn-primary btn-sm" id="btn-close-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================================
+    // === MULAI QUIZ_DATA ===
+    // =========================================================================
     const QUIZ_DATA = {
+      quiz_id: "kelas-6/latihan-pancasila-kelas6-sem1.html",
+      index_url: "../index.html",
       judul: "Latihan Soal Pendidikan Pancasila Kelas 6 Semester 1",
       jenjang: "SD Kelas VI (Kurikulum Merdeka Revisi — Pembelajaran Mendalam)",
       mapel: "Pendidikan Pancasila — Semester 1",
       rujukan: "Pendidikan Pancasila untuk Kelas VI SD (Kurikulum Merdeka Revisi — Pembelajaran Mendalam), Tim Harmoni Garuda — Penerbit Erlangga",
+      gamifikasi: {
+        tema_jenjang: "SD",
+        misi_bab: {
+          "Pendudukan Jepang": "🏯 Jejak Awal BPUPKI",
+          "Sidang BPUPKI": "📜 Ruang Sidang Perumus",
+          "PPKI": "🇮🇩 Gerbang Proklamasi",
+          "Tokoh": "🦅 Teladan Pendiri Bangsa",
+          "Keteladanan": "🦅 Teladan Pendiri Bangsa",
+          "Bab 1": "🦅 Jejak Kelahiran Pancasila"
+        },
+        pesan_motivasi: {
+          sambutan: "Halo Patriot Muda! Kumpulkan 8 Kartu Bekal Sejarah Kelahiran Pancasila untuk membuka Petunjuk 50:50 dan Tameng Nyawa!",
+          benar: [
+            "Tepat sekali! Jiwa sejarah dan kebangsaanmu mantap!",
+            "Hebat! Kamu mengingat urutan peristiwa sejarah dengan jitu!",
+            "Luar biasa! Semangat para pendiri bangsa menyertaimu!"
+          ],
+          combo: "🔥 Wah, Combo Patriot! Jawaban benarmu beruntun!",
+          salah_ramah: [
+            "Belum tepat, tetap semangat! Yuk baca pembahasannya agar alur sejarahnya makin jelas.",
+            "Tidak apa-apa keliru saat berlatih! Pelajari kuncinya lalu tebus nanti ya."
+          ],
+          selesai: "Selamat, Misi Sejarah Pancasila selesai! Cek lencana prestasimu dan coba tebus soal yang masih keliru!"
+        }
+      },
       kisi_kisi: [
         {
           no: 1,
@@ -338,6 +645,80 @@
           no: 5,
           indikator: "Murid dapat menjelaskan sikap keteladanan para perumus Pancasila dalam kehidupan sehari-hari",
           bab: "Bab 1: Sejarah Kelahiran Pancasila (Keteladanan Para Pendiri Bangsa)"
+        }
+      ],
+      sub_materi_kartu: [
+        {
+          id: "bag1-k1",
+          bab: "Bagian 1: Masa Pendudukan Jepang & Pembentukan BPUPKI",
+          nama_misi: "🏯 Jejak Awal BPUPKI",
+          judul_kartu: "Penderitaan Romusha & Janji Koiso",
+          isi: "Pada masa pendudukan Jepang (1942–1945), rakyat Indonesia sangat menderita akibat kerja paksa yang disebut <strong>romusha</strong> dan perampasan hasil panen. Pada tahun 1944, posisi Jepang mulai terdesak oleh Sekutu dalam Perang Asia Timur Raya. Untuk menarik simpati rakyat Indonesia, PM Jepang <strong>Kuniaki Koiso</strong> mengucapkan janji kemerdekaan pada <strong>7 September 1944</strong>.",
+          xp_reward: 50,
+          powerup_reward: "hint"
+        },
+        {
+          id: "bag1-k2",
+          bab: "Bagian 1: Masa Pendudukan Jepang & Pembentukan BPUPKI",
+          nama_misi: "🏯 Jejak Awal BPUPKI",
+          judul_kartu: "Pembentukan & Ketua BPUPKI",
+          isi: "Jepang mengumumkan pembentukan <strong>BPUPKI</strong> (<em>Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia</em> / <em>Dokuritsu Junbi Cosakai</em>) pada <strong>1 Maret 1945</strong>. Badan ini diresmikan pada <strong>29 April 1945</strong> untuk menyelidiki persiapan kemerdekaan. BPUPKI diketuai oleh <strong>Dr. K.R.T. Radjiman Wedyodiningrat</strong> dengan wakil Ichibangase Yosio dan R.P. Soeroso.",
+          xp_reward: 50,
+          powerup_reward: "hint"
+        },
+        {
+          id: "bag2-k1",
+          bab: "Bagian 2: Sidang Pertama BPUPKI & Panitia Sembilan",
+          nama_misi: "📜 Ruang Sidang Perumus",
+          judul_kartu: "Sidang Pertama BPUPKI (29 Mei–1 Juni 1945)",
+          isi: "Sidang Pertama BPUPKI membahas <strong>rumusan dasar negara</strong> Indonesia merdeka. Tiga tokoh berpidato secara berurutan: <strong>Mr. Muhammad Yamin</strong> (29 Mei 1945), <strong>Prof. Dr. Mr. Soepomo</strong> (31 Mei 1945, konsep negara persatuan/integralistik), dan <strong>Ir. Soekarno</strong> (1 Juni 1945). Ir. Soekarno memperkenalkan nama <strong>Pancasila</strong> sehingga 1 Juni diperingati sebagai Hari Lahir Pancasila.",
+          xp_reward: 50,
+          powerup_reward: "hint"
+        },
+        {
+          id: "bag2-k2",
+          bab: "Bagian 2: Sidang Pertama BPUPKI & Panitia Sembilan",
+          nama_misi: "📜 Ruang Sidang Perumus",
+          judul_kartu: "Panitia Sembilan & Piagam Jakarta",
+          isi: "Usai sidang pertama, dibentuk <strong>Panitia Sembilan</strong> yang diketuai Ir. Soekarno untuk menyelaraskan berbagai usulan dasar negara antara golongan kebangsaan dan golongan Islam. Melalui musyawarah yang rukun, pada <strong>22 Juni 1945</strong> Panitia Sembilan berhasil menyepakati rancangan pembukaan hukum dasar yang dinamakan <strong>Piagam Jakarta</strong> (<em>Jakarta Charter</em>).",
+          xp_reward: 50,
+          powerup_reward: "hint"
+        },
+        {
+          id: "bag3-k1",
+          bab: "Bagian 3: Kemerdekaan & Penetapan Pancasila",
+          nama_misi: "🇮🇩 Gerbang Proklamasi",
+          judul_kartu: "PPKI, Rengasdengklok, & Proklamasi",
+          isi: "Setelah BPUPKI selesai bertugas, pada <strong>7 Agustus 1945</strong> dibentuk <strong>PPKI</strong> (<em>Dokuritsu Junbi Inkai</em>) yang diketuai Ir. Soekarno dan wakil Drs. Moh. Hatta. Setelah Jepang menyerah kepada Sekutu, golongan muda mengamankan Soekarno–Hatta dalam <strong>Peristiwa Rengasdengklok (16 Agustus 1945)</strong> agar proklamasi bebas dari pengaruh Jepang. Kemerdekaan Indonesia akhirnya diproklamasikan pada <strong>17 Agustus 1945</strong>.",
+          xp_reward: 50,
+          powerup_reward: "hint"
+        },
+        {
+          id: "bag3-k2",
+          bab: "Bagian 3: Kemerdekaan & Penetapan Pancasila",
+          nama_misi: "🇮🇩 Gerbang Proklamasi",
+          judul_kartu: "Sidang PPKI 18 Agustus 1945",
+          isi: "Pada <strong>18 Agustus 1945</strong>, demi menjaga persatuan seluruh bangsa termasuk wilayah Indonesia Timur, para tokoh bermusyawarah bersama Drs. Moh. Hatta dan tokoh Islam untuk mengubah sila pertama Piagam Jakarta menjadi <strong>‘Ketuhanan Yang Maha Esa’</strong>. Sidang Pertama PPKI lalu mengesahkan <strong>UUD 1945</strong> yang memuat Pancasila resmi di Pembukaan alinea ke-4 serta memilih Soekarno–Hatta sebagai Presiden dan Wakil Presiden.",
+          xp_reward: 50,
+          powerup_reward: "hint"
+        },
+        {
+          id: "bag4-k1",
+          bab: "Bagian 4: Peran Tokoh & Sikap Keteladanan",
+          nama_misi: "🦅 Teladan Pendiri Bangsa",
+          judul_kartu: "Peran Penting Para Tokoh Perumus",
+          isi: "<strong>Dr. Radjiman Wedyodiningrat</strong> memimpin BPUPKI dan menanyakan apa dasar negara Indonesia merdeka. <strong>Muh. Yamin</strong> dan <strong>Soepomo</strong> menyumbang gagasan dasar negara dan rancangan UUD. <strong>Ir. Soekarno</strong> mencetuskan nama Pancasila, memimpin Panitia Sembilan & PPKI, serta membacakan Proklamasi bersama <strong>Drs. Moh. Hatta</strong> yang juga menjadi jembatan persatuan bangsa.",
+          xp_reward: 50,
+          powerup_reward: "hint"
+        },
+        {
+          id: "bag4-k2",
+          bab: "Bagian 4: Peran Tokoh & Sikap Keteladanan",
+          nama_misi: "🦅 Teladan Pendiri Bangsa",
+          judul_kartu: "Meneladani Pendiri Bangsa Sehari-hari",
+          isi: "Sikap utama para perumus Pancasila adalah mengutamakan <strong>musyawarah</strong> untuk mufakat dan menerima keputusan bersama dengan lapang dada. Mereka juga menjunjung <strong>toleransi serta persatuan</strong> tanpa membeda-bedakan suku maupun agama. Selain itu, kita meneladani sikap <strong>rela berkorban</strong> dengan mendahulukan kepentingan bersama di atas kesenangan pribadi.",
+          xp_reward: 50,
+          powerup_reward: "hint"
         }
       ],
       materi: [
@@ -384,6 +765,7 @@
             D: "Badan Perancang Undang-Undang Pemerintahan Kemerdekaan Indonesia"
           },
           jawaban: "A",
+          hint: "Huruf 'P' pertama berarti 'Penyelidik' dan berkaitan dengan persiapan kemerdekaan.",
           pembahasan: "BPUPKI adalah singkatan dari Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia (dalam bahasa Jepang disebut Dokuritsu Junbi Cosakai) yang dibentuk pada 1 Maret 1945 dan diresmikan pada 29 April 1945."
         },
         {
@@ -397,6 +779,7 @@
             D: "keibodan"
           },
           jawaban: "B",
+          hint: "Tanam paksa terjadi di masa Belanda; istilah kerja paksa masa Jepang ini berasal dari bahasa Jepang.",
           pembahasan: "Romusha adalah sistem kerja paksa pada masa pendudukan Jepang yang sangat menyengsarakan rakyat Indonesia. Kondisi penderitaan ini mendorong semangat para tokoh bangsa untuk segera mempersiapkan kemerdekaan Indonesia."
         },
         {
@@ -410,6 +793,7 @@
             D: "(2) - (1) - (3) - (4)"
           },
           jawaban: "B",
+          hint: "Dimulai dari penyebab Jepang butuh bantuan (terdesak Sekutu), lalu memberi janji, membentuk badan, dan meresmikannya.",
           pembahasan: "Urutan yang benar: (2) Jepang mulai terdesak Sekutu (1944) -> (3) PM Kuniaki Koiso menyampaikan Janji Kemerdekaan pada 7 September 1944 -> (1) Pengumuman pembentukan BPUPKI pada 1 Maret 1945 -> (4) Peresmian BPUPKI pada 29 April 1945."
         },
         {
@@ -423,6 +807,7 @@
             D: "pembagian wilayah provinsi di Indonesia"
           },
           jawaban: "C",
+          hint: "Ingat pertanyaan Ketua BPUPKI: di atas fondasi apakah negara Indonesia merdeka akan didirikan?",
           pembahasan: "Sidang pertama BPUPKI (29 Mei–1 Juni 1945) secara khusus membahas rumusan dasar negara bagi Indonesia yang akan merdeka, dengan pembicara utama Muhammad Yamin, Soepomo, dan Soekarno."
         },
         {
@@ -436,6 +821,7 @@
             D: "Deklarasi Juanda"
           },
           jawaban: "B",
+          hint: "Dalam bahasa Inggris dokumen ini dikenal sebagai 'Jakarta Charter'.",
           pembahasan: "Piagam Jakarta (Jakarta Charter) dirumuskan oleh Panitia Sembilan pada 22 Juni 1945 sebagai jembatan kompromi antara golongan kebangsaan dan golongan Islam mengenai dasar negara."
         },
         {
@@ -449,6 +835,7 @@
             D: "Karena naskah Proklamasi Kemerdekaan sudah selesai diketik oleh Sayuti Melik"
           },
           jawaban: "B",
+          hint: "Pikirkan fungsi panitia kecil dalam menjembatani perbedaan pendapat agar tercapai kesepakatan bersama.",
           pembahasan: "Dalam sidang pertama muncul beragam gagasan dasar negara serta perbedaan pandangan antara golongan nasionalis dan golongan Islam. Oleh karena itu, Panitia Sembilan dibentuk untuk bermusyawarah mencari kompromi hingga lahir Piagam Jakarta."
         },
         {
@@ -462,6 +849,7 @@
             D: "Peristiwa Sumpah Pemuda"
           },
           jawaban: "B",
+          hint: "Nama peristiwa ini diambil dari sebuah daerah di Karawang tempat Soekarno-Hatta diamankan sehari sebelum Proklamasi.",
           pembahasan: "Peristiwa Rengasdengklok terjadi pada 16 Agustus 1945 ketika golongan muda membawa Soekarno dan Hatta ke Rengasdengklok, Karawang, guna mendesak agar proklamasi kemerdekaan segera dilaksanakan oleh bangsa Indonesia sendiri."
         },
         {
@@ -475,6 +863,7 @@
             D: "menetapkan tanggal 1 Juni sebagai hari libur nasional"
           },
           jawaban: "B",
+          hint: "Rumusan sah Pancasila terdapat di alinea ke-4 Pembukaan konstitusi yang disahkan pada 18 Agustus 1945.",
           pembahasan: "Pada sidang pertama PPKI tanggal 18 Agustus 1945, disahkan UUD 1945 sebagai konstitusi negara. Pada alinea keempat Pembukaan UUD 1945 tercantum rumusan sah dan resmi Pancasila sebagai dasar negara Republik Indonesia."
         },
         {
@@ -488,6 +877,7 @@
             D: "wilayah Indonesia bagian Timur dipisahkan dari Negara Kesatuan Republik Indonesia"
           },
           jawaban: "B",
+          hint: "Para pendiri bangsa rela mengesampingkan kepentingan golongan demi menjaga keutuhan seluruh Nusantara.",
           pembahasan: "Dengan jiwa besar, para tokoh termasuk wakil golongan Islam sepakat mengubah tujuh kata pada sila pertama menjadi ‘Ketuhanan Yang Maha Esa’. Keputusan ini membuktikan bahwa para pendiri bangsa mengutamakan persatuan nasional di atas kepentingan golongan."
         },
         {
@@ -501,6 +891,7 @@
             D: "Sayuti Melik"
           },
           jawaban: "A",
+          hint: "Beliau adalah seorang dokter sekaligus tokoh sepuh bergelar K.R.T. yang mengetuai BPUPKI.",
           pembahasan: "Dr. K.R.T. Radjiman Wedyodiningrat menjabat sebagai Ketua BPUPKI. Pertanyaan beliaulah yang memicu para tokoh seperti Muhammad Yamin, Soepomo, dan Soekarno untuk menyampaikan konsep dasar negara."
         },
         {
@@ -514,6 +905,7 @@
             D: "Drs. Moh. Hatta"
           },
           jawaban: "B",
+          hint: "Ingat urutan 3 pembicara: 29 Mei (Yamin), 31 Mei (ahli hukum adat pencetus negara integralistik), dan 1 Juni (Soekarno).",
           pembahasan: "Urutan penyampaian gagasan pada sidang BPUPKI I: Mr. Muhammad Yamin (29 Mei 1945), Prof. Dr. Mr. Soepomo (31 Mei 1945) yang mengemukakan konsep negara integralistik/kekeluargaan, dan Ir. Soekarno (1 Juni 1945) yang mencetuskan nama Pancasila."
         },
         {
@@ -527,6 +919,7 @@
             D: "K.H. Wachid Hasyim"
           },
           jawaban: "C",
+          hint: "Beliau adalah Proklamator sekaligus Presiden pertama Republik Indonesia.",
           pembahasan: "Ir. Soekarno berperan besar sebagai pencetus nama Pancasila (1 Juni 1945), Ketua Panitia Sembilan perumus Piagam Jakarta, Ketua PPKI, perumus sekaligus pembaca Proklamasi, dan Presiden pertama RI."
         },
         {
@@ -540,6 +933,7 @@
             D: "meninggalkan ruang kelas ketika pendapatnya tidak dipilih"
           },
           jawaban: "B",
+          hint: "Pilih cara penyelesaian perbedaan pendapat yang mencerminkan sila keempat Pancasila.",
           pembahasan: "Para perumus Pancasila selalu menyelesaikan perbedaan melalui musyawarah mufakat dengan kepala dingin. Di kelas, hal ini diteladani dengan berdiskusi secara tertib dan menerima keputusan bersama dengan ikhlas."
         },
         {
@@ -553,6 +947,7 @@
             D: "melarang teman berbeda agama mengikuti kegiatan kerja bakti kelas"
           },
           jawaban: "C",
+          hint: "Semboyan Bhinneka Tunggal Ika mengajarkan kita rukun dengan semua teman tanpa memilih-milih latar belakang.",
           pembahasan: "Para pendiri bangsa membuktikan pentingnya persatuan di tengah keberagaman saat menyepakati rumusan sila pertama. Murid meneladaninya dengan bersikap adil, berteman dengan semua orang, dan menghargai perbedaan."
         },
         {
@@ -566,6 +961,7 @@
             D: "kebiasaan menunda-nunda pekerjaan rumah"
           },
           jawaban: "A",
+          hint: "Bima bersedia menunda waktu bermainnya demi menyukseskan tugas bersama di sekolah.",
           pembahasan: "Keputusan Bima menunda kesenangan pribadinya demi kelancaran tugas upacara bersama merupakan wujud sikap rela berkorban dan mendahulukan kepentingan umum, sama seperti semangat juang para perumus Pancasila."
         }
       ],
@@ -576,6 +972,7 @@
           pertanyaan: "Badan yang dibentuk Jepang pada 1 Maret 1945 dan diresmikan pada 29 April 1945 untuk menyelidiki persiapan kemerdekaan Indonesia disingkat ....",
           kunci_utama: "BPUPKI",
           kunci_alternatif: ["bpupki", "dokuritsu junbi cosakai", "dokuritsu junbi chosakai", "badan penyelidik usaha-usaha persiapan kemerdekaan indonesia", "badan penyelidik usaha persiapan kemerdekaan indonesia"],
+          hint: "Singkatan 6 huruf dari badan penyelidik yang diketuai Dr. Radjiman Wedyodiningrat.",
           pembahasan: "BPUPKI (Badan Penyelidik Usaha-Usaha Persiapan Kemerdekaan Indonesia) atau Dokuritsu Junbi Cosakai bertugas menyelidiki hal-hal penting terkait persiapan kemerdekaan."
         },
         {
@@ -584,6 +981,7 @@
           pertanyaan: "Rumusan dasar negara hasil musyawarah Panitia Sembilan yang disepakati pada tanggal 22 Juni 1945 dikenal dengan nama ....",
           kunci_utama: "Piagam Jakarta",
           kunci_alternatif: ["piagam jakarta", "jakarta charter"],
+          hint: "Piagam bersejarah yang dinamai sesuai ibu kota tempat Panitia Sembilan bersidang.",
           pembahasan: "Piagam Jakarta (Jakarta Charter) adalah dokumen rancangan Pembukaan UUD hasil kompromi Panitia Sembilan pada 22 Juni 1945."
         },
         {
@@ -592,6 +990,7 @@
           pertanyaan: "Penetapan Pancasila sebagai dasar negara yang sah dalam Pembukaan UUD 1945 dilakukan oleh PPKI pada tanggal ....",
           kunci_utama: "18 Agustus 1945",
           kunci_alternatif: ["18 agustus 1945", "18 agustus", "18-08-1945", "tanggal 18 agustus 1945"],
+          hint: "Tepat satu hari setelah Hari Proklamasi Kemerdekaan 17 Agustus 1945 (tulis tanggal, bulan, dan tahun).",
           pembahasan: "Pada tanggal 18 Agustus 1945, sehari setelah Proklamasi Kemerdekaan, PPKI mengesahkan UUD 1945 sekaligus menetapkan Pancasila sebagai dasar negara Indonesia."
         },
         {
@@ -600,6 +999,7 @@
           pertanyaan: "Tokoh perumus dasar negara yang pertama kali memperkenalkan nama ‘Pancasila’ dalam pidatonya pada 1 Juni 1945 adalah ....",
           kunci_utama: "Ir. Soekarno",
           kunci_alternatif: ["soekarno", "sukarno", "ir soekarno", "ir sukarno", "bung karno"],
+          hint: "Tokoh proklamator yang berpidato pada hari terakhir Sidang Pertama BPUPKI.",
           pembahasan: "Ir. Soekarno menyampaikan lima asas dasar negara dan mengusulkan nama Pancasila pada pidato sidang BPUPKI tanggal 1 Juni 1945."
         },
         {
@@ -608,6 +1008,7 @@
           pertanyaan: "Sikap menyelesaikan perbedaan pendapat melalui diskusi bersama untuk mencapai kesepakatan seperti yang dicontohkan para perumus Pancasila disebut ....",
           kunci_utama: "musyawarah",
           kunci_alternatif: ["musyawarah", "bermusyawarah", "musyawarah mufakat"],
+          hint: "Kata kunci utama dalam pengamalan sila keempat Pancasila.",
           pembahasan: "Musyawarah untuk mufakat adalah teladan utama dari sidang BPUPKI, Panitia Sembilan, dan PPKI dalam merumuskan dasar negara."
         }
       ],
@@ -618,6 +1019,8 @@
           pertanyaan: "Jelaskan kondisi rakyat Indonesia pada masa pendudukan Jepang dan mengapa Jepang akhirnya membentuk BPUPKI!",
           skor_maksimal: 4,
           jawaban_ideal: "Pada masa pendudukan Jepang, rakyat Indonesia sangat menderita karena kerja paksa (romusha), perampasan hasil panen, dan penindasan. Jepang akhirnya membentuk BPUPKI karena posisinya mulai terdesak oleh Sekutu dalam Perang Asia Timur Raya pada 1944–1945, sehingga Jepang ingin menarik simpati dan dukungan rakyat Indonesia melalui janji kemerdekaan.",
+          hint: "Jelaskan penderitaan rakyat (seperti romusha) terlebih dahulu, lalu hubungkan dengan posisi Jepang yang terdesak Sekutu.",
+          rubrik: "Skor 4: menjelaskan kondisi penderitaan rakyat dan alasan strategis Jepang (terdesak Sekutu / menarik simpati) dengan tepat. Skor 2–3: hanya menjelaskan salah satu bagian secara tepat. Skor 1: jawaban sangat singkat dan kurang lengkap.",
           pembahasan: "Skor 4: menjelaskan kondisi penderitaan rakyat dan alasan strategis Jepang (terdesak Sekutu / menarik simpati) dengan tepat. Skor 2–3: hanya menjelaskan salah satu bagian secara tepat. Skor 1: jawaban sangat singkat dan kurang lengkap."
         },
         {
@@ -626,6 +1029,8 @@
           pertanyaan: "Ceritakan secara singkat proses perumusan Pancasila mulai dari Sidang Pertama BPUPKI hingga terbentuknya Piagam Jakarta oleh Panitia Sembilan!",
           skor_maksimal: 4,
           jawaban_ideal: "Pada Sidang Pertama BPUPKI (29 Mei–1 Juni 1945), tiga tokoh menyampaikan usulan dasar negara, yaitu Mr. Muhammad Yamin (29 Mei), Prof. Dr. Mr. Soepomo (31 Mei), dan Ir. Soekarno (1 Juni) yang menamainya Pancasila. Karena belum ada kesepakatan akhir, dibentuk Panitia Sembilan yang bermusyawarah hingga menghasilkan Piagam Jakarta pada 22 Juni 1945.",
+          hint: "Sebutkan tanggal & 3 tokoh pengusul pada Sidang Pertama BPUPKI, dilanjutkan musyawarah Panitia Sembilan pada 22 Juni 1945.",
+          rubrik: "Skor 4: menyebutkan Sidang BPUPKI I (3 tokoh pengusul), pembentukan Panitia Sembilan, dan hasil Piagam Jakarta 22 Juni 1945 secara runtut. Skor 2–3: ada bagian alur atau tokoh yang terlewat. Skor 1: hanya menyebut satu fakta.",
           pembahasan: "Skor 4: menyebutkan Sidang BPUPKI I (3 tokoh pengusul), pembentukan Panitia Sembilan, dan hasil Piagam Jakarta 22 Juni 1945 secara runtut. Skor 2–3: ada bagian alur atau tokoh yang terlewat. Skor 1: hanya menyebut satu fakta."
         },
         {
@@ -634,6 +1039,8 @@
           pertanyaan: "Jelaskan rangkaian peristiwa penting sejak pembubaran BPUPKI dan pembentukan PPKI hingga ditetapkannya Pancasila sebagai dasar negara pada 18 Agustus 1945!",
           skor_maksimal: 4,
           jawaban_ideal: "Setelah BPUPKI selesai bertugas, pada 7 Agustus 1945 dibentuk PPKI yang diketuai Ir. Soekarno. Setelah Jepang menyerah kepada Sekutu dan terjadi Peristiwa Rengasdengklok (16 Agustus 1945), bangsa Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945. Keesokan harinya, 18 Agustus 1945, PPKI bersidang mengesahkan UUD 1945 (mengubah sila pertama menjadi Ketuhanan Yang Maha Esa demi persatuan) dan menetapkan Pancasila sebagai dasar negara.",
+          hint: "Urutkan dari pembentukan PPKI (7 Agustus) → Rengasdengklok (16 Agustus) → Proklamasi (17 Agustus) → Sidang PPKI pengesahan UUD 1945 (18 Agustus).",
+          rubrik: "Skor 4: menjelaskan alur PPKI -> menyerahnya Jepang/Rengasdengklok -> Proklamasi 17 Agustus -> Sidang PPKI 18 Agustus (pengesahan UUD 1945 & Pancasila) dengan jelas. Skor 2–3: alur benar namun ada 1–2 peristiwa penting yang terlewat. Skor 1: kurang runtut.",
           pembahasan: "Skor 4: menjelaskan alur PPKI -> menyerahnya Jepang/Rengasdengklok -> Proklamasi 17 Agustus -> Sidang PPKI 18 Agustus (pengesahan UUD 1945 & Pancasila) dengan jelas. Skor 2–3: alur benar namun ada 1–2 peristiwa penting yang terlewat. Skor 1: kurang runtut."
         },
         {
@@ -642,6 +1049,8 @@
           pertanyaan: "Sebutkan 3 tokoh perumus Pancasila beserta peran atau kontribusi pentingnya masing-masing!",
           skor_maksimal: 4,
           jawaban_ideal: "1) Mr. Muhammad Yamin: menyampaikan usulan 5 asas dasar negara pada 29 Mei 1945 dan ikut merumuskan Piagam Jakarta. 2) Prof. Dr. Mr. Soepomo: menyampaikan gagasan negara persatuan (integralistik) pada 31 Mei 1945 dan merancang UUD. 3) Ir. Soekarno: mencetuskan nama Pancasila pada 1 Juni 1945 dan memimpin Panitia Sembilan serta PPKI. (Dapat juga menyebut Drs. Moh. Hatta yang memfasilitasi perubahan sila pertama demi persatuan bangsa, atau Dr. Radjiman Wedyodiningrat sebagai Ketua BPUPKI).",
+          hint: "Pilih 3 tokoh (misalnya Muh. Yamin, Soepomo, Ir. Soekarno, Drs. Moh. Hatta, atau Dr. Radjiman) dan jelaskan peran khususnya masing-masing.",
+          rubrik: "Skor 4: menyebutkan 3 tokoh beserta kontribusi tepatnya (minimal 1 poin per tokoh + 1 poin kejelasan uraian). Skor 2–3: 2 tokoh tepat atau 3 tokoh tetapi perannya kurang spesifik. Skor 1: hanya 1 tokoh tepat.",
           pembahasan: "Skor 4: menyebutkan 3 tokoh beserta kontribusi tepatnya (minimal 1 poin per tokoh + 1 poin kejelasan uraian). Skor 2–3: 2 tokoh tepat atau 3 tokoh tetapi perannya kurang spesifik. Skor 1: hanya 1 tokoh tepat."
         },
         {
@@ -650,57 +1059,1126 @@
           pertanyaan: "Sebutkan 3 sikap keteladanan para tokoh perumus Pancasila dan berikan contoh cara kamu menerapkannya di sekolah atau di rumah!",
           skor_maksimal: 4,
           jawaban_ideal: "1) Mengutamakan musyawarah: menyelesaikan pembagian tugas kelompok atau jadwal piket dengan berdiskusi secara adil. 2) Toleransi dan mengutamakan persatuan: berteman rukun dengan semua teman yang berbeda suku atau agama tanpa membeda-bedakan. 3) Rela berkorban dan tanggung jawab: membantu teman atau anggota keluarga yang kesulitan meskipun harus meluangkan waktu bermain.",
+          hint: "Tuliskan 3 nilai (musyawarah, toleransi/persatuan, rela berkorban) lalu pasangkan masing-masing dengan 1 contoh perbuatan nyata sehari-hari.",
+          rubrik: "Skor 4: menyebutkan 3 sikap keteladanan dengan contoh penerapan nyata yang sesuai bagi siswa kelas 6. Skor 2–3: 2 sikap dan contohnya tepat. Skor 1: hanya menyebut sikap tanpa contoh penerapan.",
           pembahasan: "Skor 4: menyebutkan 3 sikap keteladanan dengan contoh penerapan nyata yang sesuai bagi siswa kelas 6. Skor 2–3: 2 sikap dan contohnya tepat. Skor 1: hanya menyebut sikap tanpa contoh penerapan."
         }
       ]
     };
+    // =========================================================================
+    // === AKHIR QUIZ_DATA ===
+    // =========================================================================
 
     // =========================================================================
-    // LOGIKA RENDER & PENILAIAN OTOMATIS
+    // KONFIGURASI FIREBASE REST API (100% OFFLINE-FIRST TANPA SDK CDN)
+    // Namespace terisolasi ketat pada: /edu_gamifikasi/families/{familyCode}
     // =========================================================================
-    let isSubmitted = false;
-    const essayScores = {};
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCYpi2RC-hYJjferrwXUkf3VYBaw2kwT1s",
+      authDomain: "puspensi-engineering-culture.firebaseapp.com",
+      databaseURL: "https://puspensi-engineering-culture-default-rtdb.firebaseio.com",
+      projectId: "puspensi-engineering-culture",
+      storageBucket: "puspensi-engineering-culture.firebasestorage.app",
+      messagingSenderId: "897580513816",
+      appId: "1:897580513816:web:1e75b3cc9bdd31de49a16d",
+      measurementId: "G-TK6WJYT7W0"
+    };
 
-    function init() {
-      if (QUIZ_DATA.index_url) {
-        document.querySelectorAll("[data-index-link]").forEach(el => {
-          el.setAttribute("href", QUIZ_DATA.index_url);
-        });
+    const STORAGE_KEY = "edu_gamifikasi_v2";
+    const AUTH_STORAGE_KEY = "edu_firebase_auth_v1";
+
+    const BADGE_CATALOG = [
+      { id: "kutu_buku", icon: "📚", name: "Kutu Buku", desc: "Membaca seluruh kartu rangkuman materi" },
+      { id: "penembak_jitu", icon: "🎯", name: "Penembak Jitu", desc: "Benar 100% pada Pilihan Ganda" },
+      { id: "bintang_combo", icon: "🔥", name: "Bintang Combo", desc: "Meraih minimal 5x Combo beruntun" },
+      { id: "perisai_tangguh", icon: "🛡️", name: "Perisai Tangguh", desc: "Menyelesaikan misi dengan 3 Nyawa utuh" },
+      { id: "pantang_menyerah", icon: "💪", name: "Pantang Menyerah", desc: "Menuntaskan Misi Perbaikan soal yang keliru" },
+      { id: "master_kisi", icon: "👑", name: "Master Kisi-Kisi", desc: "Skor >= 85 & membaca seluruh rangkuman" }
+    ];
+
+    const SoundFX = (() => {
+      let audioCtx = null;
+
+      function getCtx() {
+        if (StorageManager.isMuted()) return null;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
       }
-      document.title = QUIZ_DATA.judul;
-      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
-      document.getElementById("quiz-meta").innerHTML = `
-        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
-        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
-        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
-      `;
 
-      // Render Materi
-      document.getElementById("materi-content").innerHTML = QUIZ_DATA.materi.map(m => `
-        <div class="bab-box">
-          <h3>${m.bab}</h3>
-          <ul>${m.poin.map(p => `<li>${p}</li>`).join("")}</ul>
-        </div>
-      `).join("");
+      function playNotes(notes) {
+        try {
+          const ctx = getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          notes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = n.type || "sine";
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+            if (n.endFreq) {
+              osc.frequency.exponentialRampToValueAtTime(n.endFreq, now + n.start + n.dur);
+            }
+            const peak = n.gain || 0.1;
+            gain.gain.setValueAtTime(0.001, now + n.start);
+            gain.gain.exponentialRampToValueAtTime(peak, now + n.start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        } catch (_) {}
+      }
 
-      // Render Kisi-kisi
-      document.getElementById("kisi-tbody").innerHTML = QUIZ_DATA.kisi_kisi.map(k => `
-        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
-      `).join("");
+      return {
+        ting() {
+          playNotes([
+            { freq: 523.25, start: 0, dur: 0.11, gain: 0.1, type: "sine" },
+            { freq: 659.25, start: 0.08, dur: 0.18, gain: 0.12, type: "triangle" }
+          ]);
+        },
+        combo(streak) {
+          const mult = Math.min(1.25, 1 + (streak - 3) * 0.04);
+          playNotes([
+            { freq: 523.25 * mult, start: 0, dur: 0.09, gain: 0.1, type: "triangle" },
+            { freq: 659.25 * mult, start: 0.07, dur: 0.09, gain: 0.11, type: "triangle" },
+            { freq: 783.99 * mult, start: 0.14, dur: 0.22, gain: 0.13, type: "sine" }
+          ]);
+        },
+        powerup() {
+          playNotes([
+            { freq: 440, start: 0, dur: 0.09, gain: 0.09, type: "sine" },
+            { freq: 554.37, start: 0.07, dur: 0.09, gain: 0.1, type: "sine" },
+            { freq: 659.25, start: 0.14, dur: 0.18, gain: 0.11, type: "triangle" }
+          ]);
+        },
+        boop() {
+          playNotes([
+            { freq: 250, endFreq: 195, start: 0, dur: 0.2, gain: 0.08, type: "sine" }
+          ]);
+        },
+        fanfare() {
+          playNotes([
+            { freq: 523.25, start: 0, dur: 0.11, gain: 0.1, type: "triangle" },
+            { freq: 659.25, start: 0.1, dur: 0.11, gain: 0.1, type: "triangle" },
+            { freq: 783.99, start: 0.2, dur: 0.12, gain: 0.11, type: "triangle" },
+            { freq: 1046.5, start: 0.32, dur: 0.3, gain: 0.13, type: "sine" }
+          ]);
+        }
+      };
+    })();
 
-      renderQuestions();
-      bindEvents();
+    const StorageManager = (() => {
+      let memoryFallback = null;
+
+      function createDefaultChild(id, name, avatar, grade) {
+        const now = Date.now();
+        return {
+          profile: { id, name, avatar, grade: grade || "SD", createdAt: now, updatedAt: now },
+          progress: {
+            claimed_cards: {},
+            badges: {},
+            quiz_stats: {},
+            companion_request: null,
+            daily_log: {},
+            updatedAt: now
+          },
+          session_logs: {},
+          parent_controls: {
+            rewardAgreementText: "Pilih menu makan malam favorit atau ekstra waktu bermain 15 menit",
+            approvedClaimsHistory: [],
+            updatedAt: now
+          }
+        };
+      }
+
+      function createDefaultStore() {
+        return {
+          version: 2,
+          family_code: "",
+          active_child_id: "anak-1",
+          role_view: "anak",
+          preferences: { muted: false, quiz_mode: "latihan" },
+          children: {
+            "anak-1": createDefaultChild("anak-1", "Petualang Cilik", "🦊", "SD")
+          },
+          pending_sync_queue: []
+        };
+      }
+
+      function sanitizeFamilyCode(code) {
+        return (code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      }
+
+      function ensureValidStore(raw) {
+        const base = createDefaultStore();
+        if (!raw || typeof raw !== "object") return base;
+        base.family_code = typeof raw.family_code === "string" ? sanitizeFamilyCode(raw.family_code) : "";
+        base.role_view = raw.role_view === "orang_tua" ? "orang_tua" : "anak";
+        if (raw.preferences && typeof raw.preferences === "object") {
+          base.preferences.muted = Boolean(raw.preferences.muted);
+          base.preferences.quiz_mode = raw.preferences.quiz_mode === "ujian" ? "ujian" : "latihan";
+        }
+        if (raw.children && typeof raw.children === "object" && Object.keys(raw.children).length > 0) {
+          base.children = {};
+          Object.entries(raw.children).forEach(([cid, cval]) => {
+            if (!cval || typeof cval !== "object") return;
+            const def = createDefaultChild(cid, cval.profile?.name || "Anak", cval.profile?.avatar || "🦊", cval.profile?.grade || "SD");
+            def.profile = { ...def.profile, ...(cval.profile || {}), id: cid };
+            def.progress = {
+              ...def.progress,
+              ...(cval.progress || {}),
+              claimed_cards: { ...(cval.progress?.claimed_cards || {}) },
+              badges: { ...(cval.progress?.badges || {}) },
+              quiz_stats: { ...(cval.progress?.quiz_stats || {}) },
+              daily_log: { ...(cval.progress?.daily_log || {}) }
+            };
+            def.session_logs = { ...(cval.session_logs || {}) };
+            def.parent_controls = {
+              ...def.parent_controls,
+              ...(cval.parent_controls || {}),
+              approvedClaimsHistory: Array.isArray(cval.parent_controls?.approvedClaimsHistory)
+                ? cval.parent_controls.approvedClaimsHistory
+                : []
+            };
+            base.children[cid] = def;
+          });
+        }
+        if (!base.children[raw.active_child_id]) {
+          base.active_child_id = Object.keys(base.children)[0];
+        } else {
+          base.active_child_id = raw.active_child_id;
+        }
+        base.pending_sync_queue = Array.isArray(raw.pending_sync_queue) ? raw.pending_sync_queue.slice(-30) : [];
+        return base;
+      }
+
+      function load() {
+        try {
+          const str = window.localStorage.getItem(STORAGE_KEY);
+          if (!str) {
+            const initStore = createDefaultStore();
+            save(initStore);
+            return initStore;
+          }
+          return ensureValidStore(JSON.parse(str));
+        } catch (_) {
+          if (!memoryFallback) memoryFallback = createDefaultStore();
+          return ensureValidStore(memoryFallback);
+        }
+      }
+
+      function save(storeObj) {
+        const clean = ensureValidStore(storeObj);
+        memoryFallback = clean;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+        } catch (_) {}
+        return clean;
+      }
+
+      function getActiveChild(storeObj) {
+        const s = storeObj || load();
+        return s.children[s.active_child_id] || Object.values(s.children)[0];
+      }
+
+      function computeChildTotalXp(child) {
+        if (!child) return 0;
+        const cardXp = Object.values(child.progress?.claimed_cards || {}).reduce((acc, c) => acc + (Number(c.xp) || 0), 0);
+        const sessionXp = Object.values(child.session_logs || {}).reduce((acc, s) => acc + (Number(s.xpEarned) || 0), 0);
+        return cardXp + sessionXp;
+      }
+
+      function getMasterCycleStats(child) {
+        const logs = Object.values(child?.session_logs || {});
+        const masterSessions = logs.filter(l => Boolean(l.masterQualified));
+        const approvedList = Array.isArray(child?.parent_controls?.approvedClaimsHistory)
+          ? child.parent_controls.approvedClaimsHistory
+          : [];
+        const approvedCount = approvedList.length;
+        const currentCycle = approvedCount + 1;
+        const rawInCycle = Math.max(0, masterSessions.length - (approvedCount * 3));
+        const cycleProgress = Math.min(3, rawInCycle);
+        return {
+          totalMasterSessions: masterSessions.length,
+          approvedCount,
+          currentCycle,
+          cycleProgress,
+          rewardText: child?.parent_controls?.rewardAgreementText || "Pilih menu makan malam favorit atau ekstra bermain 15 menit"
+        };
+      }
+
+      function mergeRemoteFamily(remoteData) {
+        if (!remoteData || typeof remoteData !== "object" || !remoteData.children) return load();
+        const local = load();
+        Object.entries(remoteData.children).forEach(([cid, rChild]) => {
+          if (!rChild || typeof rChild !== "object") return;
+          if (!local.children[cid]) {
+            local.children[cid] = createDefaultChild(
+              cid,
+              rChild.profile?.name || "Anak",
+              rChild.profile?.avatar || "🦊",
+              rChild.profile?.grade || "SD"
+            );
+          }
+          const lChild = local.children[cid];
+
+          if ((rChild.profile?.updatedAt || 0) >= (lChild.profile?.updatedAt || 0)) {
+            lChild.profile = { ...lChild.profile, ...(rChild.profile || {}), id: cid };
+          }
+
+          Object.entries(rChild.progress?.claimed_cards || {}).forEach(([k, v]) => {
+            if (!lChild.progress.claimed_cards[k]) lChild.progress.claimed_cards[k] = v;
+          });
+
+          Object.entries(rChild.progress?.badges || {}).forEach(([k, v]) => {
+            if (!lChild.progress.badges[k]) {
+              lChild.progress.badges[k] = v;
+            } else {
+              lChild.progress.badges[k].count = Math.max(lChild.progress.badges[k].count || 1, v.count || 1);
+            }
+          });
+
+          Object.entries(rChild.progress?.quiz_stats || {}).forEach(([qid, rStat]) => {
+            const lStat = lChild.progress.quiz_stats[qid];
+            if (!lStat) {
+              lChild.progress.quiz_stats[qid] = rStat;
+            } else {
+              lChild.progress.quiz_stats[qid] = {
+                ...lStat,
+                ...((rStat.lastPlayedAt || 0) >= (lStat.lastPlayedAt || 0) ? rStat : {}),
+                bestScore: Math.max(lStat.bestScore || 0, rStat.bestScore || 0),
+                remediatedScore: Math.max(lStat.remediatedScore || 0, rStat.remediatedScore || 0),
+                attempts: Math.max(lStat.attempts || 0, rStat.attempts || 0),
+                readAllMateri: Boolean(lStat.readAllMateri || rStat.readAllMateri),
+                masterAchieved: Boolean(lStat.masterAchieved || rStat.masterAchieved)
+              };
+            }
+          });
+
+          Object.entries(rChild.progress?.daily_log || {}).forEach(([day, rLog]) => {
+            const lLog = lChild.progress.daily_log[day];
+            if (!lLog || (rLog.xpEarned || 0) > (lLog.xpEarned || 0)) {
+              lChild.progress.daily_log[day] = rLog;
+            }
+          });
+
+          if ((rChild.progress?.companion_request?.requestedAt || 0) > (lChild.progress?.companion_request?.requestedAt || 0)) {
+            lChild.progress.companion_request = rChild.progress.companion_request;
+          }
+
+          Object.entries(rChild.session_logs || {}).forEach(([sid, rSess]) => {
+            const lSess = lChild.session_logs[sid];
+            if (!lSess || (rSess.finalScore || 0) >= (lSess.finalScore || 0)) {
+              lChild.session_logs[sid] = rSess;
+            }
+          });
+
+          if (rChild.parent_controls) {
+            const rAppr = Array.isArray(rChild.parent_controls.approvedClaimsHistory) ? rChild.parent_controls.approvedClaimsHistory : [];
+            const lAppr = Array.isArray(lChild.parent_controls.approvedClaimsHistory) ? lChild.parent_controls.approvedClaimsHistory : [];
+            if ((rChild.parent_controls.updatedAt || 0) >= (lChild.parent_controls.updatedAt || 0) || rAppr.length > lAppr.length) {
+              lChild.parent_controls = {
+                ...lChild.parent_controls,
+                ...rChild.parent_controls,
+                approvedClaimsHistory: rAppr.length >= lAppr.length ? rAppr : lAppr
+              };
+            }
+          }
+        });
+
+        if (!local.children[local.active_child_id]) {
+          local.active_child_id = Object.keys(local.children)[0];
+        }
+        return save(local);
+      }
+
+      return {
+        load,
+        save,
+        sanitizeFamilyCode,
+        createDefaultChild,
+        getActiveChild,
+        computeChildTotalXp,
+        getMasterCycleStats,
+        mergeRemoteFamily,
+        isMuted() { return Boolean(load().preferences.muted); }
+      };
+    })();
+
+    const FirebaseAuthClient = (() => {
+      let authDisabledInConsole = false;
+
+      function loadCachedAuth() {
+        try {
+          const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+
+      function saveCachedAuth(data) {
+        try { window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs = 6000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function getIdToken() {
+        if (authDisabledInConsole || !navigator.onLine) return null;
+        const cached = loadCachedAuth();
+        const now = Date.now();
+        if (cached && cached.idToken && cached.expiresAt && cached.expiresAt > now + 120000) {
+          return cached.idToken;
+        }
+        if (cached && cached.refreshToken) {
+          try {
+            const res = await fetchWithTimeout(
+              `https://securetoken.googleapis.com/v1/token?key=${FIREBASE_CONFIG.apiKey}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(cached.refreshToken)}`
+              }
+            );
+            if (res.ok) {
+              const d = await res.json();
+              const next = {
+                idToken: d.id_token,
+                refreshToken: d.refresh_token,
+                uid: d.user_id,
+                expiresAt: now + (Number(d.expires_in) || 3600) * 1000
+              };
+              saveCachedAuth(next);
+              return next.idToken;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const res = await fetchWithTimeout(
+            `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_CONFIG.apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ returnSecureToken: true })
+            }
+          );
+          if (res.ok) {
+            const d = await res.json();
+            const next = {
+              idToken: d.idToken,
+              refreshToken: d.refreshToken,
+              uid: d.localId,
+              expiresAt: now + (Number(d.expiresIn) || 3600) * 1000
+            };
+            saveCachedAuth(next);
+            return next.idToken;
+          } else {
+            const errBody = await res.json().catch(() => ({}));
+            const msg = errBody?.error?.message || "";
+            if (
+              msg.includes("CONFIGURATION_NOT_FOUND") ||
+              msg.includes("OPERATION_NOT_ALLOWED") ||
+              msg.includes("ADMIN_ONLY_OPERATION")
+            ) {
+              authDisabledInConsole = true;
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      return { getIdToken, fetchWithTimeout };
+    })();
+
+    const FirebaseSyncManager = (() => {
+      let status = "local";
+      let onStatusChange = null;
+
+      function setStatus(next) {
+        status = next;
+        if (typeof onStatusChange === "function") onStatusChange(status);
+      }
+
+      async function buildUrl(subPath) {
+        const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, "");
+        const token = await FirebaseAuthClient.getIdToken();
+        const cleanPath = subPath.replace(/^\//, "");
+        return `${base}/edu_gamifikasi/${cleanPath}.json${token ? `?auth=${encodeURIComponent(token)}` : ""}`;
+      }
+
+      async function pullFamily(familyCode) {
+        const code = StorageManager.sanitizeFamilyCode(familyCode || StorageManager.load().family_code);
+        if (!code) { setStatus("local"); return null; }
+        if (!navigator.onLine) { setStatus("offline"); return null; }
+
+        setStatus("syncing");
+        try {
+          const url = await buildUrl(`families/${code}`);
+          const res = await FirebaseAuthClient.fetchWithTimeout(url, { method: "GET" });
+          if (res.status === 401 || res.status === 403) {
+            setStatus("permission_denied");
+            return null;
+          }
+          if (!res.ok) {
+            setStatus("offline");
+            return null;
+          }
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            StorageManager.mergeRemoteFamily(data);
+          }
+          setStatus("synced");
+          return data;
+        } catch (_) {
+          setStatus("offline");
+          return null;
+        }
+      }
+
+      async function pushChildProgress(childId, sessionId = null) {
+        const store = StorageManager.load();
+        const code = StorageManager.sanitizeFamilyCode(store.family_code);
+        const targetChildId = childId || store.active_child_id;
+        const child = store.children[targetChildId];
+        if (!code || !child) {
+          setStatus("local");
+          return false;
+        }
+
+        if (!navigator.onLine) {
+          enqueuePending(targetChildId, sessionId);
+          setStatus("offline");
+          return false;
+        }
+
+        setStatus("syncing");
+        try {
+          const childUrl = await buildUrl(`families/${code}/children/${targetChildId}`);
+          const payload = {
+            profile: { ...child.profile, updatedAt: Date.now() },
+            progress: { ...child.progress, updatedAt: Date.now() }
+          };
+          const res1 = await FirebaseAuthClient.fetchWithTimeout(childUrl, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (res1.status === 401 || res1.status === 403) {
+            enqueuePending(targetChildId, sessionId);
+            setStatus("permission_denied");
+            return false;
+          }
+          if (!res1.ok) throw new Error("RTDB_PATCH_FAILED");
+
+          if (sessionId && child.session_logs[sessionId]) {
+            const sessUrl = await buildUrl(`families/${code}/children/${targetChildId}/session_logs/${sessionId}`);
+            await FirebaseAuthClient.fetchWithTimeout(sessUrl, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(child.session_logs[sessionId])
+            });
+          }
+
+          const metaUrl = await buildUrl(`families/${code}/meta`);
+          await FirebaseAuthClient.fetchWithTimeout(metaUrl, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ updatedAt: Date.now(), lastActiveChildId: targetChildId })
+          });
+
+          setStatus("synced");
+          return true;
+        } catch (_) {
+          enqueuePending(targetChildId, sessionId);
+          setStatus("offline");
+          return false;
+        }
+      }
+
+      function enqueuePending(childId, sessionId) {
+        const store = StorageManager.load();
+        store.pending_sync_queue.push({ childId, sessionId, at: Date.now() });
+        StorageManager.save(store);
+      }
+
+      async function flushQueue() {
+        const store = StorageManager.load();
+        if (!store.family_code || store.pending_sync_queue.length === 0 || !navigator.onLine) return;
+        const items = [...store.pending_sync_queue];
+        store.pending_sync_queue = [];
+        StorageManager.save(store);
+
+        const uniqueKeys = new Set();
+        for (const item of items) {
+          const key = `${item.childId}::${item.sessionId || ""}`;
+          if (uniqueKeys.has(key)) continue;
+          uniqueKeys.add(key);
+          const ok = await pushChildProgress(item.childId, item.sessionId);
+          if (!ok) break;
+        }
+      }
+
+      window.addEventListener("online", () => {
+        flushQueue();
+        const code = StorageManager.load().family_code;
+        if (code) pullFamily(code);
+      });
+
+      return {
+        getStatus: () => status,
+        onStatus(fn) { onStatusChange = fn; },
+        pullFamily,
+        pushChildProgress,
+        flushQueue
+      };
+    })();
+
+    let isSubmitted = false;
+    let isRemedialMode = false;
+    let hasStartedRemedial = false;
+    let showAllDuringRemedial = false;
+    let quizMode = "latihan";
+
+    const essayScores = {};
+    const questionState = {};
+    const usedQuestionHints = {};
+
+    let materiCards = [];
+    const cardTimerState = {};
+    const sessionCompletedBabs = {};
+    let readingTickInterval = null;
+    let cardObserver = null;
+
+    let sessionHearts = 3;
+    let sessionShields = 0;
+    let sessionHints = 0;
+    let comboStreak = 0;
+    let maxCombo = 0;
+    let hintsUsedCount = 0;
+    let sessionQuestionXp = 0;
+    let initialScoreSnapshot = null;
+    let sessionStartTime = Date.now();
+    let currentSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    let toastTimer = null;
+
+    function getIsianList() {
+      return QUIZ_DATA.isian || QUIZ_DATA.isian_singkat || [];
+    }
+
+    function getUraianList() {
+      return QUIZ_DATA.uraian || [];
+    }
+
+    function resolveQuizId() {
+      if (QUIZ_DATA.quiz_id) return QUIZ_DATA.quiz_id;
+      const path = (window.location.pathname || "").replace(/\\/g, "/");
+      const match = path.match(/(kelas-[^/]+\/[^/]+\.html)$/i);
+      if (match) return match[1];
+      return (QUIZ_DATA.judul || "kuis-latihan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function detectJenjangTheme() {
+      const explicit = QUIZ_DATA.gamifikasi?.tema_jenjang;
+      if (explicit === "SD" || explicit === "SMP" || explicit === "SMA") return explicit;
+      const j = QUIZ_DATA.jenjang || "";
+      if (/\b(SMP|MTS|VII|VIII|IX|Kelas\s*[789])\b/i.test(j)) return "SMP";
+      if (/\b(SMA|SMK|MA|Kelas\s*1[012])\b/i.test(j)) return "SMA";
+      return "SD";
+    }
+
+    function calculateLevel(totalXp, theme) {
+      const tiers = theme === "SD"
+        ? [
+            { level: 1, min: 0, next: 250, icon: "🌱", title: "Penjelajah Pemula" },
+            { level: 2, min: 250, next: 600, icon: "📖", title: "Pembaca Tekun" },
+            { level: 3, min: 600, next: 1200, icon: "🦉", title: "Sahabat Bijak" },
+            { level: 4, min: 1200, next: 2000, icon: "👑", title: "Master Kisi-Kisi" }
+          ]
+        : [
+            { level: 1, min: 0, next: 250, icon: "🧭", title: "Inisiator Materi" },
+            { level: 2, min: 250, next: 600, icon: "🔍", title: "Analis Muda" },
+            { level: 3, min: 600, next: 1200, icon: "⚡", title: "Strategis Akademik" },
+            { level: 4, min: 1200, next: 2000, icon: "🏆", title: "Master Kisi-Kisi" }
+          ];
+
+      let active = tiers[0];
+      for (const t of tiers) {
+        if (totalXp >= t.min) active = t;
+      }
+      const span = Math.max(1, active.next - active.min);
+      const pct = Math.min(100, Math.round(((totalXp - active.min) / span) * 100));
+      return { ...active, totalXp, pct };
+    }
+
+    function resolveMissionName(babText) {
+      const map = QUIZ_DATA.gamifikasi?.misi_bab || {};
+      for (const [prefix, label] of Object.entries(map)) {
+        if ((babText || "").toLowerCase().includes(prefix.toLowerCase())) return label;
+      }
+      const shortBab = (babText || "Misi Belajar").split(":")[0].trim();
+      return detectJenjangTheme() === "SD" ? `🗺️ Misi ${shortBab}` : `🎯 Target ${shortBab}`;
+    }
+
+    function normalizeMateriCards() {
+      if (Array.isArray(QUIZ_DATA.sub_materi_kartu) && QUIZ_DATA.sub_materi_kartu.length > 0) {
+        return QUIZ_DATA.sub_materi_kartu.map((c, idx) => ({
+          id: c.id || `kartu-${idx + 1}`,
+          bab: c.bab || "Ringkasan Materi",
+          nama_misi: c.nama_misi || resolveMissionName(c.bab),
+          judul_kartu: c.judul_kartu || `Bekal #${idx + 1}`,
+          isi: c.isi || "",
+          xp_reward: Number(c.xp_reward) || 50
+        }));
+      }
+
+      const cards = [];
+      (QUIZ_DATA.materi || []).forEach((m, bIdx) => {
+        (m.poin || []).forEach((p, pIdx) => {
+          let title = `Bekal Materi ${bIdx + 1}.${pIdx + 1}`;
+          const strongMatch = p.match(/^<strong>([^<]{3,65}?)<\/strong>\s*:?\s*/i);
+          if (strongMatch) title = strongMatch[1].replace(/:$/, "");
+          cards.push({
+            id: `auto-b${bIdx + 1}-k${pIdx + 1}`,
+            bab: m.bab || `Bab ${bIdx + 1}`,
+            nama_misi: resolveMissionName(m.bab),
+            judul_kartu: title,
+            isi: p,
+            xp_reward: 50
+          });
+        });
+      });
+      return cards;
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/['’‘`"]/g, "")
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_~()]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function showToast(msg, isWarn = false) {
+      const el = document.getElementById("hud-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle("warn", Boolean(isWarn));
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 4600);
+    }
+
+    function applyUrlParamsToStore() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fc = StorageManager.sanitizeFamilyCode(params.get("fc") || "");
+        const childParam = params.get("child") || "";
+        const store = StorageManager.load();
+        let changed = false;
+        if (fc && fc !== store.family_code) {
+          store.family_code = fc;
+          changed = true;
+        }
+        if (childParam) {
+          if (!store.children[childParam]) {
+            store.children[childParam] = StorageManager.createDefaultChild(childParam, "Petualang", "🦊", QUIZ_DATA.jenjang);
+          }
+          if (store.active_child_id !== childParam) {
+            store.active_child_id = childParam;
+            changed = true;
+          }
+        }
+        if (changed) StorageManager.save(store);
+      } catch (_) {}
+    }
+
+    function syncIndexLinks() {
+      const baseHref = QUIZ_DATA.index_url || "../index.html";
+      const store = StorageManager.load();
+      const params = new URLSearchParams();
+      if (store.family_code) params.set("fc", store.family_code);
+      if (store.active_child_id) params.set("child", store.active_child_id);
+      const qs = params.toString();
+      const finalHref = qs ? `${baseHref}${baseHref.includes("?") ? "&" : "?"}${qs}` : baseHref;
+      document.querySelectorAll("[data-index-link]").forEach(el => {
+        el.setAttribute("href", finalHref);
+      });
+    }
+
+    function getDisplayedTotalXp() {
+      const child = StorageManager.getActiveChild();
+      const baseXp = StorageManager.computeChildTotalXp(child);
+      const alreadyLogged = Number(child?.session_logs?.[currentSessionId]?.xpEarned) || 0;
+      return baseXp - alreadyLogged + sessionQuestionXp;
+    }
+
+    function countAnsweredQuestions() {
+      let answered = 0;
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        if (document.querySelector(`input[name="pg-${q.no}"]:checked`)) answered++;
+      });
+      getIsianList().forEach(q => {
+        const el = document.getElementById(`input-isian-${q.no}`);
+        if (el && el.value.trim().length > 0) answered++;
+      });
+      getUraianList().forEach(q => {
+        const el = document.getElementById(`input-uraian-${q.no}`);
+        if (el && el.value.trim().length > 0) answered++;
+      });
+      return answered;
+    }
+
+    function getTotalQuestionsCount() {
+      return (QUIZ_DATA.pilihan_ganda?.length || 0) + getIsianList().length + getUraianList().length;
+    }
+
+    function updateHud() {
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+      const theme = detectJenjangTheme();
+      const totalXp = getDisplayedTotalXp();
+      const lvl = calculateLevel(totalXp, theme);
+
+      document.getElementById("hud-child-avatar").textContent = child.profile.avatar || "🦊";
+      document.getElementById("hud-child-name").textContent = child.profile.name || "Petualang";
+      document.getElementById("hud-level-title").textContent = `${lvl.icon} Lv.${lvl.level} ${lvl.title}`;
+      document.getElementById("hud-xp-fill").style.width = `${lvl.pct}%`;
+      document.getElementById("hud-xp-text").textContent = `${totalXp} XP`;
+
+      const heartsStr = sessionHearts > 0
+        ? "❤️".repeat(sessionHearts) + "🤍".repeat(Math.max(0, 3 - sessionHearts))
+        : "💪 Terus!";
+      document.getElementById("hud-hearts").textContent = heartsStr;
+      document.getElementById("hud-shields").textContent = `🛡️ ${sessionShields}`;
+      document.getElementById("hud-hints").textContent = `💡 ${sessionHints}`;
+
+      const comboEl = document.getElementById("hud-combo");
+      if (comboStreak >= 3) {
+        comboEl.textContent = `🔥 ${comboStreak}x Combo!`;
+        comboEl.classList.add("active");
+      } else {
+        comboEl.classList.remove("active");
+      }
+
+      document.getElementById("btn-mute").textContent = store.preferences.muted ? "🔇" : "🔊";
+
+      const totalQ = getTotalQuestionsCount();
+      const ansQ = countAnsweredQuestions();
+      const qPct = totalQ > 0 ? Math.round((ansQ / totalQ) * 100) : 0;
+      document.getElementById("hud-progress-fill").style.width = `${qPct}%`;
+      document.getElementById("hud-progress-label").textContent = `${ansQ} / ${totalQ} Soal`;
+
+      document.getElementById("mode-btn-latihan").classList.toggle("active", quizMode === "latihan");
+      document.getElementById("mode-btn-ujian").classList.toggle("active", quizMode === "ujian");
+
+      updateSyncPill(FirebaseSyncManager.getStatus());
+      updateWelcomeAndMateriCounters();
+    }
+
+    function updateSyncPill(syncStatus) {
+      const store = StorageManager.load();
+      const pill = document.getElementById("btn-sync-status");
+      if (!pill) return;
+      pill.classList.remove("sync-ok", "sync-warn");
+      if (!store.family_code) {
+        pill.textContent = "📴 Lokal";
+        return;
+      }
+      if (syncStatus === "synced") {
+        pill.textContent = `☁️ ${store.family_code}`;
+        pill.classList.add("sync-ok");
+      } else if (syncStatus === "syncing") {
+        pill.textContent = "🔄 Sync...";
+      } else if (syncStatus === "permission_denied") {
+        pill.textContent = "⚠️ Atur Izin Cloud";
+        pill.classList.add("sync-warn");
+      } else {
+        pill.textContent = `📴 Antre (${store.family_code})`;
+        pill.classList.add("sync-warn");
+      }
+    }
+
+    function getClaimedCardsCountForCurrentQuiz() {
+      const quizId = resolveQuizId();
+      const child = StorageManager.getActiveChild();
+      let permanentCount = 0;
+      let sessionCount = 0;
+      materiCards.forEach(c => {
+        const gKey = `${quizId}::${c.id}`;
+        if (child?.progress?.claimed_cards?.[gKey]) permanentCount++;
+        if (cardTimerState[c.id]?.claimedInSession) sessionCount++;
+      });
+      return { permanentCount, sessionCount, total: materiCards.length };
+    }
+
+    function updateWelcomeAndMateriCounters() {
+      const theme = detectJenjangTheme();
+      const child = StorageManager.getActiveChild();
+      const counts = getClaimedCardsCountForCurrentQuiz();
+      const customGreet = QUIZ_DATA.gamifikasi?.pesan_motivasi?.sambutan;
+
+      document.getElementById("welcome-headline").textContent =
+        theme === "SD"
+          ? `🗺️ Halo, ${child.profile.name}! Siap Memulai Petualangan?`
+          : `🎯 Halo, ${child.profile.name}! Siap Menguasai Target Materi?`;
+
+      document.getElementById("welcome-subtext").textContent =
+        customGreet ||
+        (theme === "SD"
+          ? `Kumpulkan ${counts.total} Kartu Petunjuk dari Rangkuman Materi sebelum memulai Misi Soal!`
+          : `Pelajari ${counts.total} Kartu Konsep Inti untuk membuka Petunjuk Strategis pengerjaan soal!`);
+
+      document.getElementById("welcome-cards-stat").textContent = `${counts.sessionCount}/${counts.total}`;
+      document.getElementById("materi-claimed-counter").textContent =
+        `${counts.sessionCount} / ${counts.total} Bekal Sesi Aktif (${counts.permanentCount}/${counts.total} Tersimpan)`;
+
+      document.getElementById("materi-panel-title").textContent =
+        theme === "SD"
+          ? "🎒 Fase 1: Bekal Petualangan (Rangkuman Materi)"
+          : "📘 Fase 1: Bekal Konsep Inti (Kartu Materi)";
+    }
+
+    function renderMateriCards() {
+      const quizId = resolveQuizId();
+      const child = StorageManager.getActiveChild();
+      const container = document.getElementById("materi-content");
+
+      const groups = [];
+      const groupMap = {};
+      materiCards.forEach(c => {
+        if (!groupMap[c.bab]) {
+          groupMap[c.bab] = { bab: c.bab, nama_misi: c.nama_misi, cards: [] };
+          groups.push(groupMap[c.bab]);
+        }
+        groupMap[c.bab].cards.push(c);
+
+        const gKey = `${quizId}::${c.id}`;
+        const previouslyClaimed = Boolean(child.progress.claimed_cards[gKey]);
+        if (!cardTimerState[c.id]) {
+          cardTimerState[c.id] = {
+            remaining: previouslyClaimed ? 5 : 10,
+            visible: false,
+            claimedInSession: false
+          };
+        }
+      });
+
+      container.innerHTML = groups.map((g, gIdx) => {
+        const allDoneInSession = g.cards.every(c => cardTimerState[c.id]?.claimedInSession);
+        const cardsHtml = g.cards.map((c, idx) => {
+          const gKey = `${quizId}::${c.id}`;
+          const previouslyClaimed = Boolean(child.progress.claimed_cards[gKey]);
+          const st = cardTimerState[c.id];
+          let btnClass = "waiting";
+          let btnDisabled = "disabled";
+          let btnLabel = `⏳ Baca perlahan... (${st.remaining} dtk)`;
+
+          if (st.claimedInSession) {
+            btnClass = "claimed-btn";
+            btnDisabled = "disabled";
+            btnLabel = "✅ Bekal Terklaim (+1 💡 Petunjuk)";
+          } else if (st.remaining <= 0) {
+            btnClass = "ready";
+            btnDisabled = "";
+            btnLabel = previouslyClaimed
+              ? "🔄 Klaim Ulang Bekal (+5 XP & +1 💡 Petunjuk)"
+              : `✨ Saya Sudah Baca & Paham (+${c.xp_reward} XP & +1 💡)`;
+          }
+
+          return `
+            <div class="materi-card ${st.claimedInSession ? "claimed" : ""}" id="mcard-${c.id}" data-card-id="${c.id}">
+              <div>
+                <div class="materi-card-top">
+                  <span class="misi-tag">${c.nama_misi}</span>
+                  <span style="font-size:0.75rem; color:var(--muted); font-weight:600;">
+                    ${previouslyClaimed ? "✔ Pernah Dibaca" : `Kartu #${idx + 1}`}
+                  </span>
+                </div>
+                <h4>${c.judul_kartu}</h4>
+                <div class="materi-card-body">${c.isi}</div>
+              </div>
+              <button
+                type="button"
+                class="btn-claim-materi ${btnClass}"
+                id="btn-claim-${c.id}"
+                onclick="claimMateriCard('${c.id}')"
+                ${btnDisabled}
+              >${btnLabel}</button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="bab-mission-group" data-bab-group="${gIdx}">
+            <div class="bab-mission-header">
+              <h3>${g.bab}</h3>
+              <span class="shield-reward-tag ${allDoneInSession ? "done" : ""}" id="bab-shield-tag-${gIdx}">
+                ${allDoneInSession ? "🛡️ +1 Tameng Bab Aktif!" : "🛡️ Klaim semua kartu bab = +1 Tameng"}
+              </span>
+            </div>
+            <div class="materi-cards-grid">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      setupReadingTimers();
+    }
+
+    function setupReadingTimers() {
+      if (cardObserver) cardObserver.disconnect();
+      if ("IntersectionObserver" in window) {
+        cardObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const cid = entry.target.getAttribute("data-card-id");
+            if (cid && cardTimerState[cid]) {
+              cardTimerState[cid].visible = entry.isIntersecting;
+            }
+          });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll(".materi-card[data-card-id]").forEach(el => {
+          cardObserver.observe(el);
+        });
+      } else {
+        Object.keys(cardTimerState).forEach(cid => { cardTimerState[cid].visible = true; });
+      }
+
+      if (readingTickInterval) clearInterval(readingTickInterval);
+      readingTickInterval = setInterval(() => {
+        const panelOpen = document.getElementById("panel-materi")?.classList.contains("open");
+        if (!panelOpen) return;
+
+        const quizId = resolveQuizId();
+        const child = StorageManager.getActiveChild();
+
+        materiCards.forEach(c => {
+          const st = cardTimerState[c.id];
+          if (!st || st.claimedInSession || !st.visible || st.remaining <= 0) return;
+          st.remaining = Math.max(0, st.remaining - 1);
+          const btn = document.getElementById(`btn-claim-${c.id}`);
+          if (!btn) return;
+          if (st.remaining > 0) {
+            btn.textContent = `⏳ Baca perlahan... (${st.remaining} dtk)`;
+          } else {
+            const previouslyClaimed = Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]);
+            btn.disabled = false;
+            btn.classList.remove("waiting");
+            btn.classList.add("ready");
+            btn.textContent = previouslyClaimed
+              ? "🔄 Klaim Ulang Bekal (+5 XP & +1 💡 Petunjuk)"
+              : `✨ Saya Sudah Baca & Paham (+${c.xp_reward} XP & +1 💡)`;
+          }
+        });
+      }, 1000);
+    }
+
+    window.claimMateriCard = function(cardId) {
+      const card = materiCards.find(c => c.id === cardId);
+      const st = cardTimerState[cardId];
+      if (!card || !st || st.claimedInSession || st.remaining > 0) return;
+
+      const quizId = resolveQuizId();
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+      const gKey = `${quizId}::${card.id}`;
+      const isFirstClaim = !child.progress.claimed_cards[gKey];
+
+      st.claimedInSession = true;
+      sessionHints += 1;
+
+      if (isFirstClaim) {
+        child.progress.claimed_cards[gKey] = {
+          xp: card.xp_reward,
+          quizId,
+          cardId: card.id,
+          claimedAt: Date.now()
+        };
+      } else {
+        sessionQuestionXp += 5;
+      }
+
+      let heartRestored = false;
+      if (sessionHearts < 3) {
+        sessionHearts += 1;
+        heartRestored = true;
+      }
+
+      const sameBabCards = materiCards.filter(c => c.bab === card.bab);
+      let shieldEarned = false;
+      if (!sessionCompletedBabs[card.bab] && sameBabCards.every(c => cardTimerState[c.id]?.claimedInSession)) {
+        sessionCompletedBabs[card.bab] = true;
+        sessionShields += 1;
+        shieldEarned = true;
+      }
+
+      const allQuizCardsRead = materiCards.every(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]));
+      if (allQuizCardsRead && !child.progress.badges.kutu_buku) {
+        child.progress.badges.kutu_buku = { unlockedAt: Date.now(), count: 1, lastQuizId: quizId };
+      }
+
+      const prevStat = child.progress.quiz_stats[quizId] || {};
+      const claimedCount = materiCards.filter(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`])).length;
+      child.progress.quiz_stats[quizId] = {
+        ...prevStat,
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        readCardsCount: claimedCount,
+        totalCardsCount: materiCards.length,
+        readAllMateri: allQuizCardsRead
+      };
+
+      StorageManager.save(store);
+      SoundFX.powerup();
+
+      renderMateriCards();
+      updateHud();
+
+      const msgParts = [
+        isFirstClaim ? `+${card.xp_reward} XP & +1 💡 Petunjuk!` : `+5 XP Ulasan & +1 💡 Petunjuk!`
+      ];
+      if (heartRestored) msgParts.push("❤️ +1 Nyawa pulih!");
+      if (shieldEarned) msgParts.push("🛡️ Bab tuntas: +1 Tameng Nyawa!");
+      showToast(`🎒 ${msgParts.join(" • ")}`);
+
+      FirebaseSyncManager.pushChildProgress(store.active_child_id);
+    };
+
+    function getIndicatorMeta(indikatorNo) {
+      const found = (QUIZ_DATA.kisi_kisi || []).find(k => k.no === indikatorNo);
+      const bab = found ? found.bab : "Misi Soal";
+      return { bab, nama_misi: resolveMissionName(bab) };
     }
 
     function renderQuestions() {
-      // 1. Pilihan Ganda
+      const hideAction = quizMode === "ujian" ? "hidden-mode" : "";
+
       const pgContainer = document.getElementById("section-pg");
-      if (QUIZ_DATA.pilihan_ganda.length > 0) {
+      const pgList = QUIZ_DATA.pilihan_ganda || [];
+      if (pgList.length > 0) {
         pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
-          QUIZ_DATA.pilihan_ganda.map(q => {
+          pgList.map(q => {
+            const meta = getIndicatorMeta(q.indikator);
             const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
               <label class="option-label" id="pg-${q.no}-lbl-${key}">
-                <input type="radio" name="pg-${q.no}" value="${key}" />
+                <input type="radio" name="pg-${q.no}" value="${key}" onchange="updateHud()" />
                 <span><strong>${key}.</strong> ${val}</span>
               </label>
             `).join("");
@@ -708,149 +2186,437 @@
             return `
               <div class="question-card" id="card-pg-${q.no}">
                 <div class="q-header">
-                  <span class="q-num">Soal PG #${q.no}</span>
-                  <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                  <div class="q-header-left">
+                    <span class="q-num">Soal PG #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                    <button type="button" class="btn-hint" id="btn-hint-pg-${q.no}" onclick="useQuestionHint('pg', ${q.no})">💡 Petunjuk (50:50)</button>
+                  </div>
                 </div>
                 <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-pg-${q.no}"></div>
                 <div class="options-list">${optsHtml}</div>
+                <div class="q-action-row ${hideAction}" id="act-pg-${q.no}">
+                  <button type="button" class="btn-outline btn-sm" onclick="checkSingleQuestion('pg', ${q.no})">✔ Kunci Jawaban Ini</button>
+                  <span class="inline-nudge" id="nudge-pg-${q.no}"></span>
+                </div>
                 <div class="explanation-box" id="exp-pg-${q.no}"></div>
               </div>
             `;
           }).join("");
       }
 
-      // 2. Isian Singkat
       const isianContainer = document.getElementById("section-isian");
-      if (QUIZ_DATA.isian.length > 0) {
+      const isianList = getIsianList();
+      if (isianList.length > 0) {
         isianContainer.innerHTML = `<h2 class="section-title">Bagian B: Isian Singkat</h2>` +
-          QUIZ_DATA.isian.map(q => `
-            <div class="question-card" id="card-isian-${q.no}">
-              <div class="q-header">
-                <span class="q-num">Soal Isian #${q.no}</span>
-                <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+          isianList.map(q => {
+            const meta = getIndicatorMeta(q.indikator);
+            return `
+              <div class="question-card" id="card-isian-${q.no}">
+                <div class="q-header">
+                  <div class="q-header-left">
+                    <span class="q-num">Soal Isian #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                    <button type="button" class="btn-hint" id="btn-hint-isian-${q.no}" onclick="useQuestionHint('isian', ${q.no})">💡 Petunjuk</button>
+                  </div>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-isian-${q.no}"></div>
+                <input
+                  type="text"
+                  id="input-isian-${q.no}"
+                  placeholder="Ketik jawaban singkat di sini..."
+                  autocomplete="off"
+                  oninput="updateHud()"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault(); if(quizMode==='latihan') checkSingleQuestion('isian', ${q.no});}"
+                />
+                <div class="q-action-row ${hideAction}" id="act-isian-${q.no}">
+                  <button type="button" class="btn-outline btn-sm" onclick="checkSingleQuestion('isian', ${q.no})">✔ Kunci Jawaban Ini</button>
+                  <span class="inline-nudge" id="nudge-isian-${q.no}"></span>
+                </div>
+                <div class="explanation-box" id="exp-isian-${q.no}"></div>
               </div>
-              <div class="q-text">${q.pertanyaan}</div>
-              <input type="text" id="input-isian-${q.no}" placeholder="Ketik jawaban singkat di sini..." autocomplete="off" />
-              <div class="explanation-box" id="exp-isian-${q.no}"></div>
-            </div>
-          `).join("");
+            `;
+          }).join("");
       }
 
-      // 3. Uraian
       const uraianContainer = document.getElementById("section-uraian");
-      if (QUIZ_DATA.uraian && QUIZ_DATA.uraian.length > 0) {
+      const uraianList = getUraianList();
+      if (uraianList.length > 0) {
         uraianContainer.innerHTML = `<h2 class="section-title">Bagian C: Uraian (Essay)</h2>` +
-          QUIZ_DATA.uraian.map(q => {
+          uraianList.map(q => {
             essayScores[q.no] = 0;
+            const meta = getIndicatorMeta(q.indikator);
             return `
               <div class="question-card" id="card-uraian-${q.no}">
                 <div class="q-header">
-                  <span class="q-num">Soal Uraian #${q.no}</span>
-                  <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                  <div class="q-header-left">
+                    <span class="q-num">Soal Uraian #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                    <button type="button" class="btn-hint" id="btn-hint-uraian-${q.no}" onclick="useQuestionHint('uraian', ${q.no})">💡 Panduan</button>
+                  </div>
                 </div>
                 <div class="q-text">${q.pertanyaan}</div>
-                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..."></textarea>
+                <div class="hint-box" id="hint-uraian-${q.no}"></div>
+                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..." oninput="updateHud()"></textarea>
                 <div class="explanation-box" id="exp-uraian-${q.no}"></div>
               </div>
             `;
           }).join("");
       }
+
+      updateHud();
     }
 
-    function normalizeText(str) {
-      return (str || "").toLowerCase().trim().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "").replace(/\s+/g, " ");
+    function buildFirstWordPeek(kunciUtama) {
+      const clean = (kunciUtama || "").trim();
+      if (!clean) return "";
+      const words = clean.split(/\s+/);
+      if (words.length >= 2) {
+        return `Kata pertama: <strong>"${words[0]} ..."</strong> (${words.length} kata)`;
+      }
+      const word = words[0];
+      const take = Math.max(1, Math.min(3, Math.ceil(word.length * 0.35)));
+      return `Huruf awal: <strong>"${word.slice(0, take)}..."</strong> (${word.length} huruf)`;
     }
 
-    function checkAnswers() {
-      const wasSubmitted = isSubmitted;
+    window.useQuestionHint = function(type, no) {
+      const qKey = `${type}-${no}`;
+      if (usedQuestionHints[qKey] || questionState[qKey]?.checked) return;
+
+      if (sessionHints <= 0) {
+        const counts = getClaimedCardsCountForCurrentQuiz();
+        if (counts.sessionCount < counts.total) {
+          const panel = document.getElementById("panel-materi");
+          panel.classList.add("open");
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("📖 Klaim Kartu Rangkuman Materi dulu yuk untuk mendapatkan 💡 Petunjuk gratis!", true);
+          return;
+        }
+        if (sessionQuestionXp >= 30) {
+          sessionQuestionXp -= 30;
+          sessionHints += 1;
+          showToast("⚡ 30 XP Sesi ditukar menjadi +1 💡 Petunjuk!");
+        } else {
+          const panel = document.getElementById("panel-materi");
+          panel.classList.add("open");
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("💡 Petunjuk habis! Buka Rangkuman Materi di atas untuk membaca kembali bekalmu.", true);
+          return;
+        }
+      }
+
+      let qObj = null;
+      if (type === "pg") qObj = (QUIZ_DATA.pilihan_ganda || []).find(x => x.no === no);
+      else if (type === "isian") qObj = getIsianList().find(x => x.no === no);
+      else if (type === "uraian") qObj = getUraianList().find(x => x.no === no);
+      if (!qObj) return;
+
+      sessionHints -= 1;
+      hintsUsedCount += 1;
+      usedQuestionHints[qKey] = true;
+      SoundFX.powerup();
+
+      const hintBtn = document.getElementById(`btn-hint-${type}-${no}`);
+      if (hintBtn) {
+        hintBtn.disabled = true;
+        hintBtn.textContent = "💡 Petunjuk Aktif";
+      }
+
+      const hintBox = document.getElementById(`hint-${type}-${no}`);
+      const baseHint = qObj.hint || "Ingat kembali konsep utama pada kartu rangkuman bab terkait.";
+
+      if (type === "pg") {
+        const wrongKeys = Object.keys(qObj.opsi).filter(k => k !== qObj.jawaban);
+        for (let i = wrongKeys.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [wrongKeys[i], wrongKeys[j]] = [wrongKeys[j], wrongKeys[i]];
+        }
+        const toEliminate = wrongKeys.slice(0, Math.min(2, wrongKeys.length));
+        toEliminate.forEach(k => {
+          const lbl = document.getElementById(`pg-${no}-lbl-${k}`);
+          if (lbl) {
+            lbl.classList.add("opt-eliminated");
+            const inp = lbl.querySelector("input");
+            if (inp) {
+              if (inp.checked) inp.checked = false;
+              inp.disabled = true;
+            }
+          }
+        });
+        hintBox.innerHTML = `<strong>💡 Petunjuk &amp; 50:50:</strong> ${baseHint} <em style="display:block; margin-top:3px; font-size:0.82rem;">(2 pilihan yang kurang tepat telah disamarkan)</em>`;
+      } else if (type === "isian") {
+        const peek = buildFirstWordPeek(qObj.kunci_utama);
+        hintBox.innerHTML = `<strong>💡 Petunjuk:</strong> ${baseHint}<div style="margin-top:4px;">🔑 ${peek}</div>`;
+      } else {
+        hintBox.innerHTML = `<strong>💡 Panduan Poin Jawaban:</strong> ${baseHint}`;
+      }
+
+      hintBox.classList.add("visible");
+      updateHud();
+    };
+
+    function pickRandomMessage(arr, fallback) {
+      if (Array.isArray(arr) && arr.length > 0) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+      return fallback;
+    }
+
+    function evaluateSinglePG(q, applyFeedbackEffects) {
+      const qKey = `pg-${q.no}`;
+      const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
+      const userVal = selected ? selected.value : null;
+      const isRight = userVal === q.jawaban;
+
+      const card = document.getElementById(`card-pg-${q.no}`);
+      card.classList.remove("correct", "incorrect");
+      card.classList.add(isRight ? "correct" : "incorrect");
+
+      Object.keys(q.opsi).forEach(key => {
+        const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+        lbl.classList.remove("opt-correct", "opt-wrong");
+        if (key === q.jawaban) lbl.classList.add("opt-correct");
+        else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+      });
+
+      document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => { el.disabled = true; });
+      const actRow = document.getElementById(`act-pg-${q.no}`);
+      if (actRow) actRow.style.display = "none";
+      const hintBtn = document.getElementById(`btn-hint-pg-${q.no}`);
+      if (hintBtn) hintBtn.disabled = true;
+
+      const motiv = isRight
+        ? pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.benar, "Hebat! Jawabanmu tepat!")
+        : pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.salah_ramah, "Belum tepat, tidak apa-apa! Yuk pelajari pembahasannya.");
+
+      const exp = document.getElementById(`exp-pg-${q.no}`);
+      exp.innerHTML = `
+        <div class="status-tag ${isRight ? "ok" : "no"}">
+          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: ${userVal || "Kosong"}) — ${motiv}`}
+        </div>
+        <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+        <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+      `;
+      exp.classList.add("visible");
+
+      const wasRedeemed = isRemedialMode && questionState[qKey] && !questionState[qKey].isRight && isRight;
+      questionState[qKey] = {
+        checked: true,
+        isRight,
+        usedHint: Boolean(usedQuestionHints[qKey]),
+        redeemed: Boolean(questionState[qKey]?.redeemed || wasRedeemed)
+      };
+
+      if (applyFeedbackEffects) {
+        handleAnswerGamificationEffects(isRight, 10, wasRedeemed);
+      }
+      return isRight;
+    }
+
+    function evaluateSingleIsian(q, applyFeedbackEffects) {
+      const qKey = `isian-${q.no}`;
+      const inputEl = document.getElementById(`input-isian-${q.no}`);
+      const userRaw = inputEl ? inputEl.value : "";
+      const userNorm = normalizeText(userRaw);
+      const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
+      const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
+
+      if (inputEl) inputEl.disabled = true;
+      const actRow = document.getElementById(`act-isian-${q.no}`);
+      if (actRow) actRow.style.display = "none";
+      const hintBtn = document.getElementById(`btn-hint-isian-${q.no}`);
+      if (hintBtn) hintBtn.disabled = true;
+
+      const card = document.getElementById(`card-isian-${q.no}`);
+      card.classList.remove("correct", "incorrect");
+      card.classList.add(isRight ? "correct" : "incorrect");
+
+      const motiv = isRight
+        ? pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.benar, "Tepat sekali! Ingatanmu kuat!")
+        : pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.salah_ramah, "Hampir! Yuk cek kata kunci yang tepat di bawah ini.");
+
+      const exp = document.getElementById(`exp-isian-${q.no}`);
+      exp.innerHTML = `
+        <div class="status-tag ${isRight ? "ok" : "no"}">
+          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: "${userRaw || "Kosong"}") — ${motiv}`}
+        </div>
+        <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
+        <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+      `;
+      exp.classList.add("visible");
+
+      const wasRedeemed = isRemedialMode && questionState[qKey] && !questionState[qKey].isRight && isRight;
+      questionState[qKey] = {
+        checked: true,
+        isRight,
+        usedHint: Boolean(usedQuestionHints[qKey]),
+        redeemed: Boolean(questionState[qKey]?.redeemed || wasRedeemed)
+      };
+
+      if (applyFeedbackEffects) {
+        handleAnswerGamificationEffects(isRight, 15, wasRedeemed);
+      }
+      return isRight;
+    }
+
+    function handleAnswerGamificationEffects(isRight, baseXp, wasRedeemed) {
+      if (isRight) {
+        comboStreak += 1;
+        maxCombo = Math.max(maxCombo, comboStreak);
+        let gainedXp = wasRedeemed ? 10 : baseXp;
+        if (comboStreak >= 3) {
+          gainedXp += 10;
+          sessionQuestionXp += gainedXp;
+          SoundFX.combo(comboStreak);
+          const comboMsg = QUIZ_DATA.gamifikasi?.pesan_motivasi?.combo || "🔥 Combo Beruntun!";
+          showToast(`🔥 ${comboStreak}x COMBO! +${gainedXp} XP — ${comboMsg}`);
+        } else {
+          sessionQuestionXp += gainedXp;
+          SoundFX.ting();
+          showToast(wasRedeemed ? `🛠️ Soal berhasil ditebus! +${gainedXp} XP` : `✨ Benar! +${gainedXp} XP`);
+        }
+      } else {
+        comboStreak = 0;
+        SoundFX.boop();
+        if (!isRemedialMode) {
+          if (sessionShields > 0) {
+            sessionShields -= 1;
+            showToast("🛡️ Tameng Nyawa melindungimu! Nyawamu tetap utuh.", true);
+          } else if (sessionHearts > 0) {
+            sessionHearts -= 1;
+            if (sessionHearts === 0) {
+              showToast("💛 Nyawa habis, tapi TIDAK Game Over! Terus lanjut sampai tuntas atau klaim Kartu Materi untuk +1 ❤️.", true);
+            } else {
+              showToast("💡 Belum tepat. Baca pembahasannya ya, kamu pasti bisa di soal berikutnya!", true);
+            }
+          }
+        }
+      }
+      updateHud();
+    }
+
+    window.checkSingleQuestion = function(type, no) {
+      const qKey = `${type}-${no}`;
+      if (questionState[qKey]?.checked) return;
+
+      if (type === "pg") {
+        const q = (QUIZ_DATA.pilihan_ganda || []).find(x => x.no === no);
+        if (!q) return;
+        const selected = document.querySelector(`input[name="pg-${no}"]:checked`);
+        const nudge = document.getElementById(`nudge-pg-${no}`);
+        if (!selected) {
+          if (nudge) nudge.textContent = "👆 Pilih salah satu jawaban dulu ya!";
+          return;
+        }
+        if (nudge) nudge.textContent = "";
+        evaluateSinglePG(q, true);
+      } else if (type === "isian") {
+        const q = getIsianList().find(x => x.no === no);
+        if (!q) return;
+        const inp = document.getElementById(`input-isian-${no}`);
+        const nudge = document.getElementById(`nudge-isian-${no}`);
+        if (!inp || inp.value.trim().length === 0) {
+          if (nudge) nudge.textContent = "✍️ Ketik jawabanmu dulu ya!";
+          return;
+        }
+        if (nudge) nudge.textContent = "";
+        evaluateSingleIsian(q, true);
+      }
+    };
+
+    function checkAnswers(options = {}) {
+      const silentEssayUpdate = Boolean(options.silentEssayUpdate);
+      const wasSubmittedBefore = isSubmitted;
+
       let pgCorrect = 0;
       let isianCorrect = 0;
+      let wrongObjectiveCount = 0;
       const kisiStats = {};
-      QUIZ_DATA.kisi_kisi.forEach(k => { kisiStats[k.no] = { total: 0, correct: 0, indikator: k.indikator }; });
+      (QUIZ_DATA.kisi_kisi || []).forEach(k => {
+        kisiStats[k.no] = { no: k.no, total: 0, correct: 0, indikator: k.indikator, bab: k.bab };
+      });
 
-      // Evaluasi PG
-      QUIZ_DATA.pilihan_ganda.forEach(q => {
-        const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
-        const userVal = selected ? selected.value : null;
-        const isRight = userVal === q.jawaban;
-
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        const qKey = `pg-${q.no}`;
+        let isRight = false;
+        if (questionState[qKey]?.checked) {
+          isRight = questionState[qKey].isRight;
+        } else {
+          isRight = evaluateSinglePG(q, false);
+          if (isRight) {
+            comboStreak += 1;
+            maxCombo = Math.max(maxCombo, comboStreak);
+            sessionQuestionXp += 10 + (comboStreak >= 3 ? 5 : 0);
+          } else {
+            comboStreak = 0;
+            if (!isRemedialMode) {
+              if (sessionShields > 0) sessionShields -= 1;
+              else if (sessionHearts > 0) sessionHearts -= 1;
+            }
+          }
+        }
         if (kisiStats[q.indikator]) {
           kisiStats[q.indikator].total++;
           if (isRight) kisiStats[q.indikator].correct++;
         }
         if (isRight) pgCorrect++;
-
-        const card = document.getElementById(`card-pg-${q.no}`);
-        card.classList.remove("correct", "incorrect");
-        card.classList.add(isRight ? "correct" : "incorrect");
-
-        // Highlight opsi
-        Object.keys(q.opsi).forEach(key => {
-          const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
-          lbl.classList.remove("opt-correct", "opt-wrong");
-          if (key === q.jawaban) lbl.classList.add("opt-correct");
-          else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
-        });
-
-        // Disable inputs
-        document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => el.disabled = true);
-
-        const exp = document.getElementById(`exp-pg-${q.no}`);
-        exp.innerHTML = `
-          <div class="status-tag ${isRight ? "ok" : "no"}">
-            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: ${userVal || "Kosong"})`}
-          </div>
-          <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
-          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
-        `;
-        exp.classList.add("visible");
+        else wrongObjectiveCount++;
       });
 
-      // Evaluasi Isian
-      QUIZ_DATA.isian.forEach(q => {
-        const inputEl = document.getElementById(`input-isian-${q.no}`);
-        const userRaw = inputEl.value;
-        const userNorm = normalizeText(userRaw);
-        const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
-        const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
-
+      getIsianList().forEach(q => {
+        const qKey = `isian-${q.no}`;
+        let isRight = false;
+        if (questionState[qKey]?.checked) {
+          isRight = questionState[qKey].isRight;
+        } else {
+          isRight = evaluateSingleIsian(q, false);
+          if (isRight) {
+            comboStreak += 1;
+            maxCombo = Math.max(maxCombo, comboStreak);
+            sessionQuestionXp += 15 + (comboStreak >= 3 ? 5 : 0);
+          } else {
+            comboStreak = 0;
+            if (!isRemedialMode) {
+              if (sessionShields > 0) sessionShields -= 1;
+              else if (sessionHearts > 0) sessionHearts -= 1;
+            }
+          }
+        }
         if (kisiStats[q.indikator]) {
           kisiStats[q.indikator].total++;
           if (isRight) kisiStats[q.indikator].correct++;
         }
         if (isRight) isianCorrect++;
-
-        inputEl.disabled = true;
-        const card = document.getElementById(`card-isian-${q.no}`);
-        card.classList.remove("correct", "incorrect");
-        card.classList.add(isRight ? "correct" : "incorrect");
-
-        const exp = document.getElementById(`exp-isian-${q.no}`);
-        exp.innerHTML = `
-          <div class="status-tag ${isRight ? "ok" : "no"}">
-            ${isRight ? "✔ Jawaban Benar!" : `✘ Kurang Tepat (Jawaban Anda: "${userRaw || "Kosong"}")`}
-          </div>
-          <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
-          <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
-        `;
-        exp.classList.add("visible");
+        else wrongObjectiveCount++;
       });
 
-      // Tampilkan Kunci & Rubrik Uraian
-      (QUIZ_DATA.uraian || []).forEach(q => {
+      getUraianList().forEach(q => {
         const inputEl = document.getElementById(`input-uraian-${q.no}`);
-        inputEl.disabled = true;
+        if (inputEl) inputEl.disabled = true;
+        const hintBtn = document.getElementById(`btn-hint-uraian-${q.no}`);
+        if (hintBtn) hintBtn.disabled = true;
 
-        if (!wasSubmitted) {
+        const exp = document.getElementById(`exp-uraian-${q.no}`);
+        if (!exp.classList.contains("visible")) {
+          const activeVal = essayScores[q.no] || 0;
           let scoreButtons = "";
           for (let s = 0; s <= q.skor_maksimal; s++) {
-            scoreButtons += `<button type="button" class="btn-outline" style="padding:4px 10px;" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
+            scoreButtons += `<button type="button" class="btn-essay-score ${s === activeVal ? "active" : ""}" data-score-val="${s}" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
           }
-
-          const exp = document.getElementById(`exp-uraian-${q.no}`);
+          const rubrikText = q.rubrik || q.pembahasan;
           exp.innerHTML = `
             <div><strong>Jawaban Ideal:</strong> ${q.jawaban_ideal}</div>
-            <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${q.pembahasan}</div>
+            <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${rubrikText}</div>
             <div class="essay-self-score">
               <span><strong>Nilai Mandiri (0–${q.skor_maksimal}):</strong></span>
               ${scoreButtons}
@@ -860,70 +2626,518 @@
         }
       });
 
-      isSubmitted = true;
-      updateScoreBoard(pgCorrect, isianCorrect, kisiStats);
-      document.getElementById("result-panel").classList.add("visible");
-      if (!wasSubmitted) {
-        document.getElementById("result-panel").scrollIntoView({ behavior: "smooth" });
+      if (!wasSubmittedBefore && sessionHearts === 3) {
+        sessionQuestionXp += 30;
       }
+
+      if (isRemedialMode) {
+        isRemedialMode = false;
+        document.getElementById("remedial-banner").classList.remove("visible");
+        document.querySelectorAll(".question-card.hidden-remedial").forEach(el => {
+          el.classList.remove("hidden-remedial");
+        });
+        document.getElementById("btn-submit").textContent = "✅ Selesai & Hitung Skor Akhir";
+      }
+
+      isSubmitted = true;
+      updateScoreBoard(pgCorrect, isianCorrect, kisiStats, wrongObjectiveCount, silentEssayUpdate);
+
+      const resPanel = document.getElementById("result-panel");
+      resPanel.classList.add("visible");
+      if (!silentEssayUpdate) {
+        SoundFX.fanfare();
+        resPanel.scrollIntoView({ behavior: "smooth" });
+      }
+      updateHud();
     }
 
     window.setEssayScore = function(no, val, btnEl) {
       essayScores[no] = val;
-      const parent = btnEl.parentElement;
-      parent.querySelectorAll("button").forEach(b => {
-        b.style.background = "#fff";
-        b.style.color = "var(--text)";
-      });
-      btnEl.style.background = "var(--primary)";
-      btnEl.style.color = "#fff";
-
-      checkAnswers();
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(".btn-essay-score").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      if (isSubmitted) {
+        checkAnswers({ silentEssayUpdate: true });
+      }
     };
 
-    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats) {
-      const totalPG = QUIZ_DATA.pilihan_ganda.length;
-      const totalIsian = QUIZ_DATA.isian.length;
-      const uraianList = QUIZ_DATA.uraian || [];
+    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats, wrongObjectiveCount, silentEssayUpdate) {
+      const totalPG = (QUIZ_DATA.pilihan_ganda || []).length;
+      const totalIsian = getIsianList().length;
+      const uraianList = getUraianList();
 
-      const maxPoints = (totalPG * 1) + (totalIsian * 2) + uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const maxPoints = (totalPG * 1) + (totalIsian * 2) + maxEssay;
       const earnedEssay = Object.values(essayScores).reduce((a, b) => a + b, 0);
       const earnedPoints = (pgCorrect * 1) + (isianCorrect * 2) + earnedEssay;
       const finalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
 
-      document.getElementById("final-score").textContent = finalScore;
-      let predicate = "Perlu Belajar Lagi — Baca kembali ringkasan materi dan pembahasan di atas.";
-      if (finalScore >= 85) predicate = "Sangat Baik! Penguasaan materi sudah matang.";
-      else if (finalScore >= 70) predicate = "Baik! Tingkatkan lagi ketelitian pada bagian yang keliru.";
-      document.getElementById("score-predicate").textContent = predicate;
+      if (!hasStartedRemedial) {
+        initialScoreSnapshot = finalScore;
+      }
 
-      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const quizId = resolveQuizId();
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+
+      const allQuizCardsRead = materiCards.length > 0 &&
+        materiCards.every(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]));
+      const anyRedeemed = Object.values(questionState).some(s => Boolean(s.redeemed));
+
+      const sessionBadges = [];
+      if (allQuizCardsRead) sessionBadges.push("kutu_buku");
+      if (totalPG > 0 && pgCorrect === totalPG) sessionBadges.push("penembak_jitu");
+      if (maxCombo >= 5) sessionBadges.push("bintang_combo");
+      if (sessionHearts === 3) sessionBadges.push("perisai_tangguh");
+      if (hasStartedRemedial && anyRedeemed) sessionBadges.push("pantang_menyerah");
+      if (finalScore >= 85 && allQuizCardsRead) sessionBadges.push("master_kisi");
+
+      const now = Date.now();
+      sessionBadges.forEach(bid => {
+        if (!child.progress.badges[bid]) {
+          child.progress.badges[bid] = { unlockedAt: now, count: 1, lastQuizId: quizId };
+        } else if (!silentEssayUpdate) {
+          child.progress.badges[bid].lastQuizId = quizId;
+        }
+      });
+
+      const weakIndicators = Object.values(kisiStats)
+        .filter(st => st.total > 0 && Math.round((st.correct / st.total) * 100) < 75)
+        .map(st => ({
+          no: st.no,
+          indikator: st.indikator,
+          bab: st.bab,
+          pct: Math.round((st.correct / st.total) * 100)
+        }));
+
+      const durationSec = Math.max(5, Math.round((now - sessionStartTime) / 1000));
+      const masterQualified = Boolean(finalScore >= 85 && allQuizCardsRead);
+
+      const existingLog = child.session_logs[currentSessionId];
+      child.session_logs[currentSessionId] = {
+        id: currentSessionId,
+        quizId,
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        mode: quizMode,
+        timestamp: existingLog?.timestamp || now,
+        updatedAt: now,
+        durationSec: existingLog ? Math.max(existingLog.durationSec, durationSec) : durationSec,
+        initialScore: initialScoreSnapshot ?? finalScore,
+        finalScore,
+        remediated: Boolean(hasStartedRemedial),
+        pgCorrect,
+        pgTotal: totalPG,
+        isianCorrect,
+        isianTotal: totalIsian,
+        essayPoints: earnedEssay,
+        essayMax: maxEssay,
+        xpEarned: sessionQuestionXp,
+        hintsUsed: hintsUsedCount,
+        maxCombo,
+        heartsLeft: sessionHearts,
+        readAllMateri: allQuizCardsRead,
+        masterQualified,
+        badgesUnlocked: sessionBadges,
+        weakIndicators
+      };
+
+      const prevStat = child.progress.quiz_stats[quizId] || {};
+      const readCardsCount = materiCards.filter(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`])).length;
+      child.progress.quiz_stats[quizId] = {
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        bestScore: Math.max(prevStat.bestScore || 0, finalScore),
+        lastInitialScore: initialScoreSnapshot ?? finalScore,
+        lastFinalScore: finalScore,
+        remediatedScore: hasStartedRemedial ? Math.max(prevStat.remediatedScore || 0, finalScore) : (prevStat.remediatedScore || 0),
+        attempts: existingLog ? (prevStat.attempts || 1) : (prevStat.attempts || 0) + 1,
+        readCardsCount,
+        totalCardsCount: materiCards.length,
+        readAllMateri: Boolean(prevStat.readAllMateri || allQuizCardsRead),
+        masterAchieved: Boolean(prevStat.masterAchieved || masterQualified),
+        weakIndicators,
+        lastPlayedAt: now
+      };
+
+      const todayKey = new Date(now).toISOString().slice(0, 10);
+      const todayLogs = Object.values(child.session_logs).filter(l => new Date(l.timestamp).toISOString().slice(0, 10) === todayKey);
+      child.progress.daily_log[todayKey] = {
+        sessions: todayLogs.length,
+        minutes: Math.max(1, Math.round(todayLogs.reduce((a, b) => a + (b.durationSec || 0), 0) / 60)),
+        xpEarned: todayLogs.reduce((a, b) => a + (b.xpEarned || 0), 0)
+      };
+
+      const savedStore = StorageManager.save(store);
+      const updatedChild = StorageManager.getActiveChild(savedStore);
+      const theme = detectJenjangTheme();
+      const totalXp = StorageManager.computeChildTotalXp(updatedChild);
+      const lvl = calculateLevel(totalXp, theme);
+
+      document.getElementById("final-score").textContent = finalScore;
+      const compareWrap = document.getElementById("score-compare-wrap");
+      if (hasStartedRemedial && initialScoreSnapshot !== null) {
+        compareWrap.innerHTML = `<span class="score-compare-pill">📈 Skor Awal: ${initialScoreSnapshot} → Skor Setelah Perbaikan: ${finalScore}</span>`;
+      } else {
+        compareWrap.innerHTML = "";
+      }
+
+      let predicate = QUIZ_DATA.gamifikasi?.pesan_motivasi?.selesai || "Terus semangat berlatih!";
+      if (finalScore >= 85) {
+        predicate = allQuizCardsRead
+          ? "👑 Luar Biasa! Kamu meraih kualifikasi MASTER KISI-KISI pada sesi ini!"
+          : "🌟 Sangat Baik! Klaim seluruh Kartu Rangkuman Materi agar gelar Master Kisi-Kisi terbuka!";
+      } else if (finalScore >= 70) {
+        predicate = "👍 Baik! Yuk gunakan Misi Perbaikan untuk menebus nomor yang masih keliru.";
+      } else {
+        predicate = "💪 Awal yang bagus! Pelajari pembahasan di atas lalu klik Ulangi Soal yang Salah Saja.";
+      }
+      document.getElementById("score-predicate").textContent = predicate;
+      document.getElementById("xp-earned-summary").textContent =
+        `+${sessionQuestionXp} XP dari Misi Soal • Total Kumulatif: ${totalXp} XP (${lvl.icon} Lv.${lvl.level} ${lvl.title})`;
+
+      const remBox = document.getElementById("remedial-cta-box");
+      if (wrongObjectiveCount > 0) {
+        remBox.classList.add("visible");
+        document.getElementById("remedial-cta-title").textContent =
+          `🛠️ Ada ${wrongObjectiveCount} Soal Objektif yang Bisa Ditebus!`;
+        document.getElementById("remedial-cta-desc").textContent =
+          "Baca pembahasannya terlebih dahulu, lalu perbaiki khusus nomor yang keliru untuk meraih bonus XP dan lencana Pantang Menyerah.";
+      } else {
+        remBox.classList.remove("visible");
+      }
+
+      document.getElementById("result-badges-grid").innerHTML = BADGE_CATALOG.map(b => {
+        const unlockedNow = sessionBadges.includes(b.id);
+        const unlockedEver = Boolean(updatedChild.progress.badges[b.id]);
+        return `
+          <div class="badge-card ${unlockedNow || unlockedEver ? "unlocked" : ""}">
+            <div class="badge-icon">${b.icon}</div>
+            <div class="badge-info">
+              <strong>${b.name} ${unlockedNow ? "✨" : (unlockedEver ? "✔" : "🔒")}</strong>
+              <span>${b.desc}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const cycleStats = StorageManager.getMasterCycleStats(updatedChild);
+      document.getElementById("companion-mini-card").innerHTML = `
+        <strong>🎁 Misi Hadiah Rumah (Siklus #${cycleStats.currentCycle}): ${cycleStats.cycleProgress} / 3 Sesi Master Kisi-Kisi</strong>
+        <div style="margin-top:4px;">
+          Kesepakatan Hadiah: <em>"${cycleStats.rewardText}"</em>.
+          ${masterQualified
+            ? "✅ Sesi ini tercatat sebagai Sesi Master Kisi-Kisi!"
+            : "💡 Raih skor minimal 85 & klaim seluruh kartu rangkuman untuk menambah progres hadiah rumah."}
+        </div>
+      `;
+
       document.getElementById("score-breakdown").innerHTML = `
         <div class="stat-box"><span>Pilihan Ganda</span><strong>${pgCorrect} / ${totalPG}</strong></div>
         <div class="stat-box"><span>Isian Singkat</span><strong>${isianCorrect} / ${totalIsian}</strong></div>
         ${uraianList.length > 0 ? `<div class="stat-box"><span>Poin Uraian (Mandiri)</span><strong>${earnedEssay} / ${maxEssay}</strong></div>` : ""}
+        <div class="stat-box"><span>Combo Tertinggi</span><strong>🔥 ${maxCombo}x</strong></div>
       `;
 
       document.getElementById("rekap-kisi-tbody").innerHTML = Object.values(kisiStats).map(st => {
         const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
-        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong>${pct}%</strong></td></tr>`;
+        const badgeColor = pct >= 75 ? "color:var(--success-border);" : "color:var(--error-border);";
+        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong style="${badgeColor}">${pct}%</strong></td></tr>`;
       }).join("");
+
+      FirebaseSyncManager.pushChildProgress(savedStore.active_child_id, currentSessionId);
     }
 
-    function bindEvents() {
-      document.getElementById("btn-toggle-materi").addEventListener("click", () => {
-        document.getElementById("panel-materi").classList.toggle("open");
+    function startRemedialMission() {
+      hasStartedRemedial = true;
+      isRemedialMode = true;
+      showAllDuringRemedial = false;
+      comboStreak = 0;
+      if (sessionHearts < 1) sessionHearts = 1;
+
+      let firstWrongCard = null;
+
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        const qKey = `pg-${q.no}`;
+        const card = document.getElementById(`card-pg-${q.no}`);
+        if (questionState[qKey]?.isRight) {
+          card.classList.add("hidden-remedial");
+        } else {
+          if (!firstWrongCard) firstWrongCard = card;
+          questionState[qKey] = { ...questionState[qKey], checked: false };
+          card.classList.remove("correct", "incorrect", "hidden-remedial");
+          Object.keys(q.opsi).forEach(key => {
+            const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+            lbl.classList.remove("opt-correct", "opt-wrong", "opt-eliminated");
+          });
+          document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => {
+            el.disabled = false;
+            el.checked = false;
+          });
+          document.getElementById(`exp-pg-${q.no}`).classList.remove("visible");
+          const actRow = document.getElementById(`act-pg-${q.no}`);
+          if (actRow && quizMode === "latihan") actRow.style.display = "flex";
+        }
       });
+
+      getIsianList().forEach(q => {
+        const qKey = `isian-${q.no}`;
+        const card = document.getElementById(`card-isian-${q.no}`);
+        if (questionState[qKey]?.isRight) {
+          card.classList.add("hidden-remedial");
+        } else {
+          if (!firstWrongCard) firstWrongCard = card;
+          questionState[qKey] = { ...questionState[qKey], checked: false };
+          card.classList.remove("correct", "incorrect", "hidden-remedial");
+          const inp = document.getElementById(`input-isian-${q.no}`);
+          if (inp) {
+            inp.disabled = false;
+            inp.value = "";
+          }
+          document.getElementById(`exp-isian-${q.no}`).classList.remove("visible");
+          const actRow = document.getElementById(`act-isian-${q.no}`);
+          if (actRow && quizMode === "latihan") actRow.style.display = "flex";
+        }
+      });
+
+      getUraianList().forEach(q => {
+        const card = document.getElementById(`card-uraian-${q.no}`);
+        if (card) card.classList.add("hidden-remedial");
+      });
+
+      document.getElementById("remedial-banner").classList.add("visible");
+      document.getElementById("btn-toggle-show-all").textContent = "👁️ Tampilkan Semua Soal";
+      document.getElementById("btn-submit").textContent = "✅ Selesai Misi Perbaikan & Perbarui Skor";
+      document.getElementById("result-panel").classList.remove("visible");
+
+      SoundFX.powerup();
+      updateHud();
+      showToast("🛠️ Misi Perbaikan dimulai! Tebus soal yang masih keliru untuk meraih lencana Pantang Menyerah!");
+
+      if (firstWrongCard) {
+        firstWrongCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function setQuizMode(mode) {
+      quizMode = mode === "ujian" ? "ujian" : "latihan";
+      const store = StorageManager.load();
+      store.preferences.quiz_mode = quizMode;
+      StorageManager.save(store);
+
+      document.querySelectorAll(".q-action-row").forEach(row => {
+        const idParts = row.id.replace("act-", "");
+        if (questionState[idParts]?.checked) {
+          row.style.display = "none";
+        } else {
+          row.classList.toggle("hidden-mode", quizMode === "ujian");
+          row.style.display = quizMode === "ujian" ? "none" : "flex";
+        }
+      });
+
+      updateHud();
+      showToast(
+        quizMode === "latihan"
+          ? "🎯 Mode Latihan Aktif: Klik 'Kunci Jawaban Ini' di tiap soal untuk cek jawaban & Combo langsung!"
+          : "📝 Mode Ujian Akhir Aktif: Jawab seluruh soal lalu periksa sekaligus di bagian bawah."
+      );
+    }
+
+    function resetFullQuiz() {
+      isSubmitted = false;
+      isRemedialMode = false;
+      hasStartedRemedial = false;
+      showAllDuringRemedial = false;
+      Object.keys(questionState).forEach(k => delete questionState[k]);
+      Object.keys(usedQuestionHints).forEach(k => delete usedQuestionHints[k]);
+
+      sessionHearts = 3;
+      comboStreak = 0;
+      maxCombo = 0;
+      hintsUsedCount = 0;
+      sessionQuestionXp = 0;
+      initialScoreSnapshot = null;
+      sessionStartTime = Date.now();
+      currentSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+      const claimedInSessionCount = Object.values(cardTimerState).filter(s => s.claimedInSession).length;
+      sessionHints = claimedInSessionCount;
+
+      document.getElementById("remedial-banner").classList.remove("visible");
+      document.getElementById("result-panel").classList.remove("visible");
+      document.getElementById("btn-submit").textContent = "✅ Selesai & Hitung Skor Akhir";
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openProfileModal() {
+      const store = StorageManager.load();
+      const listEl = document.getElementById("modal-child-list");
+      listEl.innerHTML = Object.values(store.children).map(c => {
+        const xp = StorageManager.computeChildTotalXp(c);
+        const isActive = c.profile.id === store.active_child_id;
+        return `
+          <button type="button" class="child-option-btn ${isActive ? "active" : ""}" onclick="selectChildProfile('${c.profile.id}')">
+            <span>${c.profile.avatar || "🦊"} <strong>${c.profile.name}</strong> (${c.profile.grade || "SD"})</span>
+            <span>${xp} XP ${isActive ? "✔" : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("modal-family-code").value = store.family_code || "";
+      const st = FirebaseSyncManager.getStatus();
+      const noteEl = document.getElementById("modal-sync-note");
+      if (st === "permission_denied") {
+        noteEl.textContent = "⚠️ Cloud menolak akses. Buka Dashboard Keluarga di Daftar Isi untuk panduan mengaktifkan Rules /edu_gamifikasi.";
+      } else if (store.family_code) {
+        noteEl.textContent = `Terhubung ke kode keluarga: ${store.family_code}. Progres tersimpan lokal & disinkronkan otomatis.`;
+      } else {
+        noteEl.textContent = "Opsional: Isi Kode Keluarga yang sama dengan HP Orang Tua untuk pantauan jarak jauh.";
+      }
+
+      document.getElementById("profile-modal").classList.add("open");
+    }
+
+    window.selectChildProfile = function(childId) {
+      const store = StorageManager.load();
+      if (!store.children[childId]) return;
+      store.active_child_id = childId;
+      StorageManager.save(store);
+      syncIndexLinks();
+
+      Object.keys(cardTimerState).forEach(k => delete cardTimerState[k]);
+      Object.keys(sessionCompletedBabs).forEach(k => delete sessionCompletedBabs[k]);
+      sessionShields = 0;
+      sessionHints = 0;
+      renderMateriCards();
+      resetFullQuiz();
+      document.getElementById("profile-modal").classList.remove("open");
+      showToast(`👋 Profil aktif berganti ke ${store.children[childId].profile.name}!`);
+    };
+
+    function bindEvents() {
+      document.getElementById("quiz-form").addEventListener("submit", e => e.preventDefault());
+
+      const toggleMateri = () => {
+        const panel = document.getElementById("panel-materi");
+        panel.classList.toggle("open");
+        if (panel.classList.contains("open")) {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      };
+
+      document.getElementById("btn-toggle-materi").addEventListener("click", toggleMateri);
+      document.getElementById("btn-welcome-materi").addEventListener("click", () => {
+        const panel = document.getElementById("panel-materi");
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
       document.getElementById("btn-toggle-kisi").addEventListener("click", () => {
         document.getElementById("panel-kisi").classList.toggle("open");
       });
-      document.getElementById("btn-submit").addEventListener("click", checkAnswers);
-      document.getElementById("btn-reset").addEventListener("click", () => {
-        isSubmitted = false;
-        document.getElementById("result-panel").classList.remove("visible");
-        renderQuestions();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("btn-submit").addEventListener("click", () => checkAnswers());
+      document.getElementById("btn-reset").addEventListener("click", resetFullQuiz);
+      document.getElementById("btn-start-remedial").addEventListener("click", startRemedialMission);
+
+      document.getElementById("btn-toggle-show-all").addEventListener("click", () => {
+        showAllDuringRemedial = !showAllDuringRemedial;
+        document.getElementById("btn-toggle-show-all").textContent =
+          showAllDuringRemedial ? "🎯 Hanya Tampilkan Soal Salah" : "👁️ Tampilkan Semua Soal";
+
+        (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+          if (questionState[`pg-${q.no}`]?.isRight) {
+            document.getElementById(`card-pg-${q.no}`).classList.toggle("hidden-remedial", !showAllDuringRemedial);
+          }
+        });
+        getIsianList().forEach(q => {
+          if (questionState[`isian-${q.no}`]?.isRight) {
+            document.getElementById(`card-isian-${q.no}`).classList.toggle("hidden-remedial", !showAllDuringRemedial);
+          }
+        });
       });
+
+      document.getElementById("mode-btn-latihan").addEventListener("click", () => setQuizMode("latihan"));
+      document.getElementById("mode-btn-ujian").addEventListener("click", () => setQuizMode("ujian"));
+
+      document.getElementById("btn-mute").addEventListener("click", () => {
+        const store = StorageManager.load();
+        store.preferences.muted = !store.preferences.muted;
+        StorageManager.save(store);
+        updateHud();
+        if (!store.preferences.muted) SoundFX.ting();
+      });
+
+      document.getElementById("btn-open-profile").addEventListener("click", openProfileModal);
+      document.getElementById("btn-sync-status").addEventListener("click", openProfileModal);
+      document.getElementById("btn-close-modal").addEventListener("click", () => {
+        document.getElementById("profile-modal").classList.remove("open");
+      });
+
+      document.getElementById("btn-save-family-code").addEventListener("click", async () => {
+        const raw = document.getElementById("modal-family-code").value;
+        const clean = StorageManager.sanitizeFamilyCode(raw);
+        const store = StorageManager.load();
+        store.family_code = clean;
+        StorageManager.save(store);
+        syncIndexLinks();
+        updateHud();
+        if (clean) {
+          document.getElementById("modal-sync-note").textContent = "🔄 Menghubungkan ke Firebase Cloud...";
+          await FirebaseSyncManager.pullFamily(clean);
+          await FirebaseSyncManager.pushChildProgress(store.active_child_id);
+          renderMateriCards();
+          updateHud();
+          openProfileModal();
+        } else {
+          document.getElementById("modal-sync-note").textContent = "Mode penyimpanan lokal aktif.";
+        }
+      });
+    }
+
+    async function init() {
+      applyUrlParamsToStore();
+      const store = StorageManager.load();
+      quizMode = store.preferences.quiz_mode || "latihan";
+
+      FirebaseSyncManager.onStatus(st => updateSyncPill(st));
+      syncIndexLinks();
+
+      document.title = QUIZ_DATA.judul;
+      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
+      document.getElementById("quiz-meta").innerHTML = `
+        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
+        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
+        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
+      `;
+
+      document.getElementById("kisi-tbody").innerHTML = (QUIZ_DATA.kisi_kisi || []).map(k => `
+        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
+      `).join("");
+
+      materiCards = normalizeMateriCards();
+      renderMateriCards();
+
+      const counts = getClaimedCardsCountForCurrentQuiz();
+      if (counts.permanentCount < counts.total) {
+        document.getElementById("panel-materi").classList.add("open");
+      }
+
+      renderQuestions();
+      bindEvents();
+      updateHud();
+
+      if (store.family_code) {
+        await FirebaseSyncManager.flushQueue();
+        await FirebaseSyncManager.pullFamily(store.family_code);
+        syncIndexLinks();
+        renderMateriCards();
+        updateHud();
+      }
     }
 
     init();
