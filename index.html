@@ -671,17 +671,21 @@
   <div class="container">
     <!-- Top Multi-Child & Cloud Sync Bar -->
     <div class="family-sync-bar" id="family-sync-bar">
-      <div class="profile-pills">
+      <div class="profile-pills" id="parent-bar-left" style="display:none;">
         <div id="child-tabs-root" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
         <button type="button" class="btn-small-action" id="btn-manage-child" title="Tambah atau Ubah Profil Anak">➕ Profil Anak</button>
       </div>
 
+      <div id="child-bar-left" style="display:flex; align-items:center; gap:8px; font-size:0.86rem; color:var(--muted);"></div>
+
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn-small-action" id="btn-open-welcome-gate" title="Pilih ulang pengguna atau ganti Kode Keluarga">🔄 Ganti Profil</button>
-        <button type="button" class="sync-badge-btn" id="btn-open-sync-modal">📴 Lokal / Cloud</button>
-        <div class="role-toggle-group" role="group" aria-label="Pilih tampilan Anak atau Orang Tua">
-          <button type="button" class="role-btn active" id="btn-role-anak">🎒 Mode Anak</button>
-          <button type="button" class="role-btn" id="btn-role-ortu">👨‍👩‍👧‍👦 Pantauan Orang Tua</button>
+        <div id="parent-bar-right" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="sync-badge-btn" id="btn-open-sync-modal">📴 Lokal / Cloud</button>
+          <div class="role-toggle-group" role="group" aria-label="Pilih tampilan Anak atau Orang Tua">
+            <button type="button" class="role-btn active" id="btn-role-anak">🎒 Mode Anak</button>
+            <button type="button" class="role-btn" id="btn-role-ortu">👨‍👩‍👧‍👦 Pantauan Orang Tua</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1802,6 +1806,23 @@
     // =========================================================================
     function renderTopBar() {
       const store = StorageManager.load();
+      const isParent = store.role_view === "orang_tua";
+      const activeChild = StorageManager.getActiveChild(store);
+
+      const parentLeft = document.getElementById("parent-bar-left");
+      const parentRight = document.getElementById("parent-bar-right");
+      const childLeft = document.getElementById("child-bar-left");
+
+      parentLeft.style.display = isParent ? "flex" : "none";
+      parentRight.style.display = isParent ? "flex" : "none";
+      childLeft.style.display = isParent ? "none" : "flex";
+
+      if (!isParent) {
+        childLeft.innerHTML = activeChild
+          ? `<span>🎒 Profil aktif: <strong>${activeChild.profile.avatar || "🦊"} ${escapeHtml(activeChild.profile.name)}</strong> (${escapeHtml(activeChild.profile.grade || "SD")})</span>`
+          : `<span>🎒 Silakan pilih profil terlebih dahulu</span>`;
+      }
+
       const tabsRoot = document.getElementById("child-tabs-root");
       tabsRoot.innerHTML = sortChildrenForDisplay(store.children, store.family_code).map(c => {
         const isActive = c.profile.id === store.active_child_id;
@@ -1817,8 +1838,8 @@
         `;
       }).join("");
 
-      document.getElementById("btn-role-anak").classList.toggle("active", store.role_view !== "orang_tua");
-      document.getElementById("btn-role-ortu").classList.toggle("active", store.role_view === "orang_tua");
+      document.getElementById("btn-role-anak").classList.toggle("active", !isParent);
+      document.getElementById("btn-role-ortu").classList.toggle("active", isParent);
 
       const syncBtn = document.getElementById("btn-open-sync-modal");
       const st = FirebaseSyncManager.getStatus();
