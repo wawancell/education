@@ -1215,6 +1215,19 @@
         return (code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
       }
 
+      function sanitizeRtdbKey(key) {
+        return String(key || "").replace(/[\/.#$\[\]]/g, "_");
+      }
+
+      function sanitizeKeyedObject(obj) {
+        const out = {};
+        if (!obj || typeof obj !== "object") return out;
+        Object.entries(obj).forEach(([k, v]) => {
+          out[sanitizeRtdbKey(k)] = v;
+        });
+        return out;
+      }
+
       function ensureValidStore(raw) {
         const base = createDefaultStore();
         if (!raw || typeof raw !== "object") return base;
@@ -1228,17 +1241,18 @@
           base.children = {};
           Object.entries(raw.children).forEach(([cid, cval]) => {
             if (!cval || typeof cval !== "object") return;
-            const def = createDefaultChild(cid, cval.profile?.name || "Anak", cval.profile?.avatar || "🦊", cval.profile?.grade || "SD");
-            def.profile = { ...def.profile, ...(cval.profile || {}), id: cid };
+            const safeCid = sanitizeRtdbKey(cid);
+            const def = createDefaultChild(safeCid, cval.profile?.name || "Anak", cval.profile?.avatar || "🦊", cval.profile?.grade || "SD");
+            def.profile = { ...def.profile, ...(cval.profile || {}), id: safeCid };
             def.progress = {
               ...def.progress,
               ...(cval.progress || {}),
-              claimed_cards: { ...(cval.progress?.claimed_cards || {}) },
-              badges: { ...(cval.progress?.badges || {}) },
-              quiz_stats: { ...(cval.progress?.quiz_stats || {}) },
-              daily_log: { ...(cval.progress?.daily_log || {}) }
+              claimed_cards: sanitizeKeyedObject(cval.progress?.claimed_cards),
+              badges: sanitizeKeyedObject(cval.progress?.badges),
+              quiz_stats: sanitizeKeyedObject(cval.progress?.quiz_stats),
+              daily_log: sanitizeKeyedObject(cval.progress?.daily_log)
             };
-            def.session_logs = { ...(cval.session_logs || {}) };
+            def.session_logs = sanitizeKeyedObject(cval.session_logs);
             def.parent_controls = {
               ...def.parent_controls,
               ...(cval.parent_controls || {}),
@@ -1246,7 +1260,7 @@
                 ? cval.parent_controls.approvedClaimsHistory
                 : []
             };
-            base.children[cid] = def;
+            base.children[safeCid] = def;
           });
         }
         if (!base.children[raw.active_child_id]) {
@@ -1402,6 +1416,7 @@
         load,
         save,
         sanitizeFamilyCode,
+        sanitizeRtdbKey,
         createDefaultChild,
         getActiveChild,
         computeChildTotalXp,
@@ -1684,11 +1699,17 @@
     }
 
     function resolveQuizId() {
-      if (QUIZ_DATA.quiz_id) return QUIZ_DATA.quiz_id;
-      const path = (window.location.pathname || "").replace(/\\/g, "/");
-      const match = path.match(/(kelas-[^/]+\/[^/]+\.html)$/i);
-      if (match) return match[1];
-      return (QUIZ_DATA.judul || "kuis-latihan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      let rawId = "";
+      if (QUIZ_DATA.quiz_id) {
+        rawId = QUIZ_DATA.quiz_id;
+      } else {
+        const path = (window.location.pathname || "").replace(/\\/g, "/");
+        const match = path.match(/(kelas-[^/]+\/[^/]+\.html)$/i);
+        rawId = match
+          ? match[1]
+          : (QUIZ_DATA.judul || "kuis-latihan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      }
+      return StorageManager.sanitizeRtdbKey(rawId);
     }
 
     function detectJenjangTheme() {
