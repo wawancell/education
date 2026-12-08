@@ -1,0 +1,3934 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Interaktif</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --accent-soft: #fef3c7;
+      --purple-soft: #f3e8ff;
+      --purple-text: #6b21a8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 12px 14px 64px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* Sticky Gamification HUD */
+    .gamification-hud {
+      position: sticky;
+      top: 8px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hud-profile-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .child-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .child-pill:hover { background: #dbeafe; }
+    .sync-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .sync-pill.sync-ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .sync-pill.sync-warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple-soft);
+      color: var(--purple-text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+    .xp-mini-bar {
+      width: 64px;
+      height: 7px;
+      background: rgba(107, 33, 168, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .xp-mini-fill {
+      height: 100%;
+      background: #7e22ce;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .hud-stats-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .stat-chip.hearts { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .stat-chip.shields { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .stat-chip.hints { background: var(--accent-soft); border-color: #fcd34d; color: #92400e; }
+    .stat-chip.combo {
+      background: linear-gradient(135deg, #fef3c7, #ffedd5);
+      border-color: #fb923c;
+      color: #c2410c;
+      display: none;
+    }
+    .stat-chip.combo.active {
+      display: inline-flex;
+      animation: popScale 0.32s ease;
+    }
+    .hud-btn-icon {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .hud-btn-icon:hover { background: #f1f5f9; }
+
+    .hud-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 160px;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 2px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 999px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .hud-toast {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .hud-toast.warn {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .hud-toast.visible { display: block; }
+
+    /* Header & Welcome Banner */
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-card h1 { margin: 0 0 8px; font-size: 1.45rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .adventure-welcome {
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .welcome-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+    .welcome-text span {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    button, .btn-link {
+      cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-amber { background: var(--accent); color: #fff; }
+    .btn-amber:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-sm { padding: 6px 12px; font-size: 0.83rem; }
+    .btn-lg { padding: 13px 24px; font-size: 1.02rem; }
+
+    /* Collapsible Panels & Interactive Materi Cards */
+    .collapsible-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .collapsible-panel.open { display: block; }
+    .collapsible-panel h2 { margin-top: 0; font-size: 1.22rem; color: var(--primary-dark); }
+
+    .materi-intro-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+    .bab-mission-group {
+      margin-bottom: 20px;
+    }
+    .bab-mission-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .bab-mission-header h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--text);
+    }
+    .shield-reward-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .shield-reward-tag.done {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: #86efac;
+    }
+
+    .materi-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .materi-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .materi-card.claimed {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .materi-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .misi-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .materi-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+    .materi-card-body {
+      font-size: 0.91rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+    .btn-claim-materi {
+      width: 100%;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.85rem;
+      padding: 9px 12px;
+    }
+    .btn-claim-materi.waiting {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .btn-claim-materi.ready {
+      background: #16a34a;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+    }
+    .btn-claim-materi.claimed-btn {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    /* Remedial Banner */
+    .remedial-banner {
+      display: none;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .remedial-banner.visible { display: flex; }
+
+    /* Questions */
+    .section-title {
+      font-size: 1.18rem;
+      margin: 26px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
+    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
+    .question-card.hidden-remedial { display: none; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .q-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-badge {
+      font-size: 0.76rem;
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn-hint {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-weight: 700;
+    }
+    .btn-hint:hover:not(:disabled) { background: #fde68a; }
+
+    .q-text { font-weight: 500; margin-bottom: 14px; }
+
+    .hint-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      font-size: 0.89rem;
+      color: #78350f;
+    }
+    .hint-box.visible { display: block; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.2s;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label.opt-eliminated {
+      opacity: 0.42;
+      text-decoration: line-through;
+      background: #f1f5f9;
+      pointer-events: none;
+    }
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+    .option-label.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .q-action-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-action-row.hidden-mode { display: none; }
+    .inline-nudge {
+      font-size: 0.83rem;
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      font-size: 0.92rem;
+    }
+    .explanation-box.visible { display: block; }
+    .status-tag {
+      display: inline-block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .status-tag.ok { color: var(--success-border); }
+    .status-tag.no { color: var(--error-border); }
+
+    .essay-self-score {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-essay-score {
+      padding: 5px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .btn-essay-score.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .action-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Result Panel, Badges & Companion */
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 28px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
+    }
+    .result-panel.visible { display: block; }
+    .score-hero {
+      text-align: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #bfdbfe;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .score-compare-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .xp-earned-summary {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--purple-text);
+      font-weight: 700;
+    }
+
+    .remedial-cta-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .remedial-cta-box.visible { display: flex; }
+
+    .badges-section {
+      margin-bottom: 22px;
+    }
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .badge-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      opacity: 0.58;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      background: #fefce8;
+      border-color: #facc15;
+      box-shadow: 0 2px 6px rgba(234, 179, 8, 0.12);
+    }
+    .badge-icon { font-size: 1.65rem; line-height: 1; }
+    .badge-info strong { display: block; font-size: 0.88rem; }
+    .badge-info span { font-size: 0.77rem; color: var(--muted); }
+
+    .companion-mini-card {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      font-size: 0.89rem;
+      color: #14532d;
+    }
+
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+
+    /* Profile & Sync Quick Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+    }
+    .modal-card h3 { margin: 0 0 8px; }
+    .child-list-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .child-option-btn {
+      justify-content: space-between;
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .child-option-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.88); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sticky Gamification Status Bar -->
+    <div class="gamification-hud" id="gamification-hud">
+      <div class="hud-top">
+        <div class="hud-profile-group">
+          <button type="button" class="child-pill" id="btn-open-profile" title="Ganti Profil Anak / Kode Keluarga">
+            <span id="hud-child-avatar">🦊</span>
+            <span id="hud-child-name">Petualang</span>
+          </button>
+          <div class="level-pill" id="hud-level-pill">
+            <span id="hud-level-title">🌱 Lv.1 Penjelajah Pemula</span>
+            <span class="xp-mini-bar"><span class="xp-mini-fill" id="hud-xp-fill" style="width:0%"></span></span>
+            <span id="hud-xp-text">0 XP</span>
+          </div>
+          <button type="button" class="sync-pill" id="btn-sync-status" title="Status Sinkronisasi Cloud Keluarga">
+            📴 Lokal
+          </button>
+        </div>
+
+        <div class="hud-stats-group">
+          <div class="stat-chip hearts" id="hud-hearts" title="Nyawa Ketelitian (Tanpa Game Over!)">❤️❤️❤️</div>
+          <div class="stat-chip shields" id="hud-shields" title="Tameng Pelindung Nyawa dari menuntaskan Bab">🛡️ 0</div>
+          <div class="stat-chip hints" id="hud-hints" title="Kartu Petunjuk dari membaca Rangkuman">💡 0</div>
+          <div class="stat-chip combo" id="hud-combo">🔥 0x Combo!</div>
+          <button type="button" class="hud-btn-icon" id="btn-mute" title="Suara Efek">🔊</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="progress-track" aria-label="Progres pengerjaan soal">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+        </div>
+        <div class="progress-label" id="hud-progress-label">0 / 0 Soal</div>
+        <div class="mode-switch" role="group" aria-label="Pilih mode pengerjaan">
+          <button type="button" class="mode-btn active" id="mode-btn-latihan" data-mode="latihan">🎯 Latihan</button>
+          <button type="button" class="mode-btn" id="mode-btn-ujian" data-mode="ujian">📝 Ujian Akhir</button>
+        </div>
+      </div>
+
+      <div class="hud-toast" id="hud-toast"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header-card">
+      <h1 id="quiz-title">Latihan Soal Ujian</h1>
+      <div class="meta-grid" id="quiz-meta"></div>
+      <div class="toolbar">
+        <a href="../index.html" class="btn-outline btn-link" data-index-link="true" id="btn-back-index">← Daftar Isi &amp; Profil</a>
+        <button type="button" class="btn-amber" id="btn-toggle-materi">🎒 Fase 1: Bekal Rangkuman</button>
+        <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
+      </div>
+    </div>
+
+    <!-- Banner Sambutan Petualangan -->
+    <div class="adventure-welcome" id="adventure-welcome">
+      <div class="welcome-text">
+        <strong id="welcome-headline">🗺️ Siap Memulai Misi Belajar!</strong>
+        <span id="welcome-subtext">Kumpulkan Kartu Petunjuk dari Rangkuman Materi sebelum memulai Misi Soal!</span>
+      </div>
+      <button type="button" class="btn-primary btn-sm" id="btn-welcome-materi">📖 Kumpulkan Bekal (<span id="welcome-cards-stat">0/0</span>)</button>
+    </div>
+
+    <!-- Panel Ringkasan Materi (Fase 1: Gate Bekal Interaktif) -->
+    <div class="collapsible-panel" id="panel-materi">
+      <h2 id="materi-panel-title">🎒 Fase 1: Bekal Petualangan (Rangkuman Materi)</h2>
+      <div class="materi-intro-bar">
+        <div>Baca setiap kartu minimal <strong>10 detik</strong> untuk mengklaim <strong>+50 XP &amp; +1 💡 Petunjuk</strong>. Tuntaskan 1 bab penuh untuk <strong>+1 🛡️ Tameng Nyawa</strong>!</div>
+        <strong id="materi-claimed-counter">0 / 0 Bekal Terklaim</strong>
+      </div>
+      <div id="materi-content"></div>
+    </div>
+
+    <!-- Panel Kisi-Kisi -->
+    <div class="collapsible-panel" id="panel-kisi">
+      <h2>Pemetaan Kisi-Kisi Ujian</h2>
+      <table>
+        <thead>
+          <tr><th>No</th><th>Indikator Kisi-Kisi</th><th>Bab Rujukan</th></tr>
+        </thead>
+        <tbody id="kisi-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Banner Misi Perbaikan (Second Chance) -->
+    <div class="remedial-banner" id="remedial-banner">
+      <div>
+        <strong>🛠️ Misi Perbaikan Aktif!</strong>
+        <div style="font-size:0.87rem; color:#78350f;">Perbaiki nomor soal yang masih keliru di bawah ini untuk menebus poin dan membuka lencana <strong>💪 Pantang Menyerah</strong>.</div>
+      </div>
+      <button type="button" class="btn-outline btn-sm" id="btn-toggle-show-all">👁️ Tampilkan Semua Soal</button>
+    </div>
+
+    <!-- Form Soal -->
+    <form id="quiz-form">
+      <div id="section-pg"></div>
+      <div id="section-isian"></div>
+      <div id="section-uraian"></div>
+
+      <div class="action-footer">
+        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Selesai &amp; Hitung Skor Akhir</button>
+        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Mulai Ulang Misi</button>
+        <a href="../index.html" class="btn-outline btn-link btn-lg" data-index-link="true" id="btn-back-index-bottom">🏠 Daftar Isi</a>
+      </div>
+    </form>
+
+    <!-- Panel Hasil & Skor -->
+    <div class="result-panel" id="result-panel">
+      <div class="score-hero">
+        <div id="score-label-top" style="font-weight:700; color:var(--muted);">Skor Akhir Misi</div>
+        <div class="score-number" id="final-score">0</div>
+        <div id="score-compare-wrap"></div>
+        <div id="score-predicate" style="font-weight:600; margin-top:6px;"></div>
+        <div class="xp-earned-summary" id="xp-earned-summary"></div>
+      </div>
+
+      <!-- Tombol Misi Perbaikan -->
+      <div class="remedial-cta-box" id="remedial-cta-box">
+        <div>
+          <strong id="remedial-cta-title">🛠️ Kesempatan Kedua Tersedia!</strong>
+          <div id="remedial-cta-desc" style="font-size:0.87rem; color:#78350f;">Baca pembahasan soal yang keliru, lalu coba tebus kembali!</div>
+        </div>
+        <button type="button" class="btn-amber" id="btn-start-remedial">🛠️ Ulangi Soal yang Salah Saja</button>
+      </div>
+
+      <!-- Lencana Pencapaian -->
+      <div class="badges-section">
+        <h3 style="margin:0 0 4px;">🏅 Koleksi Lencana Pencapaian</h3>
+        <div class="badges-grid" id="result-badges-grid"></div>
+      </div>
+
+      <!-- Progres Offline Companion (Hadiah Rumah) -->
+      <div class="companion-mini-card" id="companion-mini-card"></div>
+
+      <div class="score-breakdown" id="score-breakdown"></div>
+
+      <h3>Rekap Penguasaan per Indikator Kisi-Kisi</h3>
+      <table>
+        <thead>
+          <tr><th>Indikator</th><th>Benar / Total (Objektif)</th><th>Penguasaan</th></tr>
+        </thead>
+        <tbody id="rekap-kisi-tbody"></tbody>
+      </table>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:14px;">
+        💡 Gulir ke atas untuk mempelajari pembahasan lengkap di bawah setiap nomor soal.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal Profil Anak & Kode Keluarga -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-card">
+      <h3>👨‍👩‍👧‍👦 Profil Belajar &amp; Sinkronisasi Keluarga</h3>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">
+        Pilih profil anak agar XP dan lencana tersimpan di akun yang tepat. Pengaturan lengkap tersedia di halaman Daftar Isi.
+      </p>
+      <div class="child-list-modal" id="modal-child-list"></div>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <label style="font-size:0.83rem; font-weight:700; display:block; margin-bottom:4px;">Kode Pantau Keluarga (Firebase Cloud):</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="modal-family-code" placeholder="Contoh: CERIA-1234" style="text-transform:uppercase;" />
+          <button type="button" class="btn-primary btn-sm" id="btn-save-family-code">Simpan</button>
+        </div>
+        <div id="modal-sync-note" style="font-size:0.78rem; color:var(--muted); margin-top:6px;"></div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <a href="../index.html" class="btn-outline btn-link btn-sm" data-index-link="true">⚙️ Buka Dashboard Keluarga</a>
+        <button type="button" class="btn-primary btn-sm" id="btn-close-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // === MULAI QUIZ_DATA ===
+    const QUIZ_DATA = {
+      "quiz_id": "kelas-8/latihan-pai-kelas8-sem1.html",
+      "index_url": "../index.html",
+      "judul": "Latihan Soal PAI & Budi Pekerti Kelas 8 Semester 1",
+      "jenjang": "SMP Kelas VIII (Kurikulum Merdeka)",
+      "mapel": "Pendidikan Agama Islam dan Budi Pekerti — Semester 1",
+      "rujukan": "Pendidikan Agama Islam dan Budi Pekerti untuk SMP Kelas VIII Jilid 2 (Kurikulum Merdeka), Nasikin, Syaekudin, Mushonef, & Parjono — Penerbit Erlangga",
+      "gamifikasi": {
+        "tema_jenjang": "SMP",
+        "misi_bab": {
+          "Bab 1": "🌿 Misi Pelestarian Alam & Tajwid",
+          "Bab 2": "📜 Misi Iman kepada Kitab Allah",
+          "Bab 3": "⚖️ Misi Pribadi Amanah & Jujur",
+          "Bab 4": "🕌 Misi Fikih Shalat Sunah & Jenazah",
+          "Bab 5": "🏛️ Misi Kejayaan Abbasiyah"
+        },
+        "pesan_motivasi": {
+          "sambutan": "Selamat datang, Pelajar Kelas 8! Kumpulkan 10 Kartu Rangkuman dari Bab 1 sampai Bab 5 untuk membuka Petunjuk 50:50 dan Tameng Nyawa!",
+          "benar": [
+            "Masyaallah, tepat sekali! Pemahaman ayat, akhlak, fikih, dan sejarahmu sangat baik!",
+            "Mantap! Analisis tajwid dan materi PAI-mu akurat!",
+            "Luar biasa! Lanjutkan fokusmu ke soal berikutnya!"
+          ],
+          "combo": "🔥 Konsistensi yang hebat! Jawaban benarmu beruntun!",
+          "salah_ramah": [
+            "Belum tepat, tidak apa-apa! Baca pembahasannya agar kaidah tajwid, dalil, dan fikihnya makin kuat.",
+            "Terus semangat! Dari kekeliruan ini pemahamanmu akan semakin matang."
+          ],
+          "selesai": "Alhamdulillah, misi PAI Kelas 8 selesai! Cek capaian tiap indikator dan tuntaskan Misi Perbaikan jika masih ada yang keliru!"
+        }
+      },
+      "kisi_kisi": [
+        {
+          "no": 1,
+          "indikator": "Menentukan pesan Q.S. Ar-Rum/30:41 dan Q.S. Ibrahim/14:32 tentang kerusakan lingkungan",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan"
+        },
+        {
+          "no": 2,
+          "indikator": "Menentukan hukum bacaan lam jalalah berdasarkan harakat sebelumnya",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan (Tajwid)"
+        },
+        {
+          "no": 3,
+          "indikator": "Menganalisis sikap syukur dan tanggung jawab terhadap nikmat Allah dalam Q.S. Az-Zukhruf/43:13",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan"
+        },
+        {
+          "no": 4,
+          "indikator": "Menentukan hukum bacaan ra tafkhim pada ayat Al-Qur'an",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan (Tajwid)"
+        },
+        {
+          "no": 5,
+          "indikator": "Menganalisis kandungan Q.S. Ar-Rum/30:41 & Q.S. Ibrahim/14:32 serta memberi contoh pelestarian lingkungan",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan"
+        },
+        {
+          "no": 6,
+          "indikator": "Merancang program penerapan nilai agama tentang pelestarian alam di kehidupan sekolah",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan"
+        },
+        {
+          "no": 7,
+          "indikator": "Menentukan contoh perilaku beriman kepada Al-Qur'an",
+          "bab": "Bab 2: Mendalami Iman Kepada Kitab-Kitab Allah Swt."
+        },
+        {
+          "no": 8,
+          "indikator": "Menyebutkan kitab-kitab Allah, nabi penerimanya, dan kitab suci umat Islam",
+          "bab": "Bab 2: Mendalami Iman Kepada Kitab-Kitab Allah Swt."
+        },
+        {
+          "no": 9,
+          "indikator": "Menjelaskan istilah suhuf",
+          "bab": "Bab 2: Mendalami Iman Kepada Kitab-Kitab Allah Swt."
+        },
+        {
+          "no": 10,
+          "indikator": "Menjelaskan pengertian iman kepada kitab Allah beserta nama kitab dan rasul penerimanya",
+          "bab": "Bab 2: Mendalami Iman Kepada Kitab-Kitab Allah Swt."
+        },
+        {
+          "no": 11,
+          "indikator": "Menganalisis perilaku amanah dalam kehidupan sehari-hari",
+          "bab": "Bab 3: Menjadi Pribadi yang Amanah dan Jujur"
+        },
+        {
+          "no": 12,
+          "indikator": "Menjelaskan pengertian, contoh, dan hikmah perilaku jujur",
+          "bab": "Bab 3: Menjadi Pribadi yang Amanah dan Jujur"
+        },
+        {
+          "no": 13,
+          "indikator": "Mengidentifikasi tanggung jawab amanah seorang bendahara kelas",
+          "bab": "Bab 3: Menjadi Pribadi yang Amanah dan Jujur"
+        },
+        {
+          "no": 14,
+          "indikator": "Mengidentifikasi dan menjelaskan pengertian, hukum, jenis, dan tata cara shalat gerhana",
+          "bab": "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah"
+        },
+        {
+          "no": 15,
+          "indikator": "Mengidentifikasi dan menjelaskan pengertian, hukum, jenis, dan tata cara shalat Istisqa",
+          "bab": "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah"
+        },
+        {
+          "no": 16,
+          "indikator": "Mengidentifikasi dan menjelaskan pengertian, hukum, dan tata cara shalat Jenazah",
+          "bab": "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah"
+        },
+        {
+          "no": 17,
+          "indikator": "Menjelaskan fungsi Bait al-Hikmah pada masa Daulah Bani Abbasiyah",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah"
+        },
+        {
+          "no": 18,
+          "indikator": "Menentukan sikap meneladani kemajuan peradaban Islam pada masa Bani Abbasiyah",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah"
+        },
+        {
+          "no": 19,
+          "indikator": "Menyebutkan pendiri dan khalifah terkenal pada masa Daulah Abbasiyah",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah"
+        },
+        {
+          "no": 20,
+          "indikator": "Mengidentifikasi kegiatan ilmu pengetahuan masa Abbasiyah dan menyimpulkan hikmahnya",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah"
+        },
+        {
+          "no": 21,
+          "indikator": "Menjelaskan sejarah berdiri, pendiri, dan periodesasi Daulah Abbasiyah",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah"
+        },
+        {
+          "no": 22,
+          "indikator": "Menganalisis faktor kemajuan, peran Bait al-Hikmah, dan keteladanan ilmuwan Abbasiyah",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah"
+        }
+      ],
+      "sub_materi_kartu": [
+        {
+          "id": "bab1-k1",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan",
+          "nama_misi": "🌿 Misi Pelestarian Alam & Tajwid",
+          "judul_kartu": "Pesan Q.S. Ar-Rum/30:41, Ibrahim/14:32, & Az-Zukhruf/43:13",
+          "isi": "<strong>Q.S. Ar-Rum/30:41</strong> menegaskan bahwa kerusakan (<em>al-fasad</em>) di darat dan di laut terjadi akibat perbuatan tangan manusia sendiri agar mereka merasakan sebagian akibat perbuatannya dan kembali ke jalan benar. <strong>Q.S. Ibrahim/14:32</strong> mengingatkan nikmat Allah berupa langit, bumi, air hujan, buah-buahan, bahtera, dan sungai yang ditundukkan untuk kesejahteraan manusia. <strong>Q.S. Az-Zukhruf/43:13</strong> mengajarkan adab mensyukuri nikmat kendaraan atau alat transportasi dengan berdoa dan merawat alam sebagai amanah.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab1-k2",
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan",
+          "nama_misi": "🌿 Misi Pelestarian Alam & Tajwid",
+          "judul_kartu": "Tajwid: Hukum Bacaan Lam Jalalah & Ra",
+          "isi": "<strong>Lam Jalalah</strong> (huruf <em>lam</em> pada lafaz <em>Allah</em>) dibaca <strong>tafkhim</strong> (tebal) apabila didahului huruf berharakat <strong>fathah</strong> atau <strong>dammah</strong>, dan dibaca <strong>tarqiq</strong> (tipis) jika didahului harakat <strong>kasrah</strong>. Sementara itu, huruf <strong>Ra (ر)</strong> dibaca <strong>tafkhim</strong> (tebal) bila berharakat fathah/fathatain, dammah/dammatain, sukun didahului fathah atau dammah, maupun sukun karena waqaf setelah huruf berharakat fathah/dammah atau mad alif/wau. Menguasai kedua hukum ini menjaga ketepatan membaca Al-Qur'an.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab2-k1",
+          "bab": "Bab 2: Mendalami Iman Kepada Kitab-Kitab Allah Swt.",
+          "nama_misi": "📜 Misi Iman kepada Kitab Allah",
+          "judul_kartu": "Iman kepada Kitab Allah, Rasul Penerima, & Suhuf",
+          "isi": "Iman kepada kitab-kitab Allah Swt. adalah rukun iman ke-3, yakni meyakini sepenuh hati bahwa Allah menurunkan wahyu tertulis sebagai pedoman hidup manusia. Empat kitab suci utama beserta rasul penerimanya adalah <strong>Taurat</strong> (Nabi Musa a.s.), <strong>Zabur</strong> (Nabi Daud a.s.), <strong>Injil</strong> (Nabi Isa a.s.), dan <strong>Al-Qur'an</strong> (Nabi Muhammad saw. sebagai penyempurna). Selain kitab yang dibukukan, Allah juga menurunkan <strong>suhuf</strong>, yaitu lembaran-lembaran wahyu terpisah seperti kepada Nabi Ibrahim a.s. dan Nabi Musa a.s.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab3-k1",
+          "bab": "Bab 3: Menjadi Pribadi yang Amanah dan Jujur",
+          "nama_misi": "⚖️ Misi Pribadi Amanah & Jujur",
+          "judul_kartu": "Makna, Bentuk, & Hikmah Amanah",
+          "isi": "<strong>Amanah</strong> berarti dapat dipercaya dalam memelihara titipan, tugas, maupun tanggung jawab yang dibebankan kepada seseorang. Amanah terbagi menjadi amanah kepada Allah (menjalankan ibadah), amanah kepada sesama (menjaga rahasia dan keuangan kelas seperti tugas bendahara yang mencatat pemasukan-pengeluaran secara transparan), serta amanah kepada diri sendiri (menjaga kesehatan dan ilmu). Sikap amanah melahirkan kepercayaan orang lain, ketenangan batin, dan kemuliaan derajat di sisi Allah Swt.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab3-k2",
+          "bab": "Bab 3: Menjadi Pribadi yang Amanah dan Jujur",
+          "nama_misi": "⚖️ Misi Pribadi Amanah & Jujur",
+          "judul_kartu": "Pengertian, Contoh, & Hikmah Jujur",
+          "isi": "<strong>Jujur</strong> (<em>siddiq</em>) adalah kesesuaian antara niat di hati, perkataan lisan, dan perbuatan nyata tanpa menyembunyikan kebenaran. Contoh perilaku jujur meliputi tidak menyontek saat ujian, mengembalikan uang kembalian yang berlebih, dan mengakui kesalahan dengan lapang dada. Hikmah bersikap jujur ialah hati merasa damai, disenangi teman dan guru, terhindar dari sifat munafik, serta diantarkan menuju kebaikan dan surga Allah Swt.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab4-k1",
+          "bab": "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah",
+          "nama_misi": "🕌 Misi Fikih Shalat Sunah & Jenazah",
+          "judul_kartu": "Shalat Gerhana (Kusuf & Khusuf)",
+          "isi": "<strong>Shalat gerhana</strong> adalah shalat sunah muakkad dua rakaat saat terjadi gerhana matahari (<em>shalat kusuf</em>) atau gerhana bulan (<em>shalat khusuf</em>). Keunikannya terletak pada setiap rakaat memiliki <strong>dua kali membaca Al-Fatihah, dua kali rukuk, dan dua kali sujud</strong> (total 4 kali berdiri membaca dan 4 kali rukuk dalam dua rakaat). Setelah shalat berjamaah selesai, khatib menyampaikan dua khutbah yang mengajak jamaah bertobat, berzikir, dan bersedekah.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab4-k2",
+          "bab": "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah",
+          "nama_misi": "🕌 Misi Fikih Shalat Sunah & Jenazah",
+          "judul_kartu": "Shalat Istisqa (Memohon Hujan)",
+          "isi": "<strong>Shalat Istisqa</strong> adalah shalat sunah muakkad dua rakaat yang dilakukan secara berjamaah di tanah lapang untuk memohon turunnya hujan saat kemarau panjang. Sebelum melaksanakannya, umat Islam dianjurkan berpuasa, bertobat, bersedekah, dan mengenakan pakaian sederhana dengan penuh kerendahan hati. Setelah shalat dua rakaat seperti shalat Id (takbir 7 kali di rakaat pertama dan 5 kali di rakaat kedua), imam/khatib menyampaikan dua khutbah yang berisi istigfar dan membalikkan posisi selendang/sorban sebagai simbol harapan perubahan kondisi.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab4-k3",
+          "bab": "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah",
+          "nama_misi": "🕌 Misi Fikih Shalat Sunah & Jenazah",
+          "judul_kartu": "Shalat Jenazah (Fardu Kifayah)",
+          "isi": "<strong>Shalat Jenazah</strong> adalah shalat yang dilaksanakan untuk mendoakan seorang muslim yang telah wafat dengan hukum <strong>fardu kifayah</strong>. Shalat ini dilakukan berdiri dengan <strong>empat kali takbir tanpa rukuk dan tanpa sujud</strong>: takbir ke-1 membaca Al-Fatihah, takbir ke-2 membaca shalawat Nabi, takbir ke-3 membaca doa bagi jenazah, dan takbir ke-4 membaca doa penutup sebelum salam. Posisi imam berdiri sejajar kepala untuk jenazah laki-laki dan sejajar bagian tengah/perut untuk jenazah perempuan.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab5-k1",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah",
+          "nama_misi": "🏛️ Misi Kejayaan Abbasiyah",
+          "judul_kartu": "Berdirinya Daulah Abbasiyah & Periodesasinya",
+          "isi": "<strong>Daulah Bani Abbasiyah</strong> berdiri pada tahun <strong>750 M</strong> (132 H) setelah menumbangkan Daulah Umayyah, dipimpin oleh pendiri sekaligus khalifah pertamanya, <strong>Abu al-Abbas as-Saffah</strong> (keturunan Abbas bin Abdul Muthalib). Pusat pemerintahannya dipindahkan dari Damaskus ke <strong>Baghdad</strong> (dibangun Khalifah Abu Ja'far al-Mansur), dan puncak kejayaan keemasannya terjadi pada masa Khalifah <strong>Harun al-Rasyid</strong> dan <strong>al-Makmun</strong>. Sejarawan membagi perjalanan Daulah Abbasiyah (750–1258 M) ke dalam <strong>empat/lima periode</strong> kekuasaan hingga runtuh akibat serangan bangsa Mongol pimpinan Hulagu Khan pada 1258 M.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "bab5-k2",
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah",
+          "nama_misi": "🏛️ Misi Kejayaan Abbasiyah",
+          "judul_kartu": "Bait al-Hikmah & Kemajuan Ilmu Pengetahuan",
+          "isi": "Pada masa Khalifah al-Makmun didirikan <strong>Bait al-Hikmah</strong> (tahun 830 M) di Baghdad yang berfungsi sebagai perpustakaan agung, pusat penerjemahan karya ilmuwan Yunani/Persia/India ke bahasa Arab, serta akademi riset ilmu pengetahuan. Faktor kemajuan Abbasiyah meliputi dukungan penuh khalifah terhadap ulama dan ilmuwan, stabilitas politik, serta keterbukaan terhadap ilmu pengetahuan. Lahir ilmuwan besar seperti <strong>al-Khawarizmi</strong> (matematika), <strong>Ibnu Sina</strong> (kedokteran), <strong>Jabir bin Hayyan</strong> (kimia), serta Imam mazhab dan perawi hadis yang patut kita teladani semangat membacanya.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        }
+      ],
+      "materi": [
+        {
+          "bab": "Bab 1: Pelestarian Alam dan Lingkungan",
+          "poin": [
+            "Q.S. Ar-Rum/30:41 menegaskan kerusakan alam disebabkan ulah tangan manusia; Q.S. Ibrahim/14:32 & Az-Zukhruf/43:13 mengajarkan syukur serta tanggung jawab merawat alam.",
+            "Hukum bacaan Lam Jalalah terbagi atas tafkhim (setelah fathah/dammah) dan tarqiq (setelah kasrah); hukum Ra tafkhim dibaca tebal sesuai harakatnya."
+          ]
+        },
+        {
+          "bab": "Bab 2: Mendalami Iman Kepada Kitab-Kitab Allah Swt.",
+          "poin": [
+            "Empat kitab Allah: Taurat (Musa a.s.), Zabur (Daud a.s.), Injil (Isa a.s.), dan Al-Qur'an (Muhammad saw.) sebagai kitab penyempurna.",
+            "Suhuf adalah lembaran-lembaran wahyu Allah Swt. yang belum dibukukan menjadi kitab."
+          ]
+        },
+        {
+          "bab": "Bab 3: Menjadi Pribadi yang Amanah dan Jujur",
+          "poin": [
+            "Amanah artinya dapat dipercaya dalam menjalankan titipan atau tugas (termasuk amanah bendahara kelas mengelola kas secara transparan).",
+            "Jujur artinya selaras antara hati, ucapan, dan perbuatan yang mendatangkan ketenangan dan kepercayaan sesama."
+          ]
+        },
+        {
+          "bab": "Bab 4: Shalat Gerhana, Shalat Istisqa, dan Shalat Jenazah",
+          "poin": [
+            "Shalat gerhana (kusuf/khusuf) dikerjakan 2 rakaat dengan 2 kali rukuk per rakaat; shalat Istisqa dikerjakan 2 rakaat di lapangan untuk memohon hujan.",
+            "Shalat jenazah hukumnya fardu kifayah, dikerjakan dengan 4 kali takbir tanpa rukuk dan sujud."
+          ]
+        },
+        {
+          "bab": "Bab 5: Peradaban Islam pada Masa Abbasiyah",
+          "poin": [
+            "Daulah Abbasiyah berdiri 750 M oleh Abu al-Abbas as-Saffah dan mencapai kejayaan pada masa Harun al-Rasyid serta al-Makmun dengan pusat ilmu Bait al-Hikmah."
+          ]
+        }
+      ],
+      "pilihan_ganda": [
+        {
+          "no": 1,
+          "indikator": 1,
+          "pertanyaan": "Bacalah narasi pemahaman ayat berikut!<br><em>'Dalam beberapa tahun terakhir, banjir bandang dan pencemaran sungai kerap melanda permukiman akibat penebangan hutan secara liar serta pembuangan limbah rumah tangga ke aliran sungai.'</em><br><br>Kondisi tersebut sesuai dengan pesan utama <strong>Q.S. Ar-Rum/30:41</strong>, yaitu ....",
+          "opsi": {
+            "A": "kerusakan di darat dan di laut semata-mata terjadi tanpa keterlibatan manusia",
+            "B": "kerusakan di darat dan di laut disebabkan oleh perbuatan tangan manusia sendiri agar mereka kembali ke jalan yang benar",
+            "C": "manusia berhak mengeksploitasi hutan dan sungai sepuasnya tanpa batas",
+            "D": "bencana alam tidak memiliki hubungan dengan sikap menjaga kelestarian lingkungan"
+          },
+          "jawaban": "B",
+          "hint": "Ingat frasa 'zhaharal fasadu fil barri wal bahri bima kasabat aidinnas' pada Q.S. Ar-Rum/30:41.",
+          "pembahasan": "Q.S. Ar-Rum/30:41 menjelaskan bahwa telah tampak kerusakan di darat dan di laut disebabkan oleh perbuatan tangan manusia sendiri, supaya Allah merasakan kepada mereka sebagian akibat perbuatan mereka agar mereka kembali (ke jalan yang benar)."
+        },
+        {
+          "no": 2,
+          "indikator": 1,
+          "pertanyaan": "Perhatikan pemahaman ayat <strong>Q.S. Ibrahim/14:32</strong> berikut!<br><em>'Allah Swt. menurunkan air hujan dari langit lalu menumbuhkan berbagai buah-buahan serta menundukkan bahtera dan sungai-sungai untuk kebutuhan hidup manusia.'</em><br><br>Pesan utama yang dapat diambil terkait pelestarian lingkungan dari kandungan ayat tersebut adalah ....",
+          "opsi": {
+            "A": "memanfaatkan air sungai dan hasil bumi secara boros karena jumlahnya tidak terbatas",
+            "B": "mensyukuri nikmat alam dengan menjaga kebersihan sungai dan melestarikan tanaman",
+            "C": "menutup seluruh aliran sungai agar tidak digunakan untuk transportasi masyarakat",
+            "D": "membiarkan pencemaran lingkungan terjadi karena alam akan pulih sendiri"
+          },
+          "jawaban": "B",
+          "hint": "Jika Allah menundukkan sungai, air hujan, dan tumbuh-tumbuhan sebagai rezeki bagi manusia, sikap apa yang wajib kita lakukan?",
+          "pembahasan": "Q.S. Ibrahim/14:32 menunjukkan besarnya karunia Allah berupa air hujan, buah-buahan, dan sungai sehingga manusia wajib bersyukur dengan cara menjaga dan tidak mencemarinya."
+        },
+        {
+          "no": 3,
+          "indikator": 2,
+          "pertanyaan": "Perhatikan kutipan lafaz Al-Qur'an berikut!<br><br>١. ذٰلِكَ <strong>بِاللّٰهِ</strong><br>٢. <strong>شَهِدَ اللّٰهُ</strong><br>٣. <strong>رَسُوْلُ اللّٰهِ</strong><br>٤. <strong>فِيْ دِيْنِ اللّٰهِ</strong><br><br>Pasangan kutipan bacaan yang memiliki hukum bacaan <strong>Lam Jalalah Tafkhim</strong> (dibaca tebal) ditunjukkan oleh nomor ....",
+          "opsi": {
+            "A": "(1) dan (2)",
+            "B": "(1) dan (4)",
+            "C": "(2) dan (3)",
+            "D": "(3) dan (4)"
+          },
+          "jawaban": "C",
+          "hint": "Lam Jalalah dibaca tafkhim (tebal) apabila huruf tepat sebelum lafaz Allah berharakat fathah atau dammah.",
+          "pembahasan": "Pada nomor (2) شَهِدَ اللّٰهُ huruf dal berharakat fathah dan pada nomor (3) رَسُوْلُ اللّٰهِ huruf lam berharakat dammah, sehingga keduanya dibaca tafkhim (tebal). Sedangkan (1) dan (4) didahului harakat kasrah sehingga dibaca tarqiq (tipis)."
+        },
+        {
+          "no": 4,
+          "indikator": 3,
+          "pertanyaan": "Bacalah narasi pemahaman <strong>Q.S. Az-Zukhruf/43:13</strong> berikut!<br><em>'Setiap pagi sebelum berangkat ke sekolah menaiki sepeda atau kendaraan bermotor, Ahmad selalu membaca doa naik kendaraan dan menaati peraturan lalu lintas.'</em><br><br>Sikap Ahmad tersebut mencerminkan kandungan Q.S. Az-Zukhruf/43:13 dalam wujud ....",
+          "opsi": {
+            "A": "sikap sombong atas kendaraan baru yang dimiliki keluarganya",
+            "B": "sikap syukur kepada Allah atas nikmat sarana transportasi dan tanggung jawab menggunakannya secara aman",
+            "C": "kebiasaan mengebut di jalan raya agar cepat sampai di sekolah",
+            "D": "ketakutan menggunakan alat transportasi umum bersama masyarakat"
+          },
+          "jawaban": "B",
+          "hint": "Q.S. Az-Zukhruf/43:13 mengajarkan doa pengakuan bahwa Allahlah yang menundukkan kendaraan bagi kita.",
+          "pembahasan": "Q.S. Az-Zukhruf/43:13 mengajarkan doa mensyukuri nikmat kendaraan serta menumbuhkan kesadaran bertanggung jawab saat berkendara sebagai wujud syukur kepada Allah Swt."
+        },
+        {
+          "no": 5,
+          "indikator": 7,
+          "pertanyaan": "Perhatikan contoh perilaku berikut!<br>1) Fajar membaca Al-Qur'an setiap selesai shalat Maghrib dengan tartil.<br>2) Riko menyimpan mushaf Al-Qur'an di lemari paling atas tanpa pernah membukanya.<br>3) Siti berusaha jujur dalam berdagang karena mengamalkan ajaran Al-Qur'an.<br>4) Dani hanya memercayai sebagian ayat Al-Qur'an yang sesuai dengan keinginannya.<br><br>Contoh perilaku yang mencerminkan <strong>iman kepada Al-Qur'an</strong> ditunjukkan oleh nomor ....",
+          "opsi": {
+            "A": "(1) dan (2)",
+            "B": "(1) dan (3)",
+            "C": "(2) dan (4)",
+            "D": "(3) dan (4)"
+          },
+          "jawaban": "B",
+          "hint": "Iman kepada Al-Qur'an diwujudkan dengan membaca, mempelajari, meyakini seluruh isinya, dan mengamalkannya dalam perbuatan nyata.",
+          "pembahasan": "Membaca Al-Qur'an secara rutin dengan tartil (1) dan mengamalkan nilai kejujurannya dalam kehidupan sehari-hari (3) adalah contoh nyata perilaku beriman kepada Al-Qur'an."
+        },
+        {
+          "no": 6,
+          "indikator": 11,
+          "pertanyaan": "Bacalah narasi berikut!<br><em>'Nadia dipercaya teman-teman sekelasnya untuk mengumpulkan sumbangan dana sosial bagi korban banjir dan mencatatnya secara terbuka. Sebelum seluruh dana disalurkan, Nadia sempat membutuhkan uang cepat untuk membeli buku catatan yang tertinggal di rumah. Namun, ia memilih meminjam pensil teman daripada memakai sepeser pun dana sumbangan tersebut.'</em><br><br>Analisis perilaku Nadia pada narasi tersebut menunjukkan sikap <strong>amanah</strong> karena ....",
+          "opsi": {
+            "A": "Nadia menjaga titipan dana sosial dan tidak menyalahgunakannya untuk kepentingan pribadi",
+            "B": "Nadia meminta tambahan sumbangan kepada guru agar uang kas bertambah",
+            "C": "Nadia menunda penyaluran bantuan banjir hingga akhir semester",
+            "D": "Nadia tidak mau mencatat nama penyumbang agar terlihat rendah hati"
+          },
+          "jawaban": "A",
+          "hint": "Perhatikan keputusan Nadia ketika menghadapi kebutuhan mendesak sementara ia memegang uang titipan orang lain.",
+          "pembahasan": "Sikap amanah tampak ketika seseorang menjaga titipan atau tanggung jawab dengan penuh kejujuran serta tidak mencampuradukkan uang titipan dengan kepentingan pribadi."
+        },
+        {
+          "no": 7,
+          "indikator": 12,
+          "pertanyaan": "Bacalah narasi berikut!<br><em>'Saat mengerjakan ulangan PAI, Raka menemukan kertas catatan materi terjatuh di bawah kursinya. Walaupun pengawas sedang melihat ke arah lain, Raka langsung melipat kertas itu dan memasukkannya ke dalam tas tanpa membacanya karena ia yakin Allah Swt. Maha Melihat.'</em><br><br>Hikmah utama yang dirasakan Raka dari perilaku <strong>jujur</strong> tersebut adalah ....",
+          "opsi": {
+            "A": "mendapat teguran dari teman-temannya karena dianggap terlalu kaku",
+            "B": "memperoleh ketenangan hati, rasa percaya diri atas hasil sendiri, dan keridaan Allah Swt.",
+            "C": "nilainya pasti lebih rendah daripada teman yang membuka catatan",
+            "D": "membuat pengawas ujian tidak perlu memeriksa lembar jawaban"
+          },
+          "jawaban": "B",
+          "hint": "Ingat manfaat batiniah dari sikap jujur yang dilandasi kesadaran diawasi Allah Swt.",
+          "pembahasan": "Salah satu hikmah utama kejujuran adalah hati menjadi tenang, terbebas dari rasa takut ketahuan berbohong, menumbuhkan kepercayaan diri, serta meraih rida Allah Swt."
+        },
+        {
+          "no": 8,
+          "indikator": 14,
+          "pertanyaan": "Bacalah narasi berikut!<br><em>'Pada malam purnama terjadi peristiwa tertutupnya cahaya bulan oleh bayangan bumi. Pengurus masjid mengajak warga berkumpul untuk melaksanakan shalat sunah dua rakaat berjamaah, di mana pada setiap rakaatnya terdapat dua kali rukuk dan diakhiri dua khutbah.'</em><br><br>Nama dan hukum pelaksanaan shalat sunah pada narasi tersebut adalah ....",
+          "opsi": {
+            "A": "Shalat Kusuf, hukumnya fardu kifayah",
+            "B": "Shalat Khusuf, hukumnya sunah muakkad",
+            "C": "Shalat Istisqa, hukumnya sunah muakkad",
+            "D": "Shalat Tarawih, hukumnya wajib ain"
+          },
+          "jawaban": "B",
+          "hint": "Bedakan gerhana matahari (kusuf) dengan gerhana bulan (khusuf) beserta hukum pelaksanaannya.",
+          "pembahasan": "Shalat gerhana bulan disebut shalat khusuf (sedangkan gerhana matahari disebut kusuf), dan hukumnya sunah muakkad dengan tata cara 2 rakaat dan 2 kali rukuk pada tiap rakaat."
+        },
+        {
+          "no": 9,
+          "indikator": 15,
+          "pertanyaan": "Bacalah narasi berikut!<br><em>'Musim kemarau panjang melanda suatu wilayah sehingga sawah mengering dan sumur warga menyusut. Para tokoh agama dan masyarakat sepakat melaksanakan shalat sunah dua rakaat secara berjamaah di tanah lapang setelah sebelumnya berpuasa tiga hari dan bersedekah, lalu khatib membalikkan posisi selendangnya saat berdoa.'</em><br><br>Ibadah yang dilaksanakan masyarakat tersebut adalah ....",
+          "opsi": {
+            "A": "Shalat Khusuf untuk menyambut datangnya bulan purnama",
+            "B": "Shalat Istisqa untuk memohon turunnya hujan kepada Allah Swt.",
+            "C": "Shalat Idulfitri untuk merayakan berakhirnya bulan Ramadan",
+            "D": "Shalat Tahajud untuk memohon kelancaran rezeki di sepertiga malam"
+          },
+          "jawaban": "B",
+          "hint": "Perhatikan tujuan ibadah saat kemarau panjang dan simbol khatib membalikkan selendang setelah shalat di lapangan.",
+          "pembahasan": "Shalat Istisqa adalah shalat sunah muakkad dua rakaat yang dilakukan di tanah lapang untuk memohon kepada Allah Swt. agar segera menurunkan hujan saat kemarau panjang."
+        },
+        {
+          "no": 10,
+          "indikator": 16,
+          "pertanyaan": "Bacalah narasi berikut!<br><em>'Ketika salah seorang warga muslim meninggal dunia, para tetangga segera mengurus jenazah hingga menyalatkannya secara berjamaah di masjid. Dalam pelaksanaannya, imam dan makmum berdiri tanpa melakukan rukuk maupun sujud.'</em><br><br>Ketentuan bacaan setelah <strong>takbir ketiga</strong> dalam shalat jenazah tersebut adalah ....",
+          "opsi": {
+            "A": "membaca Surah Al-Fatihah dengan suara pelan",
+            "B": "membaca shalawat kepada Nabi Muhammad saw.",
+            "C": "membaca doa khusus memohonkan ampunan dan rahmat bagi jenazah",
+            "D": "membaca doa qunut sambil mengangkat kedua tangan"
+          },
+          "jawaban": "C",
+          "hint": "Ingat urutan 4 takbir shalat jenazah: (1) Al-Fatihah, (2) Shalawat, (3) ..., (4) Doa penutup lalu salam.",
+          "pembahasan": "Pada shalat jenazah: takbir ke-1 membaca Al-Fatihah, takbir ke-2 membaca shalawat Nabi, takbir ke-3 membaca doa bagi jenazah (Allahummaghfir lahu/laha...), dan takbir ke-4 membaca doa sebelum salam."
+        },
+        {
+          "no": 11,
+          "indikator": 17,
+          "pertanyaan": "Bacalah narasi sejarah berikut!<br><em>'Pada masa pemerintahan Khalifah al-Makmun sekitar tahun 830 M, Daulah Bani Abbasiyah membangun sebuah lembaga megah di Baghdad yang menghimpun ribuan naskah ilmiah dari Yunani, Persia, dan India untuk diterjemahkan ke bahasa Arab serta dikaji oleh para cendekiawan.'</em><br><br>Fungsi utama <strong>Bait al-Hikmah</strong> berdasarkan narasi tersebut adalah ....",
+          "opsi": {
+            "A": "benteng pertahanan militer di perbatasan utara kekhalifahan",
+            "B": "perpustakaan agung, pusat penerjemahan buku, dan lembaga riset ilmu pengetahuan",
+            "C": "pasar perdagangan rempah-rempah internasional di tepi Sungai Tigris",
+            "D": "istana peristirahatan khusus bagi keluarga khalifah saja"
+          },
+          "jawaban": "B",
+          "hint": "Kata 'Bait al-Hikmah' bermakna 'Rumah Kebijaksanaan' yang menjadi pusat intelektual Baghdad.",
+          "pembahasan": "Bait al-Hikmah berfungsi sebagai perpustakaan besar, pusat penerjemahan karya ilmu pengetahuan dari berbagai peradaban, serta pusat penelitian dan diskusi para ilmuwan."
+        },
+        {
+          "no": 12,
+          "indikator": 18,
+          "pertanyaan": "Perhatikan narasi berikut!<br><em>'Kemajuan peradaban Islam pada masa Daulah Bani Abbasiyah terwujud karena para khalifah dan masyarakatnya sangat mencintai ilmu pengetahuan, rajin membaca buku, berdiskusi ilmiah secara santun, dan terbuka mempelajari penemuan bermanfaat.'</em><br><br>Sikap pelajar SMP masa kini yang paling tepat untuk <strong>meneladani kemajuan peradaban Abbasiyah</strong> adalah ....",
+          "opsi": {
+            "A": "hanya menghafal catatan tanpa mau membaca buku pengetahuan tambahan",
+            "B": "gemar membaca, tekun meneliti atau berkarya ilmiah, dan berdiskusi secara santun di sekolah",
+            "C": "menolak mempelajari ilmu sains dan teknologi karena dianggap bukan bagian dari pelajaran agama",
+            "D": "merasa cepat puas dengan prestasi masa lalu tanpa usaha belajar di masa sekarang"
+          },
+          "jawaban": "B",
+          "hint": "Hubungkan semangat literasi dan riset di Bait al-Hikmah dengan kebiasaan belajar siswa di sekolah.",
+          "pembahasan": "Keteladanan paling nyata dari kejayaan Abbasiyah adalah menumbuhkan budaya gemar membaca, rasa ingin tahu terhadap sains dan agama, berkarya, serta berdiskusi secara ilmiah."
+        }
+      ],
+      "isian": [
+        {
+          "no": 1,
+          "indikator": 1,
+          "pertanyaan": "Berdasarkan Q.S. Ar-Rum/30:41, kerusakan di darat dan di laut dalam istilah Al-Qur'an disebut <em>al-fasad</em>, dan penyebab utama terjadinya kerusakan tersebut adalah perbuatan tangan ....",
+          "kunci_utama": "manusia",
+          "kunci_alternatif": [
+            "manusia",
+            "tangan manusia",
+            "umat manusia"
+          ],
+          "hint": "Terjemahan penggalan ayatnya berbunyi '...disebabkan karena perbuatan tangan ...'.",
+          "pembahasan": "Q.S. Ar-Rum/30:41 secara tegas menyebutkan bahwa kerusakan di darat dan di laut disebabkan oleh perbuatan tangan manusia sendiri."
+        },
+        {
+          "no": 2,
+          "indikator": 1,
+          "pertanyaan": "Salah satu tujuan Allah Swt. menimpakan sebagian akibat perbuatan buruk berupa kerusakan lingkungan sebagaimana akhir ayat Q.S. Ar-Rum/30:41 adalah supaya manusia sadar dan ... ke jalan yang benar.",
+          "kunci_utama": "kembali",
+          "kunci_alternatif": [
+            "kembali",
+            "bertobat",
+            "bertaubat",
+            "sadar"
+          ],
+          "hint": "Terjemahan kata 'yarji'un' pada penutup Q.S. Ar-Rum/30:41 adalah agar mereka ....",
+          "pembahasan": "Kata 'la'allahum yarji'un' di akhir Q.S. Ar-Rum/30:41 berarti 'agar mereka kembali (ke jalan yang benar)' yaitu bertaubat dan memperbaiki lingkungan."
+        },
+        {
+          "no": 3,
+          "indikator": 1,
+          "pertanyaan": "Dalam Q.S. Ibrahim/14:32 dijelaskan bahwa Allah menurunkan ... dari langit untuk menyuburkan bumi dan menumbuhkan berbagai buah-buahan sebagai rezeki bagi manusia.",
+          "kunci_utama": "air hujan",
+          "kunci_alternatif": [
+            "air hujan",
+            "hujan",
+            "air"
+          ],
+          "hint": "Terjemahan lafaz 'ma'an' yang diturunkan Allah dari langit.",
+          "pembahasan": "Dalam Q.S. Ibrahim/14:32 Allah Swt. menurunkan air (hujan) dari langit, lalu dengan air itu Allah mengeluarkan berbagai buah-buahan sebagai rezeki."
+        },
+        {
+          "no": 4,
+          "indikator": 2,
+          "pertanyaan": "Pada kutipan ayat <em>'شَهِدَ اللّٰهُ'</em> dan <em>'فِيْ سَبِيْلِ اللّٰهِ'</em>, lafaz <em>'فِيْ سَبِيْلِ اللّٰهِ'</em> dibaca tipis karena huruf sebelum lafaz Allah berharakat kasrah; hukum bacaan tipis ini disebut Lam Jalalah ....",
+          "kunci_utama": "tarqiq",
+          "kunci_alternatif": [
+            "tarqiq",
+            "tarqiq (tipis)",
+            "tipis"
+          ],
+          "hint": "Lawan dari tafkhim (tebal) dalam ilmu tajwid adalah kata berawalan 'tar-'.",
+          "pembahasan": "Lam Jalalah yang didahului harakat kasrah dibaca tipis dan disebut hukum bacaan Lam Jalalah Tarqiq."
+        },
+        {
+          "no": 5,
+          "indikator": 3,
+          "pertanyaan": "Dalam Q.S. Az-Zukhruf/43:13, saat menaiki kendaraan kita diajarkan mengucapkan <em>'Subhanalladzi sakhkhara lana hadza...'</em> sebagai ungkapan rasa ... atas nikmat Allah yang telah menundukkan kendaraan bagi manusia.",
+          "kunci_utama": "syukur",
+          "kunci_alternatif": [
+            "syukur",
+            "bersyukur",
+            "terima kasih"
+          ],
+          "hint": "Sikap berterima kasih kepada Allah Swt. atas segala karunia-Nya.",
+          "pembahasan": "Membaca doa Q.S. Az-Zukhruf/43:13 ketika menaiki kendaraan merupakan wujud rasa syukur serta pengakuan bahwa kemampuan mengendalikan kendaraan datang dari Allah Swt."
+        },
+        {
+          "no": 6,
+          "indikator": 4,
+          "pertanyaan": "Perhatikan potongan Q.S. Ar-Rum/30:41: <em>'ظَهَرَ الْفَسَادُ فِي الْبَرِّ'</em>. Huruf <em>ra</em> pada kata <strong>ظَهَرَ</strong> dibaca tebal karena berharakat fathah, sehingga hukum bacaannya disebut Ra ....",
+          "kunci_utama": "tafkhim",
+          "kunci_alternatif": [
+            "tafkhim",
+            "tafkhim (tebal)",
+            "tebal"
+          ],
+          "hint": "Hukum bacaan huruf ra yang dibaca tebal.",
+          "pembahasan": "Huruf ra (ر) yang berharakat fathah dibaca tebal atau tafkhim."
+        },
+        {
+          "no": 7,
+          "indikator": 4,
+          "pertanyaan": "Perhatikan lafaz berikut: <strong>اَلْاَرْضِ</strong> (al-ardhi). Huruf <em>ra</em> sukun (رْ) pada lafaz tersebut tetap dibaca <strong>ra tafkhim</strong> karena huruf sebelumnya berharakat ....",
+          "kunci_utama": "fathah",
+          "kunci_alternatif": [
+            "fathah",
+            "fatah"
+          ],
+          "hint": "Lihat tanda baca di atas huruf alif/hamzah sebelum huruf ra sukun.",
+          "pembahasan": "Huruf ra sukun yang didahului huruf berharakat fathah atau dammah (seperti pada kata al-ardhi) dibaca tebal atau tafkhim."
+        },
+        {
+          "no": 8,
+          "indikator": 8,
+          "pertanyaan": "Allah Swt. menurunkan empat kitab suci utama, yaitu Taurat kepada Nabi Musa a.s., Zabur kepada Nabi Daud a.s., Injil kepada Nabi Isa a.s., serta kitab suci penyempurna bagi umat Islam bernama ....",
+          "kunci_utama": "Al-Qur'an",
+          "kunci_alternatif": [
+            "al-qur'an",
+            "alquran",
+            "al quran",
+            "quran"
+          ],
+          "hint": "Kitab suci terakhir yang diturunkan kepada Nabi Muhammad saw.",
+          "pembahasan": "Al-Qur'an adalah kitab suci umat Islam yang diturunkan kepada Nabi Muhammad saw. sebagai penyempurna kitab-kitab sebelumnya."
+        },
+        {
+          "no": 9,
+          "indikator": 8,
+          "pertanyaan": "Kitab suci Allah Swt. yang berisi kumpulan doa, zikir, nasihat, dan nyanyian pujian kepada Allah serta diturunkan kepada Nabi Daud a.s. adalah Kitab ....",
+          "kunci_utama": "Zabur",
+          "kunci_alternatif": [
+            "zabur",
+            "kitab zabur"
+          ],
+          "hint": "Kitab yang diturunkan kepada Nabi Daud a.s. dalam bahasa Qibti.",
+          "pembahasan": "Kitab Zabur diturunkan kepada Nabi Daud a.s. untuk kaum Bani Israil."
+        },
+        {
+          "no": 10,
+          "indikator": 8,
+          "pertanyaan": "Kitab suci Taurat diturunkan kepada Nabi Musa a.s., sedangkan Kitab Suci Injil yang mengajak manusia hidup zuhud dan mengesakan Allah diturunkan kepada Nabi ....",
+          "kunci_utama": "Isa a.s.",
+          "kunci_alternatif": [
+            "isa",
+            "isa a.s.",
+            "isa as",
+            "nabi isa"
+          ],
+          "hint": "Putra Maryam dan salah satu rasul Ulul Azmi sebelum Nabi Muhammad saw.",
+          "pembahasan": "Kitab Injil diturunkan kepada Nabi Isa a.s. pada permulaan abad ke-1 Masehi."
+        },
+        {
+          "no": 11,
+          "indikator": 9,
+          "pertanyaan": "Wahyu Allah Swt. yang masih berupa lembaran-lembaran terpisah dan belum dibukukan menjadi satu kitab utuh (seperti yang diterima Nabi Ibrahim a.s. dan Nabi Musa a.s.) disebut ....",
+          "kunci_utama": "suhuf",
+          "kunci_alternatif": [
+            "suhuf",
+            "shuhuf",
+            "sahifah"
+          ],
+          "hint": "Kata jamak dari 'sahifah' yang berarti lembaran.",
+          "pembahasan": "Suhuf adalah lembaran-lembaran wahyu Allah Swt. yang disampaikan kepada nabi/rasul tertentu, misalnya 10 suhuf kepada Nabi Ibrahim a.s. dan 10 suhuf kepada Nabi Musa a.s."
+        },
+        {
+          "no": 12,
+          "indikator": 11,
+          "pertanyaan": "Sebagai pelajar muslim, menjaga kesehatan tubuh, tidak begadang, serta menggunakan waktu untuk belajar dengan rajin termasuk bentuk perilaku amanah kepada ....",
+          "kunci_utama": "diri sendiri",
+          "kunci_alternatif": [
+            "diri sendiri",
+            "diri",
+            "pribadi"
+          ],
+          "hint": "Tiga jenis amanah: kepada Allah, kepada sesama manusia, dan kepada ....",
+          "pembahasan": "Amanah kepada diri sendiri diwujudkan dengan memelihara dan menggunakan seluruh potensi jasmani, rohani, ilmu, dan waktu untuk hal-hal yang bermanfaat."
+        },
+        {
+          "no": 13,
+          "indikator": 12,
+          "pertanyaan": "Perilaku terpuji berupa kesesuaian antara perkataan yang diucapkan dengan kenyataan atau perbuatan yang sebenarnya tanpa berbohong disebut ....",
+          "kunci_utama": "jujur",
+          "kunci_alternatif": [
+            "jujur",
+            "kejujuran",
+            "siddiq",
+            "shiddiq"
+          ],
+          "hint": "Lawan kata dari dusta atau bohong.",
+          "pembahasan": "Jujur (siddiq) adalah kesesuaian antara hati, ucapan, dan perbuatan dengan fakta yang sebenarnya."
+        },
+        {
+          "no": 14,
+          "indikator": 13,
+          "pertanyaan": "Rina terpilih menjadi <strong>bendahara kelas</strong> VIII-B. Wujud tanggung jawab amanah yang harus dilakukan Rina dalam mengelola uang kas kelas adalah mencatat pemasukan dan pengeluaran secara rapi, terbuka, dan ....",
+          "kunci_utama": "jujur",
+          "kunci_alternatif": [
+            "jujur",
+            "transparan",
+            "apa adanya",
+            "akuntabel"
+          ],
+          "hint": "Tidak boleh melebih-lebihkan catatan pengeluaran atau memakai uang kas untuk keperluan pribadi.",
+          "pembahasan": "Bendahara kelas yang amanah wajib menjaga uang kas, tidak menggunakannya untuk kepentingan pribadi, dan melaporkannya secara jujur serta transparan."
+        },
+        {
+          "no": 15,
+          "indikator": 19,
+          "pertanyaan": "Daulah Bani Abbasiyah resmi berdiri pada tahun 750 M dengan pendiri sekaligus khalifah pertamanya yang bernama ....",
+          "kunci_utama": "Abu al-Abbas as-Saffah",
+          "kunci_alternatif": [
+            "abu al-abbas as-saffah",
+            "abu abbas as-saffah",
+            "abul abbas as-saffah",
+            "abu al abbas",
+            "abdul abbas as-saffah"
+          ],
+          "hint": "Namanya mengandung kata 'Abu al-Abbas' dan bergelar as-Saffah.",
+          "pembahasan": "Pendiri sekaligus khalifah pertama Daulah Bani Abbasiyah adalah Abu al-Abbas as-Saffah (memerintah 750–754 M)."
+        },
+        {
+          "no": 16,
+          "indikator": 19,
+          "pertanyaan": "Puncak masa keemasan peradaban Islam pada Daulah Abbasiyah dicapai pada masa pemerintahan Khalifah ... (170–193 H / 786–809 M) dan putranya, Khalifah al-Makmun.",
+          "kunci_utama": "Harun al-Rasyid",
+          "kunci_alternatif": [
+            "harun al-rasyid",
+            "harun ar-rasyid",
+            "harun al rasyid",
+            "harun ar rasyid"
+          ],
+          "hint": "Khalifah terkenal dalam sejarah Baghdad sebelum masa al-Makmun yang memuliakan para ulama dan ilmuwan.",
+          "pembahasan": "Khalifah Harun al-Rasyid dan putranya Khalifah al-Makmun adalah dua pemimpin terkenal yang membawa Daulah Abbasiyah menuju puncak keemasan ilmu pengetahuan dan kesejahteraan."
+        },
+        {
+          "no": 17,
+          "indikator": 20,
+          "pertanyaan": "Ilmuwan muslim terkenal di bidang kedokteran pada masa Daulah Abbasiyah yang menulis kitab rujukan medis dunia berjudul <em>Al-Qanun fi ath-Thibb</em> bernama ....",
+          "kunci_utama": "Ibnu Sina",
+          "kunci_alternatif": [
+            "ibnu sina",
+            "ibnu sina (avicenna)",
+            "avicenna"
+          ],
+          "hint": "Di dunia Barat beliau dikenal dengan nama Avicenna.",
+          "pembahasan": "Ibnu Sina (Avicenna) adalah ilmuwan besar bidang kedokteran dan filsafat yang karyanya Al-Qanun fi ath-Thibb menjadi rujukan medis di Eropa selama berabad-abad."
+        },
+        {
+          "no": 18,
+          "indikator": 20,
+          "pertanyaan": "Kegiatan penerjemahan buku, diskusi ilmiah, dan penelitian di Baghdad pada masa Abbasiyah membuktikan bahwa kemajuan peradaban Islam hanya dapat diraih dengan semangat mencintai ....",
+          "kunci_utama": "ilmu pengetahuan",
+          "kunci_alternatif": [
+            "ilmu pengetahuan",
+            "ilmu",
+            "belajar"
+          ],
+          "hint": "Hal yang dicari di Bait al-Hikmah oleh para ulama dan cendekiawan.",
+          "pembahasan": "Hikmah terbesar dari peradaban Abbasiyah adalah bahwa kemajuan umat dan bangsa dibangun melalui kecintaan terhadap ilmu pengetahuan, budaya baca, serta kerja keras meneliti."
+        }
+      ],
+      "uraian": [
+        {
+          "no": 1,
+          "indikator": 5,
+          "pertanyaan": "Perhatikan dua ayat pedoman pelestarian alam berikut: <strong>Q.S. Ar-Rum/30:41</strong> dan <strong>Q.S. Ibrahim/14:32</strong>.<br><br>Analisislah keterkaitan kandungan kedua ayat tersebut dan tuliskan <strong>3 contoh nyata pelestarian lingkungan</strong> yang dapat kamu lakukan!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Keterkaitannya: Q.S. Ibrahim/14:32 menegaskan bahwa Allah Swt. telah menyediakan bumi, air hujan, buah-buahan, bahtera, dan sungai sebagai nikmat untuk manusia, sedangkan Q.S. Ar-Rum/30:41 mengingatkan bahwa kerusakan di darat dan laut terjadi akibat keserakahan dan ulah tangan manusia sendiri. Oleh karena itu, manusia wajib bersyukur dengan menjaga kelestarian alam. Contoh nyata pelestariannya: (1) menanam dan merawat pohon (reboisasi/penghijauan); (2) memilah sampah serta tidak membuang sampah ke sungai; (3) menghemat penggunaan air bersih dan listrik.",
+          "hint": "Bandingkan nikmat alam pada Q.S. Ibrahim/14:32 dengan peringatan kerusakan akibat ulah manusia pada Q.S. Ar-Rum/30:41, lalu beri 3 aksi nyata.",
+          "rubrik": "Skor 4: menganalisis keterkaitan kandungan kedua ayat secara tepat dan menuliskan 3 contoh pelestarian lingkungan yang relevan. Skor 2–3: analisis kurang lengkap atau contoh kurang dari 3. Skor 1: jawaban terlalu singkat.",
+          "pembahasan": "Skor 4: menganalisis keterkaitan kandungan kedua ayat secara tepat dan menuliskan 3 contoh pelestarian lingkungan yang relevan. Skor 2–3: analisis kurang lengkap atau contoh kurang dari 3. Skor 1: jawaban terlalu singkat."
+        },
+        {
+          "no": 2,
+          "indikator": 6,
+          "pertanyaan": "Berdasarkan nilai agama dari <strong>Q.S. Ar-Rum/30:41</strong> dan <strong>Q.S. Ibrahim/14:32</strong>, rancanglah sebuah <strong>program penerapan pelestarian lingkungan di kehidupan sekolah</strong> (meliputi nama program, tujuan, sasaran peserta, dan 3 langkah kegiatannya)!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Contoh Program: 'Gerakan Sekolah Hijau dan Hemat Air (GESHA)'.\nTujuan: Mencegah kerusakan lingkungan sekolah dan menumbuhkan rasa syukur atas nikmat air dan tanaman.\nSasaran: Seluruh siswa, guru, dan warga SMP.\nLangkah Kegiatan: (1) Mengadakan piket pemilahan sampah organik (dijadikan kompos) dan anorganik di tiap kelas; (2) Menanam minimal satu tanaman per kelas pada program Jumat Bersih dan Hijau; (3) Memasang stiker pengingat hemat air di keran wudu masjid sekolah dan menampung air hujan untuk menyiram taman.",
+          "hint": "Buat rancangan terstruktur: Nama Program, Tujuan sesuai ayat, Sasaran, dan minimal 3 kegiatan konkret di sekolah.",
+          "rubrik": "Skor 4: rancangan program lengkap (nama, tujuan sesuai nilai ayat, sasaran, dan 3 langkah konkret yang dapat diterapkan di sekolah). Skor 2–3: program hanya berisi ide umum tanpa langkah rinci. Skor 1: kurang relevan dengan lingkungan sekolah.",
+          "pembahasan": "Skor 4: rancangan program lengkap (nama, tujuan sesuai nilai ayat, sasaran, dan 3 langkah konkret yang dapat diterapkan di sekolah). Skor 2–3: program hanya berisi ide umum tanpa langkah rinci. Skor 1: kurang relevan dengan lingkungan sekolah."
+        },
+        {
+          "no": 3,
+          "indikator": 10,
+          "pertanyaan": "Jelaskan pengertian <strong>iman kepada kitab-kitab Allah Swt.</strong> serta sebutkan <strong>4 nama kitab Allah beserta rasul penerimanya</strong> secara lengkap!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Iman kepada kitab-kitab Allah Swt. adalah meyakini dengan sepenuh hati bahwa Allah Swt. telah menurunkan wahyu berupa kitab-kitab suci kepada para rasul pilihan-Nya sebagai pedoman hidup manusia agar bahagia di dunia dan akhirat. Empat kitab Allah dan rasul penerimanya:\n1. Kitab Taurat → Nabi Musa a.s.\n2. Kitab Zabur → Nabi Daud a.s.\n3. Kitab Injil → Nabi Isa a.s.\n4. Kitab Al-Qur'an → Nabi Muhammad saw.",
+          "hint": "Tuliskan definisi keyakinan dalam hati mengenai wahyu pedoman hidup, lalu pasangkan 4 kitab suci dengan 4 nabi/rasul penerimanya.",
+          "rubrik": "Skor 4: pengertian tepat dan keempat pasangan kitab-rasul semuanya benar. Skor 2–3: pengertian tepat tetapi ada 1–2 pasangan kitab-rasul keliru/terlewat. Skor 1: jawaban sangat minim.",
+          "pembahasan": "Skor 4: pengertian tepat dan keempat pasangan kitab-rasul semuanya benar. Skor 2–3: pengertian tepat tetapi ada 1–2 pasangan kitab-rasul keliru/terlewat. Skor 1: jawaban sangat minim."
+        },
+        {
+          "no": 4,
+          "indikator": 11,
+          "pertanyaan": "Bacalah narasi berikut!<br><em>'Saat istirahat, Andi dititipi jam tangan oleh temannya yang hendak berwudu. Tidak lama kemudian, ada teman lain yang meminjam jam tersebut untuk sekadar dicoba. Andi menolak meminjamkannya dengan sopan dan menjaga jam itu sampai pemiliknya kembali.'</em><br><br>Analisislah perilaku Andi pada narasi di atas dikaitkan dengan <strong>pengertian, bentuk, dan hikmah sikap amanah</strong> dalam kehidupan sehari-hari!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Perilaku Andi mencerminkan sikap amanah (dapat dipercaya menjaga titipan atau tanggung jawab orang lain tanpa mengkhianatinya). Dilihat dari bentuknya, tindakan tersebut termasuk amanah kepada sesama manusia karena Andi menjaga barang titipan temannya agar tidak rusak atau hilang. Hikmah dari perilaku amanah Andi adalah teman-temannya menaruh kepercayaan penuh kepadanya, persahabatan semakin harmonis, dan Andi memperoleh pahala serta ketenangan batin.",
+          "hint": "Jelaskan mengapa tindakan Andi termasuk amanah kepada sesama manusia, lalu uraikan hikmahnya bagi hubungan sosial dan diri sendiri.",
+          "rubrik": "Skor 4: menganalisis perilaku Andi mencakup pengertian amanah, bentuknya (amanah kepada sesama), dan minimal 2 hikmah amanah dengan jelas. Skor 2–3: hanya membahas sebagian unsur. Skor 1: jawaban kurang tepat.",
+          "pembahasan": "Skor 4: menganalisis perilaku Andi mencakup pengertian amanah, bentuknya (amanah kepada sesama), dan minimal 2 hikmah amanah dengan jelas. Skor 2–3: hanya membahas sebagian unsur. Skor 1: jawaban kurang tepat."
+        },
+        {
+          "no": 5,
+          "indikator": 12,
+          "pertanyaan": "Jelaskan <strong>pengertian perilaku jujur</strong>, berikan <strong>2 contoh penerapan perilaku jujur</strong> di lingkungan sekolah, dan tuliskan <strong>2 hikmah membiasakan sikap jujur</strong>!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Pengertian jujur adalah kesesuaian antara niat/hati, perkataan lisan, dan perbuatan nyata dengan kenyataan sebenarnya tanpa berdusta. Dua contoh di sekolah: (1) tidak menyontek saat ulangan atau tugas individu; (2) mengembalikan barang temuan kepada pemiliknya atau guru piket. Dua hikmah membiasakan jujur: (1) memperoleh kepercayaan dari teman, guru, dan orang tua; (2) hati menjadi tenang, terhindar dari rasa cemas, dan mendapat rida Allah Swt.",
+          "hint": "Pastikan memuat 3 bagian: definisi jujur, 2 contoh di sekolah, dan 2 hikmah/manfaat.",
+          "rubrik": "Skor 4: menjawab ketiganya lengkap (pengertian jujur tepat, 2 contoh di sekolah, dan 2 hikmah jujur). Skor 2–3: salah satu komponen kurang jumlahnya. Skor 1: jawaban terlalu umum.",
+          "pembahasan": "Skor 4: menjawab ketiganya lengkap (pengertian jujur tepat, 2 contoh di sekolah, dan 2 hikmah jujur). Skor 2–3: salah satu komponen kurang jumlahnya. Skor 1: jawaban terlalu umum."
+        },
+        {
+          "no": 6,
+          "indikator": 14,
+          "pertanyaan": "Jelaskan <strong>pengertian, jenis, hukum, dan tata cara pelaksanaan shalat gerhana</strong> secara runtut!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Pengertian: Shalat gerhana adalah shalat sunah yang dilaksanakan ketika terjadi fenomena gerhana matahari atau bulan. Jenisnya ada dua: Shalat Kusuf (gerhana matahari) dan Shalat Khusuf (gerhana bulan). Hukumnya adalah sunah muakkad. Tata caranya: (1) Berniat shalat gerhana; (2) Dilaksanakan 2 rakaat berjamaah tanpa azan/iqamah (diawali seruan 'ash-shalatu jami'ah'); (3) Setiap rakaat terdiri atas 2 kali berdiri membaca Al-Fatihah & surah panjang, 2 kali rukuk, 2 kali iktidal, dan 2 kali sujud; (4) Setelah salam, imam/khatib menyampaikan dua khutbah gerhana.",
+          "hint": "Sertakan 2 istilah jenis shalat gerhana (kusuf & khusuf), hukumnya (sunah muakkad), serta keunikan 2 kali rukuk dan 2 kali baca Al-Fatihah per rakaat diikuti 2 khutbah.",
+          "rubrik": "Skor 4: menjelaskan pengertian, dua jenis (kusuf & khusuf), hukum (sunah muakkad), dan tata cara 2 rakaat dengan 2 kali rukuk/berdiri tiap rakaat plus 2 khutbah. Skor 2–3: tata cara belum menyinggung 2 kali rukuk per rakaat atau jenisnya tertukar. Skor 1: jawaban sangat minim.",
+          "pembahasan": "Skor 4: menjelaskan pengertian, dua jenis (kusuf & khusuf), hukum (sunah muakkad), dan tata cara 2 rakaat dengan 2 kali rukuk/berdiri tiap rakaat plus 2 khutbah. Skor 2–3: tata cara belum menyinggung 2 kali rukuk per rakaat atau jenisnya tertukar. Skor 1: jawaban sangat minim."
+        },
+        {
+          "no": 7,
+          "indikator": 15,
+          "pertanyaan": "Jelaskan <strong>pengertian, hukum, persiapan/anjuran, dan tata cara pelaksanaan shalat Istisqa</strong> secara runtut!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Pengertian: Shalat Istisqa adalah shalat sunah untuk memohon kepada Allah Swt. agar menurunkan hujan saat kemarau panjang. Hukumnya sunah muakkad. Persiapan/anjuran: umat Islam dianjurkan berpuasa sunah tiga hari sebelumnya, bertaubat, bersedekah, dan berangkat ke tanah lapang dengan pakaian sederhana. Tata cara: (1) Dilaksanakan 2 rakaat berjamaah di tanah lapang tanpa azan/iqamah; (2) Rakaat pertama bertakbir 7 kali dan rakaat kedua bertakbir 5 kali (seperti shalat Id) disertai membaca Al-Fatihah dan surah dengan suara nyaring; (3) Setelah salam diikuti dua khutbah yang memperbanyak istigfar serta khatib membalikkan selendangnya saat berdoa.",
+          "hint": "Jelaskan tujuan memohon hujan, hukum sunah muakkad, anjuran puasa/sedekah sebelum shalat di lapangan, serta jumlah takbir dan dua khutbah.",
+          "rubrik": "Skor 4: menjelaskan pengertian, hukum, anjuran persiapan, dan tata cara shalat Istisqa (2 rakaat di lapangan + 2 khutbah) secara lengkap. Skor 2–3: kurang rincian persiapan atau tata cara khutbah/takbir. Skor 1: jawaban kurang tepat.",
+          "pembahasan": "Skor 4: menjelaskan pengertian, hukum, anjuran persiapan, dan tata cara shalat Istisqa (2 rakaat di lapangan + 2 khutbah) secara lengkap. Skor 2–3: kurang rincian persiapan atau tata cara khutbah/takbir. Skor 1: jawaban kurang tepat."
+        },
+        {
+          "no": 8,
+          "indikator": 16,
+          "pertanyaan": "Jelaskan <strong>pengertian, hukum, posisi imam, dan tata cara (urutan 4 takbir) shalat Jenazah</strong>!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Pengertian: Shalat Jenazah adalah shalat untuk mendoakan seorang muslim yang telah meninggal dunia sebelum dimakamkan. Hukumnya fardu kifayah (kewajiban bersama yang gugur bila sudah dilaksanakan sebagian muslim). Posisi imam: sejajar kepala jika jenazah laki-laki, dan sejajar bagian tengah/perut jika jenazah perempuan. Tata cara (berdiri tanpa rukuk dan sujud dengan 4 takbir): (1) Niat dan takbiratul ihram (takbir ke-1) membaca Surah Al-Fatihah; (2) Takbir ke-2 membaca shalawat Nabi Muhammad saw.; (3) Takbir ke-3 membaca doa memohonkan ampunan bagi jenazah; (4) Takbir ke-4 membaca doa penutup lalu mengucapkan salam.",
+          "hint": "Sebutkan hukum fardu kifayah, perbedaan posisi imam untuk jenazah laki-laki & perempuan, serta bacaan tiap takbir ke-1 sampai ke-4.",
+          "rubrik": "Skor 4: menjelaskan pengertian, hukum (fardu kifayah), posisi imam, dan urutan bacaan 4 takbir tanpa rukuk/sujud secara tepat. Skor 2–3: urutan takbir benar namun posisi imam atau hukum terlewat. Skor 1: urutan bacaan banyak keliru.",
+          "pembahasan": "Skor 4: menjelaskan pengertian, hukum (fardu kifayah), posisi imam, dan urutan bacaan 4 takbir tanpa rukuk/sujud secara tepat. Skor 2–3: urutan takbir benar namun posisi imam atau hukum terlewat. Skor 1: urutan bacaan banyak keliru."
+        },
+        {
+          "no": 9,
+          "indikator": 21,
+          "pertanyaan": "Jelaskan secara singkat <strong>sejarah berdirinya Daulah Bani Abbasiyah</strong>, siapa <strong>pendiri pertamanya</strong>, serta <strong>periodesasi kekuasaan Daulah Abbasiyah</strong> dari awal berdiri hingga keruntuhannya!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Sejarah berdiri & pendiri: Daulah Bani Abbasiyah berdiri pada tahun 750 M (132 H) setelah gerakan perlawanan menumbangkan Dinasti Umayyah. Pendiri sekaligus khalifah pertamanya adalah Abu al-Abbas as-Saffah (keturunan Abbas bin Abdul Muthalib), lalu pusat pemerintahannya dibangun megah di Baghdad oleh Abu Ja'far al-Mansur. Periodesasi Daulah Abbasiyah (750–1258 M) umumnya dibagi menjadi: (1) Periode I / Pengaruh Persia Pertama (750–847 M), masa kejayaan dan keemasan (Harun al-Rasyid & al-Makmun); (2) Periode II / Pengaruh Turki Pertama (847–945 M); (3) Periode III / Pengaruh Persia Kedua atau Dinasti Buwaihi (945–1055 M); (4) Periode IV / Pengaruh Turki Kedua atau Dinasti Saljuk (1055–1194 M) hingga periode kemunduran dan runtuh diserang bangsa Mongol pimpinan Hulagu Khan pada tahun 1258 M.",
+          "hint": "Sebutkan tahun berdiri (750 M), pendiri (Abu al-Abbas as-Saffah), dan pembagian periode kekuasaannya hingga runtuh tahun 1258 M oleh Mongol.",
+          "rubrik": "Skor 4: menjelaskan latar belakang berdirinya (750 M menggantikan Umayyah), pendirinya (Abu al-Abbas as-Saffah), dan periodesasi Abbasiyah secara runtut hingga runtuh 1258 M. Skor 2–3: sejarah berdiri & pendiri tepat namun periodesasi kurang rinci. Skor 1: uraian terlalu singkat.",
+          "pembahasan": "Skor 4: menjelaskan latar belakang berdirinya (750 M menggantikan Umayyah), pendirinya (Abu al-Abbas as-Saffah), dan periodesasi Abbasiyah secara runtut hingga runtuh 1258 M. Skor 2–3: sejarah berdiri & pendiri tepat namun periodesasi kurang rinci. Skor 1: uraian terlalu singkat."
+        },
+        {
+          "no": 10,
+          "indikator": 22,
+          "pertanyaan": "Analisislah <strong>faktor-faktor kemajuan peradaban Islam masa Bani Abbasiyah</strong>, <strong>peran Bait al-Hikmah</strong>, serta <strong>keteladanan ilmuwan muslim</strong> (seperti al-Khawarizmi atau Ibnu Sina) bagi generasi muda saat ini!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Faktor kemajuan Abbasiyah: (1) dukungan penuh dan penghargaan tinggi para khalifah terhadap ulama dan ilmuwan; (2) stabilitas keamanan dan kemakmuran ekonomi kota Baghdad; (3) keterbukaan menerjemahkan serta mengembangkan ilmu dari Yunani, Persia, dan India. Peran Bait al-Hikmah: menjadi perpustakaan terbesar, pusat penerjemahan karya ilmiah ke bahasa Arab, dan lembaga riset tempat bertemunya cendekiawan lintas disiplin ilmu. Keteladanan ilmuwan (seperti Ibnu Sina di kedokteran dan al-Khawarizmi di matematika): semangat pantang menyerah dalam menuntut ilmu, gemar membaca dan meneliti, serta menghasilkan karya bermanfaat bagi seluruh umat manusia.",
+          "hint": "Uraikan 3 bagian secara berimbang: minimal 2 faktor pendorong kemajuan, fungsi Bait al-Hikmah, dan sikap teladan ilmuwan Abbasiyah.",
+          "rubrik": "Skor 4: menganalisis faktor kemajuan, peran Bait al-Hikmah, dan keteladanan ilmuwan secara lengkap dan terhubung dengan pelajar masa kini. Skor 2–3: hanya dua aspek yang dibahas lengkap. Skor 1: jawaban terlalu umum.",
+          "pembahasan": "Skor 4: menganalisis faktor kemajuan, peran Bait al-Hikmah, dan keteladanan ilmuwan secara lengkap dan terhubung dengan pelajar masa kini. Skor 2–3: hanya dua aspek yang dibahas lengkap. Skor 1: jawaban terlalu umum."
+        }
+      ]
+    };
+    // === AKHIR QUIZ_DATA ===
+    // =========================================================================
+
+    // =========================================================================
+    // KONFIGURASI FIREBASE REST API (100% OFFLINE-FIRST TANPA SDK CDN)
+    // Namespace terisolasi ketat pada: /edu_gamifikasi/families/{familyCode}
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCYpi2RC-hYJjferrwXUkf3VYBaw2kwT1s",
+      authDomain: "puspensi-engineering-culture.firebaseapp.com",
+      databaseURL: "https://puspensi-engineering-culture-default-rtdb.firebaseio.com",
+      projectId: "puspensi-engineering-culture",
+      storageBucket: "puspensi-engineering-culture.firebasestorage.app",
+      messagingSenderId: "897580513816",
+      appId: "1:897580513816:web:1e75b3cc9bdd31de49a16d",
+      measurementId: "G-TK6WJYT7W0"
+    };
+
+    const STORAGE_KEY = "edu_gamifikasi_v2";
+    const AUTH_STORAGE_KEY = "edu_firebase_auth_v1";
+
+    const BADGE_CATALOG = [
+      { id: "kutu_buku", icon: "📚", name: "Kutu Buku", desc: "Membaca seluruh kartu rangkuman materi" },
+      { id: "penembak_jitu", icon: "🎯", name: "Penembak Jitu", desc: "Benar 100% pada Pilihan Ganda" },
+      { id: "bintang_combo", icon: "🔥", name: "Bintang Combo", desc: "Meraih minimal 5x Combo beruntun" },
+      { id: "perisai_tangguh", icon: "🛡️", name: "Perisai Tangguh", desc: "Menyelesaikan misi dengan 3 Nyawa utuh" },
+      { id: "pantang_menyerah", icon: "💪", name: "Pantang Menyerah", desc: "Menuntaskan Misi Perbaikan soal yang keliru" },
+      { id: "master_kisi", icon: "👑", name: "Master Kisi-Kisi", desc: "Skor >= 85 & membaca seluruh rangkuman" }
+    ];
+
+    // =========================================================================
+    // 1. SOUND FX SYNTHESIZER (MURNI WEB AUDIO API TANPA FILE MP3)
+    // =========================================================================
+    const SoundFX = (() => {
+      let audioCtx = null;
+
+      function getCtx() {
+        if (StorageManager.isMuted()) return null;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playNotes(notes) {
+        try {
+          const ctx = getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          notes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = n.type || "sine";
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+            if (n.endFreq) {
+              osc.frequency.exponentialRampToValueAtTime(n.endFreq, now + n.start + n.dur);
+            }
+            const peak = n.gain || 0.1;
+            gain.gain.setValueAtTime(0.001, now + n.start);
+            gain.gain.exponentialRampToValueAtTime(peak, now + n.start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        } catch (_) {}
+      }
+
+      return {
+        ting() {
+          playNotes([
+            { freq: 523.25, start: 0, dur: 0.11, gain: 0.1, type: "sine" },
+            { freq: 659.25, start: 0.08, dur: 0.18, gain: 0.12, type: "triangle" }
+          ]);
+        },
+        combo(streak) {
+          const mult = Math.min(1.25, 1 + (streak - 3) * 0.04);
+          playNotes([
+            { freq: 523.25 * mult, start: 0, dur: 0.09, gain: 0.1, type: "triangle" },
+            { freq: 659.25 * mult, start: 0.07, dur: 0.09, gain: 0.11, type: "triangle" },
+            { freq: 783.99 * mult, start: 0.14, dur: 0.22, gain: 0.13, type: "sine" }
+          ]);
+        },
+        powerup() {
+          playNotes([
+            { freq: 440, start: 0, dur: 0.09, gain: 0.09, type: "sine" },
+            { freq: 554.37, start: 0.07, dur: 0.09, gain: 0.1, type: "sine" },
+            { freq: 659.25, start: 0.14, dur: 0.18, gain: 0.11, type: "triangle" }
+          ]);
+        },
+        boop() {
+          playNotes([
+            { freq: 250, endFreq: 195, start: 0, dur: 0.2, gain: 0.08, type: "sine" }
+          ]);
+        },
+        fanfare() {
+          playNotes([
+            { freq: 523.25, start: 0, dur: 0.11, gain: 0.1, type: "triangle" },
+            { freq: 659.25, start: 0.1, dur: 0.11, gain: 0.1, type: "triangle" },
+            { freq: 783.99, start: 0.2, dur: 0.12, gain: 0.11, type: "triangle" },
+            { freq: 1046.5, start: 0.32, dur: 0.3, gain: 0.13, type: "sine" }
+          ]);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. STORAGE MANAGER (MULTI-PROFIL ANAK & CRDT-FRIENDLY MERGE)
+    // =========================================================================
+    const StorageManager = (() => {
+      let memoryFallback = null;
+
+      function createDefaultChild(id, name, avatar, grade) {
+        const now = Date.now();
+        return {
+          profile: { id, name, avatar, grade: grade || "SD", createdAt: now, updatedAt: now },
+          progress: {
+            claimed_cards: {},
+            badges: {},
+            quiz_stats: {},
+            companion_request: null,
+            daily_log: {},
+            updatedAt: now
+          },
+          session_logs: {},
+          parent_controls: {
+            rewardAgreementText: "Pilih menu makan malam favorit atau ekstra waktu bermain 15 menit",
+            approvedClaimsHistory: [],
+            updatedAt: now
+          }
+        };
+      }
+
+      function createDefaultStore() {
+        return {
+          version: 2,
+          family_code: "",
+          active_child_id: "anak-1",
+          role_view: "anak",
+          preferences: { muted: false, quiz_mode: "latihan" },
+          children: {
+            "anak-1": createDefaultChild("anak-1", "Petualang Cilik", "🦊", "SD")
+          },
+          pending_sync_queue: []
+        };
+      }
+
+      function sanitizeFamilyCode(code) {
+        return (code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      }
+
+      function sanitizeRtdbKey(key) {
+        return String(key || "").replace(/[\/.#$\[\]]/g, "_");
+      }
+
+      function sanitizeKeyedObject(obj) {
+        const out = {};
+        if (!obj || typeof obj !== "object") return out;
+        Object.entries(obj).forEach(([k, v]) => {
+          out[sanitizeRtdbKey(k)] = v;
+        });
+        return out;
+      }
+
+      function ensureValidStore(raw) {
+        const base = createDefaultStore();
+        if (!raw || typeof raw !== "object") return base;
+        base.family_code = typeof raw.family_code === "string" ? sanitizeFamilyCode(raw.family_code) : "";
+        base.role_view = raw.role_view === "orang_tua" ? "orang_tua" : "anak";
+        if (raw.preferences && typeof raw.preferences === "object") {
+          base.preferences.muted = Boolean(raw.preferences.muted);
+          base.preferences.quiz_mode = raw.preferences.quiz_mode === "ujian" ? "ujian" : "latihan";
+        }
+        if (raw.children && typeof raw.children === "object" && Object.keys(raw.children).length > 0) {
+          base.children = {};
+          Object.entries(raw.children).forEach(([cid, cval]) => {
+            if (!cval || typeof cval !== "object") return;
+            const safeCid = sanitizeRtdbKey(cid);
+            const def = createDefaultChild(safeCid, cval.profile?.name || "Anak", cval.profile?.avatar || "🦊", cval.profile?.grade || "SD");
+            def.profile = { ...def.profile, ...(cval.profile || {}), id: safeCid };
+            def.progress = {
+              ...def.progress,
+              ...(cval.progress || {}),
+              claimed_cards: sanitizeKeyedObject(cval.progress?.claimed_cards),
+              badges: sanitizeKeyedObject(cval.progress?.badges),
+              quiz_stats: sanitizeKeyedObject(cval.progress?.quiz_stats),
+              daily_log: sanitizeKeyedObject(cval.progress?.daily_log)
+            };
+            def.session_logs = sanitizeKeyedObject(cval.session_logs);
+            def.parent_controls = {
+              ...def.parent_controls,
+              ...(cval.parent_controls || {}),
+              approvedClaimsHistory: Array.isArray(cval.parent_controls?.approvedClaimsHistory)
+                ? cval.parent_controls.approvedClaimsHistory
+                : []
+            };
+            base.children[safeCid] = def;
+          });
+        }
+        if (!base.children[raw.active_child_id]) {
+          base.active_child_id = Object.keys(base.children)[0];
+        } else {
+          base.active_child_id = raw.active_child_id;
+        }
+        base.pending_sync_queue = Array.isArray(raw.pending_sync_queue) ? raw.pending_sync_queue.slice(-30) : [];
+        return base;
+      }
+
+      function load() {
+        try {
+          const str = window.localStorage.getItem(STORAGE_KEY);
+          if (!str) {
+            const initStore = createDefaultStore();
+            save(initStore);
+            return initStore;
+          }
+          return ensureValidStore(JSON.parse(str));
+        } catch (_) {
+          if (!memoryFallback) memoryFallback = createDefaultStore();
+          return ensureValidStore(memoryFallback);
+        }
+      }
+
+      function save(storeObj) {
+        const clean = ensureValidStore(storeObj);
+        memoryFallback = clean;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+        } catch (_) {}
+        return clean;
+      }
+
+      function getActiveChild(storeObj) {
+        const s = storeObj || load();
+        return s.children[s.active_child_id] || Object.values(s.children)[0];
+      }
+
+      function computeChildTotalXp(child) {
+        if (!child) return 0;
+        const cardXp = Object.values(child.progress?.claimed_cards || {}).reduce((acc, c) => acc + (Number(c.xp) || 0), 0);
+        const sessionXp = Object.values(child.session_logs || {}).reduce((acc, s) => acc + (Number(s.xpEarned) || 0), 0);
+        return cardXp + sessionXp;
+      }
+
+      function getMasterCycleStats(child) {
+        const logs = Object.values(child?.session_logs || {});
+        const masterSessions = logs.filter(l => Boolean(l.masterQualified));
+        const approvedList = Array.isArray(child?.parent_controls?.approvedClaimsHistory)
+          ? child.parent_controls.approvedClaimsHistory
+          : [];
+        const approvedCount = approvedList.length;
+        const currentCycle = approvedCount + 1;
+        const rawInCycle = Math.max(0, masterSessions.length - (approvedCount * 3));
+        const cycleProgress = Math.min(3, rawInCycle);
+        return {
+          totalMasterSessions: masterSessions.length,
+          approvedCount,
+          currentCycle,
+          cycleProgress,
+          rewardText: child?.parent_controls?.rewardAgreementText || "Pilih menu makan malam favorit atau ekstra bermain 15 menit"
+        };
+      }
+
+      function mergeRemoteFamily(remoteData) {
+        if (!remoteData || typeof remoteData !== "object" || !remoteData.children) return load();
+        const local = load();
+        Object.entries(remoteData.children).forEach(([cid, rChild]) => {
+          if (!rChild || typeof rChild !== "object") return;
+          if (!local.children[cid]) {
+            local.children[cid] = createDefaultChild(
+              cid,
+              rChild.profile?.name || "Anak",
+              rChild.profile?.avatar || "🦊",
+              rChild.profile?.grade || "SD"
+            );
+          }
+          const lChild = local.children[cid];
+
+          // Merge profile by updatedAt
+          if ((rChild.profile?.updatedAt || 0) >= (lChild.profile?.updatedAt || 0)) {
+            lChild.profile = { ...lChild.profile, ...(rChild.profile || {}), id: cid };
+          }
+
+          // Merge claimed_cards (union)
+          Object.entries(rChild.progress?.claimed_cards || {}).forEach(([k, v]) => {
+            if (!lChild.progress.claimed_cards[k]) lChild.progress.claimed_cards[k] = v;
+          });
+
+          // Merge badges (union)
+          Object.entries(rChild.progress?.badges || {}).forEach(([k, v]) => {
+            if (!lChild.progress.badges[k]) {
+              lChild.progress.badges[k] = v;
+            } else {
+              lChild.progress.badges[k].count = Math.max(lChild.progress.badges[k].count || 1, v.count || 1);
+            }
+          });
+
+          // Merge quiz_stats
+          Object.entries(rChild.progress?.quiz_stats || {}).forEach(([qid, rStat]) => {
+            const lStat = lChild.progress.quiz_stats[qid];
+            if (!lStat) {
+              lChild.progress.quiz_stats[qid] = rStat;
+            } else {
+              lChild.progress.quiz_stats[qid] = {
+                ...lStat,
+                ...((rStat.lastPlayedAt || 0) >= (lStat.lastPlayedAt || 0) ? rStat : {}),
+                bestScore: Math.max(lStat.bestScore || 0, rStat.bestScore || 0),
+                remediatedScore: Math.max(lStat.remediatedScore || 0, rStat.remediatedScore || 0),
+                attempts: Math.max(lStat.attempts || 0, rStat.attempts || 0),
+                readAllMateri: Boolean(lStat.readAllMateri || rStat.readAllMateri),
+                masterAchieved: Boolean(lStat.masterAchieved || rStat.masterAchieved)
+              };
+            }
+          });
+
+          // Merge daily_log
+          Object.entries(rChild.progress?.daily_log || {}).forEach(([day, rLog]) => {
+            const lLog = lChild.progress.daily_log[day];
+            if (!lLog || (rLog.xpEarned || 0) > (lLog.xpEarned || 0)) {
+              lChild.progress.daily_log[day] = rLog;
+            }
+          });
+
+          if ((rChild.progress?.companion_request?.requestedAt || 0) > (lChild.progress?.companion_request?.requestedAt || 0)) {
+            lChild.progress.companion_request = rChild.progress.companion_request;
+          }
+
+          // Merge session_logs (union by sessionId; prefer higher finalScore if remediated)
+          Object.entries(rChild.session_logs || {}).forEach(([sid, rSess]) => {
+            const lSess = lChild.session_logs[sid];
+            if (!lSess || (rSess.finalScore || 0) >= (lSess.finalScore || 0)) {
+              lChild.session_logs[sid] = rSess;
+            }
+          });
+
+          // Merge parent_controls (remote parent phone wins if newer or has more approvals)
+          if (rChild.parent_controls) {
+            const rAppr = Array.isArray(rChild.parent_controls.approvedClaimsHistory) ? rChild.parent_controls.approvedClaimsHistory : [];
+            const lAppr = Array.isArray(lChild.parent_controls.approvedClaimsHistory) ? lChild.parent_controls.approvedClaimsHistory : [];
+            if ((rChild.parent_controls.updatedAt || 0) >= (lChild.parent_controls.updatedAt || 0) || rAppr.length > lAppr.length) {
+              lChild.parent_controls = {
+                ...lChild.parent_controls,
+                ...rChild.parent_controls,
+                approvedClaimsHistory: rAppr.length >= lAppr.length ? rAppr : lAppr
+              };
+            }
+          }
+        });
+
+        if (!local.children[local.active_child_id]) {
+          local.active_child_id = Object.keys(local.children)[0];
+        }
+        return save(local);
+      }
+
+      return {
+        load,
+        save,
+        sanitizeFamilyCode,
+        sanitizeRtdbKey,
+        createDefaultChild,
+        getActiveChild,
+        computeChildTotalXp,
+        getMasterCycleStats,
+        mergeRemoteFamily,
+        isMuted() { return Boolean(load().preferences.muted); }
+      };
+    })();
+
+    // =========================================================================
+    // 3. FIREBASE REST AUTH & SYNC MANAGER (NAMESPACE /edu_gamifikasi)
+    // =========================================================================
+    const FirebaseAuthClient = (() => {
+      let authDisabledInConsole = false;
+
+      function loadCachedAuth() {
+        try {
+          const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+
+      function saveCachedAuth(data) {
+        try { window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs = 6000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function getIdToken() {
+        if (authDisabledInConsole || !navigator.onLine) return null;
+        const cached = loadCachedAuth();
+        const now = Date.now();
+        if (cached && cached.idToken && cached.expiresAt && cached.expiresAt > now + 120000) {
+          return cached.idToken;
+        }
+        if (cached && cached.refreshToken) {
+          try {
+            const res = await fetchWithTimeout(
+              `https://securetoken.googleapis.com/v1/token?key=${FIREBASE_CONFIG.apiKey}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(cached.refreshToken)}`
+              }
+            );
+            if (res.ok) {
+              const d = await res.json();
+              const next = {
+                idToken: d.id_token,
+                refreshToken: d.refresh_token,
+                uid: d.user_id,
+                expiresAt: now + (Number(d.expires_in) || 3600) * 1000
+              };
+              saveCachedAuth(next);
+              return next.idToken;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const res = await fetchWithTimeout(
+            `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_CONFIG.apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ returnSecureToken: true })
+            }
+          );
+          if (res.ok) {
+            const d = await res.json();
+            const next = {
+              idToken: d.idToken,
+              refreshToken: d.refreshToken,
+              uid: d.localId,
+              expiresAt: now + (Number(d.expiresIn) || 3600) * 1000
+            };
+            saveCachedAuth(next);
+            return next.idToken;
+          } else {
+            const errBody = await res.json().catch(() => ({}));
+            const msg = errBody?.error?.message || "";
+            if (
+              msg.includes("CONFIGURATION_NOT_FOUND") ||
+              msg.includes("OPERATION_NOT_ALLOWED") ||
+              msg.includes("ADMIN_ONLY_OPERATION")
+            ) {
+              authDisabledInConsole = true;
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      return { getIdToken, fetchWithTimeout };
+    })();
+
+    const FirebaseSyncManager = (() => {
+      let status = "local"; // local | syncing | synced | offline | permission_denied
+      let onStatusChange = null;
+
+      function setStatus(next) {
+        status = next;
+        if (typeof onStatusChange === "function") onStatusChange(status);
+      }
+
+      async function buildUrl(subPath) {
+        const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, "");
+        const token = await FirebaseAuthClient.getIdToken();
+        const cleanPath = subPath.replace(/^\//, "");
+        return `${base}/edu_gamifikasi/${cleanPath}.json${token ? `?auth=${encodeURIComponent(token)}` : ""}`;
+      }
+
+      async function pullFamily(familyCode) {
+        const code = StorageManager.sanitizeFamilyCode(familyCode || StorageManager.load().family_code);
+        if (!code) { setStatus("local"); return null; }
+        if (!navigator.onLine) { setStatus("offline"); return null; }
+
+        setStatus("syncing");
+        try {
+          const url = await buildUrl(`families/${code}`);
+          const res = await FirebaseAuthClient.fetchWithTimeout(url, { method: "GET" });
+          if (res.status === 401 || res.status === 403) {
+            setStatus("permission_denied");
+            return null;
+          }
+          if (!res.ok) {
+            setStatus("offline");
+            return null;
+          }
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            StorageManager.mergeRemoteFamily(data);
+          }
+          setStatus("synced");
+          return data;
+        } catch (_) {
+          setStatus("offline");
+          return null;
+        }
+      }
+
+      async function pushChildProgress(childId, sessionId = null) {
+        const store = StorageManager.load();
+        const code = StorageManager.sanitizeFamilyCode(store.family_code);
+        const targetChildId = childId || store.active_child_id;
+        const child = store.children[targetChildId];
+        if (!code || !child) {
+          setStatus("local");
+          return false;
+        }
+
+        if (!navigator.onLine) {
+          enqueuePending(targetChildId, sessionId);
+          setStatus("offline");
+          return false;
+        }
+
+        setStatus("syncing");
+        try {
+          // Hanya tulis profile & progress (jangan timpa parent_controls!)
+          const childUrl = await buildUrl(`families/${code}/children/${targetChildId}`);
+          const payload = {
+            profile: { ...child.profile, updatedAt: Date.now() },
+            progress: { ...child.progress, updatedAt: Date.now() }
+          };
+          const res1 = await FirebaseAuthClient.fetchWithTimeout(childUrl, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (res1.status === 401 || res1.status === 403) {
+            enqueuePending(targetChildId, sessionId);
+            setStatus("permission_denied");
+            return false;
+          }
+          if (!res1.ok) throw new Error("RTDB_PATCH_FAILED");
+
+          if (sessionId && child.session_logs[sessionId]) {
+            const sessUrl = await buildUrl(`families/${code}/children/${targetChildId}/session_logs/${sessionId}`);
+            await FirebaseAuthClient.fetchWithTimeout(sessUrl, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(child.session_logs[sessionId])
+            });
+          }
+
+          const metaUrl = await buildUrl(`families/${code}/meta`);
+          await FirebaseAuthClient.fetchWithTimeout(metaUrl, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ updatedAt: Date.now(), lastActiveChildId: targetChildId })
+          });
+
+          setStatus("synced");
+          return true;
+        } catch (_) {
+          enqueuePending(targetChildId, sessionId);
+          setStatus("offline");
+          return false;
+        }
+      }
+
+      function enqueuePending(childId, sessionId) {
+        const store = StorageManager.load();
+        store.pending_sync_queue.push({ childId, sessionId, at: Date.now() });
+        StorageManager.save(store);
+      }
+
+      async function flushQueue() {
+        const store = StorageManager.load();
+        if (!store.family_code || store.pending_sync_queue.length === 0 || !navigator.onLine) return;
+        const items = [...store.pending_sync_queue];
+        store.pending_sync_queue = [];
+        StorageManager.save(store);
+
+        const uniqueKeys = new Set();
+        for (const item of items) {
+          const key = `${item.childId}::${item.sessionId || ""}`;
+          if (uniqueKeys.has(key)) continue;
+          uniqueKeys.add(key);
+          const ok = await pushChildProgress(item.childId, item.sessionId);
+          if (!ok) break;
+        }
+      }
+
+      window.addEventListener("online", () => {
+        flushQueue();
+        const code = StorageManager.load().family_code;
+        if (code) pullFamily(code);
+      });
+
+      return {
+        getStatus: () => status,
+        onStatus(fn) { onStatusChange = fn; },
+        pullFamily,
+        pushChildProgress,
+        flushQueue
+      };
+    })();
+
+    // =========================================================================
+    // 4. LOGIKA ENGINE GAMIFIKASI & PENILAIAN KUIS
+    // =========================================================================
+    let isSubmitted = false;
+    let isRemedialMode = false;
+    let hasStartedRemedial = false;
+    let showAllDuringRemedial = false;
+    let quizMode = "latihan"; // "latihan" | "ujian"
+
+    const essayScores = {};
+    const questionState = {}; // key: "pg-1" | "isian-1" -> { checked, isRight, usedHint, redeemed }
+    const usedQuestionHints = {};
+
+    let materiCards = [];
+    const cardTimerState = {}; // cardId -> { remaining, visible, claimedInSession, intervalReady }
+    const sessionCompletedBabs = {};
+    let readingTickInterval = null;
+    let cardObserver = null;
+
+    let sessionHearts = 3;
+    let sessionShields = 0;
+    let sessionHints = 0;
+    let comboStreak = 0;
+    let maxCombo = 0;
+    let hintsUsedCount = 0;
+    let sessionQuestionXp = 0;
+    let initialScoreSnapshot = null;
+    let sessionStartTime = Date.now();
+    let currentSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    let toastTimer = null;
+
+    function getIsianList() {
+      return QUIZ_DATA.isian || QUIZ_DATA.isian_singkat || [];
+    }
+
+    function getUraianList() {
+      return QUIZ_DATA.uraian || [];
+    }
+
+    function resolveQuizId() {
+      let rawId = "";
+      if (QUIZ_DATA.quiz_id) {
+        rawId = QUIZ_DATA.quiz_id;
+      } else {
+        const path = (window.location.pathname || "").replace(/\\/g, "/");
+        const match = path.match(/(kelas-[^/]+\/[^/]+\.html)$/i);
+        rawId = match
+          ? match[1]
+          : (QUIZ_DATA.judul || "kuis-latihan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      }
+      return StorageManager.sanitizeRtdbKey(rawId);
+    }
+
+    function detectJenjangTheme() {
+      const explicit = QUIZ_DATA.gamifikasi?.tema_jenjang;
+      if (explicit === "SD" || explicit === "SMP" || explicit === "SMA") return explicit;
+      const j = QUIZ_DATA.jenjang || "";
+      if (/\b(SMP|MTS|VII|VIII|IX|Kelas\s*[789])\b/i.test(j)) return "SMP";
+      if (/\b(SMA|SMK|MA|Kelas\s*1[012])\b/i.test(j)) return "SMA";
+      return "SD";
+    }
+
+    function calculateLevel(totalXp, theme) {
+      const tiers = theme === "SD"
+        ? [
+            { level: 1, min: 0, next: 250, icon: "🌱", title: "Penjelajah Pemula" },
+            { level: 2, min: 250, next: 600, icon: "📖", title: "Pembaca Tekun" },
+            { level: 3, min: 600, next: 1200, icon: "🦉", title: "Sahabat Bijak" },
+            { level: 4, min: 1200, next: 2000, icon: "👑", title: "Master Kisi-Kisi" }
+          ]
+        : [
+            { level: 1, min: 0, next: 250, icon: "🧭", title: "Inisiator Materi" },
+            { level: 2, min: 250, next: 600, icon: "🔍", title: "Analis Muda" },
+            { level: 3, min: 600, next: 1200, icon: "⚡", title: "Strategis Akademik" },
+            { level: 4, min: 1200, next: 2000, icon: "🏆", title: "Master Kisi-Kisi" }
+          ];
+
+      let active = tiers[0];
+      for (const t of tiers) {
+        if (totalXp >= t.min) active = t;
+      }
+      const span = Math.max(1, active.next - active.min);
+      const pct = active.level === 4
+        ? Math.min(100, Math.round(((totalXp - active.min) / span) * 100))
+        : Math.min(100, Math.round(((totalXp - active.min) / span) * 100));
+      return { ...active, totalXp, pct };
+    }
+
+    function resolveMissionName(babText) {
+      const map = QUIZ_DATA.gamifikasi?.misi_bab || {};
+      for (const [prefix, label] of Object.entries(map)) {
+        if ((babText || "").toLowerCase().includes(prefix.toLowerCase())) return label;
+      }
+      const shortBab = (babText || "Misi Belajar").split(":")[0].trim();
+      return detectJenjangTheme() === "SD" ? `🗺️ Misi ${shortBab}` : `🎯 Target ${shortBab}`;
+    }
+
+    function normalizeMateriCards() {
+      if (Array.isArray(QUIZ_DATA.sub_materi_kartu) && QUIZ_DATA.sub_materi_kartu.length > 0) {
+        return QUIZ_DATA.sub_materi_kartu.map((c, idx) => ({
+          id: c.id || `kartu-${idx + 1}`,
+          bab: c.bab || "Ringkasan Materi",
+          nama_misi: c.nama_misi || resolveMissionName(c.bab),
+          judul_kartu: c.judul_kartu || `Bekal #${idx + 1}`,
+          isi: c.isi || "",
+          xp_reward: Number(c.xp_reward) || 50
+        }));
+      }
+
+      const cards = [];
+      (QUIZ_DATA.materi || []).forEach((m, bIdx) => {
+        (m.poin || []).forEach((p, pIdx) => {
+          let title = `Bekal Materi ${bIdx + 1}.${pIdx + 1}`;
+          let body = p;
+          const strongMatch = p.match(/^<strong>([^<]{3,65}?)<\/strong>\s*:?\s*/i);
+          if (strongMatch) {
+            title = strongMatch[1].replace(/:$/, "");
+          }
+          cards.push({
+            id: `auto-b${bIdx + 1}-k${pIdx + 1}`,
+            bab: m.bab || `Bab ${bIdx + 1}`,
+            nama_misi: resolveMissionName(m.bab),
+            judul_kartu: title,
+            isi: body,
+            xp_reward: 50
+          });
+        });
+      });
+      return cards;
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/['’‘`"]/g, "")
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_~()]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function showToast(msg, isWarn = false) {
+      const el = document.getElementById("hud-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle("warn", Boolean(isWarn));
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 4600);
+    }
+
+    function applyUrlParamsToStore() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fc = StorageManager.sanitizeFamilyCode(params.get("fc") || "");
+        const childParam = params.get("child") || "";
+        const store = StorageManager.load();
+        let changed = false;
+        if (fc && fc !== store.family_code) {
+          store.family_code = fc;
+          changed = true;
+        }
+        if (childParam) {
+          if (!store.children[childParam]) {
+            store.children[childParam] = StorageManager.createDefaultChild(childParam, "Petualang", "🦊", QUIZ_DATA.jenjang);
+          }
+          if (store.active_child_id !== childParam) {
+            store.active_child_id = childParam;
+            changed = true;
+          }
+        }
+        if (changed) StorageManager.save(store);
+      } catch (_) {}
+    }
+
+    function syncIndexLinks() {
+      const baseHref = QUIZ_DATA.index_url || "../index.html";
+      const store = StorageManager.load();
+      const params = new URLSearchParams();
+      if (store.family_code) params.set("fc", store.family_code);
+      if (store.active_child_id) params.set("child", store.active_child_id);
+      const qs = params.toString();
+      const finalHref = qs ? `${baseHref}${baseHref.includes("?") ? "&" : "?"}${qs}` : baseHref;
+      document.querySelectorAll("[data-index-link]").forEach(el => {
+        el.setAttribute("href", finalHref);
+      });
+    }
+
+    function getDisplayedTotalXp() {
+      const child = StorageManager.getActiveChild();
+      const baseXp = StorageManager.computeChildTotalXp(child);
+      // Bila sesi ini sudah pernah disubmit, sessionQuestionXp sudah tercatat di session_logs[currentSessionId]
+      const alreadyLogged = Number(child?.session_logs?.[currentSessionId]?.xpEarned) || 0;
+      return baseXp - alreadyLogged + sessionQuestionXp;
+    }
+
+    function countAnsweredQuestions() {
+      let answered = 0;
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        if (document.querySelector(`input[name="pg-${q.no}"]:checked`)) answered++;
+      });
+      getIsianList().forEach(q => {
+        const el = document.getElementById(`input-isian-${q.no}`);
+        if (el && el.value.trim().length > 0) answered++;
+      });
+      getUraianList().forEach(q => {
+        const el = document.getElementById(`input-uraian-${q.no}`);
+        if (el && el.value.trim().length > 0) answered++;
+      });
+      return answered;
+    }
+
+    function getTotalQuestionsCount() {
+      return (QUIZ_DATA.pilihan_ganda?.length || 0) + getIsianList().length + getUraianList().length;
+    }
+
+    function updateHud() {
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+      const theme = detectJenjangTheme();
+      const totalXp = getDisplayedTotalXp();
+      const lvl = calculateLevel(totalXp, theme);
+
+      document.getElementById("hud-child-avatar").textContent = child.profile.avatar || "🦊";
+      document.getElementById("hud-child-name").textContent = child.profile.name || "Petualang";
+      document.getElementById("hud-level-title").textContent = `${lvl.icon} Lv.${lvl.level} ${lvl.title}`;
+      document.getElementById("hud-xp-fill").style.width = `${lvl.pct}%`;
+      document.getElementById("hud-xp-text").textContent = `${totalXp} XP`;
+
+      const heartsStr = sessionHearts > 0
+        ? "❤️".repeat(sessionHearts) + "🤍".repeat(Math.max(0, 3 - sessionHearts))
+        : "💪 Terus!";
+      document.getElementById("hud-hearts").textContent = heartsStr;
+      document.getElementById("hud-shields").textContent = `🛡️ ${sessionShields}`;
+      document.getElementById("hud-hints").textContent = `💡 ${sessionHints}`;
+
+      const comboEl = document.getElementById("hud-combo");
+      if (comboStreak >= 3) {
+        comboEl.textContent = `🔥 ${comboStreak}x Combo!`;
+        comboEl.classList.add("active");
+      } else {
+        comboEl.classList.remove("active");
+      }
+
+      document.getElementById("btn-mute").textContent = store.preferences.muted ? "🔇" : "🔊";
+
+      const totalQ = getTotalQuestionsCount();
+      const ansQ = countAnsweredQuestions();
+      const qPct = totalQ > 0 ? Math.round((ansQ / totalQ) * 100) : 0;
+      document.getElementById("hud-progress-fill").style.width = `${qPct}%`;
+      document.getElementById("hud-progress-label").textContent = `${ansQ} / ${totalQ} Soal`;
+
+      document.getElementById("mode-btn-latihan").classList.toggle("active", quizMode === "latihan");
+      document.getElementById("mode-btn-ujian").classList.toggle("active", quizMode === "ujian");
+
+      updateSyncPill(FirebaseSyncManager.getStatus());
+      updateWelcomeAndMateriCounters();
+    }
+
+    function updateSyncPill(syncStatus) {
+      const store = StorageManager.load();
+      const pill = document.getElementById("btn-sync-status");
+      if (!pill) return;
+      pill.classList.remove("sync-ok", "sync-warn");
+      if (!store.family_code) {
+        pill.textContent = "📴 Lokal";
+        return;
+      }
+      if (syncStatus === "synced") {
+        pill.textContent = `☁️ ${store.family_code}`;
+        pill.classList.add("sync-ok");
+      } else if (syncStatus === "syncing") {
+        pill.textContent = "🔄 Sync...";
+      } else if (syncStatus === "permission_denied") {
+        pill.textContent = "⚠️ Atur Izin Cloud";
+        pill.classList.add("sync-warn");
+      } else {
+        pill.textContent = `📴 Antre (${store.family_code})`;
+        pill.classList.add("sync-warn");
+      }
+    }
+
+    function getClaimedCardsCountForCurrentQuiz() {
+      const quizId = resolveQuizId();
+      const child = StorageManager.getActiveChild();
+      let permanentCount = 0;
+      let sessionCount = 0;
+      materiCards.forEach(c => {
+        const gKey = `${quizId}::${c.id}`;
+        if (child?.progress?.claimed_cards?.[gKey]) permanentCount++;
+        if (cardTimerState[c.id]?.claimedInSession) sessionCount++;
+      });
+      return { permanentCount, sessionCount, total: materiCards.length };
+    }
+
+    function updateWelcomeAndMateriCounters() {
+      const theme = detectJenjangTheme();
+      const child = StorageManager.getActiveChild();
+      const counts = getClaimedCardsCountForCurrentQuiz();
+      const customGreet = QUIZ_DATA.gamifikasi?.pesan_motivasi?.sambutan;
+
+      document.getElementById("welcome-headline").textContent =
+        theme === "SD"
+          ? `🗺️ Halo, ${child.profile.name}! Siap Memulai Petualangan?`
+          : `🎯 Halo, ${child.profile.name}! Siap Menguasai Target Materi?`;
+
+      document.getElementById("welcome-subtext").textContent =
+        customGreet ||
+        (theme === "SD"
+          ? `Kumpulkan ${counts.total} Kartu Petunjuk dari Rangkuman Materi sebelum memulai Misi Soal!`
+          : `Pelajari ${counts.total} Kartu Konsep Inti untuk membuka Petunjuk Strategis pengerjaan soal!`);
+
+      document.getElementById("welcome-cards-stat").textContent = `${counts.sessionCount}/${counts.total}`;
+      document.getElementById("materi-claimed-counter").textContent =
+        `${counts.sessionCount} / ${counts.total} Bekal Sesi Aktif (${counts.permanentCount}/${counts.total} Tersimpan)`;
+
+      document.getElementById("materi-panel-title").textContent =
+        theme === "SD"
+          ? "🎒 Fase 1: Bekal Petualangan (Rangkuman Materi)"
+          : "📘 Fase 1: Bekal Konsep Inti (Kartu Materi)";
+    }
+
+    // =========================================================================
+    // 5. FASE 1: RENDER KARTU RANGKUMAN & TIMER BACA 10 DETIK
+    // =========================================================================
+    function renderMateriCards() {
+      const quizId = resolveQuizId();
+      const child = StorageManager.getActiveChild();
+      const container = document.getElementById("materi-content");
+
+      // Kelompokkan berdasarkan bab
+      const groups = [];
+      const groupMap = {};
+      materiCards.forEach(c => {
+        if (!groupMap[c.bab]) {
+          groupMap[c.bab] = { bab: c.bab, nama_misi: c.nama_misi, cards: [] };
+          groups.push(groupMap[c.bab]);
+        }
+        groupMap[c.bab].cards.push(c);
+
+        const gKey = `${quizId}::${c.id}`;
+        const previouslyClaimed = Boolean(child.progress.claimed_cards[gKey]);
+        if (!cardTimerState[c.id]) {
+          cardTimerState[c.id] = {
+            remaining: previouslyClaimed ? 5 : 10,
+            visible: false,
+            claimedInSession: false
+          };
+        }
+      });
+
+      container.innerHTML = groups.map((g, gIdx) => {
+        const allDoneInSession = g.cards.every(c => cardTimerState[c.id]?.claimedInSession);
+        const cardsHtml = g.cards.map((c, idx) => {
+          const gKey = `${quizId}::${c.id}`;
+          const previouslyClaimed = Boolean(child.progress.claimed_cards[gKey]);
+          const st = cardTimerState[c.id];
+          let btnClass = "waiting";
+          let btnDisabled = "disabled";
+          let btnLabel = `⏳ Baca perlahan... (${st.remaining} dtk)`;
+
+          if (st.claimedInSession) {
+            btnClass = "claimed-btn";
+            btnDisabled = "disabled";
+            btnLabel = "✅ Bekal Terklaim (+1 💡 Petunjuk)";
+          } else if (st.remaining <= 0) {
+            btnClass = "ready";
+            btnDisabled = "";
+            btnLabel = previouslyClaimed
+              ? "🔄 Klaim Ulang Bekal (+5 XP & +1 💡 Petunjuk)"
+              : `✨ Saya Sudah Baca & Paham (+${c.xp_reward} XP & +1 💡)`;
+          }
+
+          return `
+            <div class="materi-card ${st.claimedInSession ? "claimed" : ""}" id="mcard-${c.id}" data-card-id="${c.id}">
+              <div>
+                <div class="materi-card-top">
+                  <span class="misi-tag">${c.nama_misi}</span>
+                  <span style="font-size:0.75rem; color:var(--muted); font-weight:600;">
+                    ${previouslyClaimed ? "✔ Pernah Dibaca" : `Kartu #${idx + 1}`}
+                  </span>
+                </div>
+                <h4>${c.judul_kartu}</h4>
+                <div class="materi-card-body">${c.isi}</div>
+              </div>
+              <button
+                type="button"
+                class="btn-claim-materi ${btnClass}"
+                id="btn-claim-${c.id}"
+                onclick="claimMateriCard('${c.id}')"
+                ${btnDisabled}
+              >${btnLabel}</button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="bab-mission-group" data-bab-group="${gIdx}">
+            <div class="bab-mission-header">
+              <h3>${g.bab}</h3>
+              <span class="shield-reward-tag ${allDoneInSession ? "done" : ""}" id="bab-shield-tag-${gIdx}">
+                ${allDoneInSession ? "🛡️ +1 Tameng Bab Aktif!" : "🛡️ Klaim semua kartu bab = +1 Tameng"}
+              </span>
+            </div>
+            <div class="materi-cards-grid">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      setupReadingTimers();
+    }
+
+    function setupReadingTimers() {
+      if (cardObserver) cardObserver.disconnect();
+      if ("IntersectionObserver" in window) {
+        cardObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const cid = entry.target.getAttribute("data-card-id");
+            if (cid && cardTimerState[cid]) {
+              cardTimerState[cid].visible = entry.isIntersecting;
+            }
+          });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll(".materi-card[data-card-id]").forEach(el => {
+          cardObserver.observe(el);
+        });
+      } else {
+        Object.keys(cardTimerState).forEach(cid => { cardTimerState[cid].visible = true; });
+      }
+
+      if (readingTickInterval) clearInterval(readingTickInterval);
+      readingTickInterval = setInterval(() => {
+        const panelOpen = document.getElementById("panel-materi")?.classList.contains("open");
+        if (!panelOpen) return;
+
+        const quizId = resolveQuizId();
+        const child = StorageManager.getActiveChild();
+
+        materiCards.forEach(c => {
+          const st = cardTimerState[c.id];
+          if (!st || st.claimedInSession || !st.visible || st.remaining <= 0) return;
+          st.remaining = Math.max(0, st.remaining - 1);
+          const btn = document.getElementById(`btn-claim-${c.id}`);
+          if (!btn) return;
+          if (st.remaining > 0) {
+            btn.textContent = `⏳ Baca perlahan... (${st.remaining} dtk)`;
+          } else {
+            const previouslyClaimed = Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]);
+            btn.disabled = false;
+            btn.classList.remove("waiting");
+            btn.classList.add("ready");
+            btn.textContent = previouslyClaimed
+              ? "🔄 Klaim Ulang Bekal (+5 XP & +1 💡 Petunjuk)"
+              : `✨ Saya Sudah Baca & Paham (+${c.xp_reward} XP & +1 💡)`;
+          }
+        });
+      }, 1000);
+    }
+
+    window.claimMateriCard = function(cardId) {
+      const card = materiCards.find(c => c.id === cardId);
+      const st = cardTimerState[cardId];
+      if (!card || !st || st.claimedInSession || st.remaining > 0) return;
+
+      const quizId = resolveQuizId();
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+      const gKey = `${quizId}::${card.id}`;
+      const isFirstClaim = !child.progress.claimed_cards[gKey];
+
+      st.claimedInSession = true;
+      sessionHints += 1;
+
+      if (isFirstClaim) {
+        child.progress.claimed_cards[gKey] = {
+          xp: card.xp_reward,
+          quizId,
+          cardId: card.id,
+          claimedAt: Date.now()
+        };
+      } else {
+        sessionQuestionXp += 5;
+      }
+
+      // Pulihkan +1 Nyawa jika nyawa sedang berkurang
+      let heartRestored = false;
+      if (sessionHearts < 3) {
+        sessionHearts += 1;
+        heartRestored = true;
+      }
+
+      // Cek apakah seluruh kartu dalam bab ini sudah diklaim untuk bonus +1 Tameng
+      const sameBabCards = materiCards.filter(c => c.bab === card.bab);
+      let shieldEarned = false;
+      if (!sessionCompletedBabs[card.bab] && sameBabCards.every(c => cardTimerState[c.id]?.claimedInSession)) {
+        sessionCompletedBabs[card.bab] = true;
+        sessionShields += 1;
+        shieldEarned = true;
+      }
+
+      // Cek apakah seluruh kartu kuis sudah pernah dibaca untuk Kutu Buku
+      const allQuizCardsRead = materiCards.every(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]));
+      if (allQuizCardsRead && !child.progress.badges.kutu_buku) {
+        child.progress.badges.kutu_buku = { unlockedAt: Date.now(), count: 1, lastQuizId: quizId };
+      }
+
+      const prevStat = child.progress.quiz_stats[quizId] || {};
+      const claimedCount = materiCards.filter(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`])).length;
+      child.progress.quiz_stats[quizId] = {
+        ...prevStat,
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        readCardsCount: claimedCount,
+        totalCardsCount: materiCards.length,
+        readAllMateri: allQuizCardsRead
+      };
+
+      StorageManager.save(store);
+      SoundFX.powerup();
+
+      const cardEl = document.getElementById(`mcard-${card.id}`);
+      if (cardEl) cardEl.classList.add("claimed");
+      const btn = document.getElementById(`btn-claim-${card.id}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.className = "btn-claim-materi claimed-btn";
+        btn.textContent = "✅ Bekal Terklaim (+1 💡 Petunjuk)";
+      }
+
+      // Update label shield bab
+      renderMateriCards();
+      updateHud();
+
+      const msgParts = [
+        isFirstClaim ? `+${card.xp_reward} XP & +1 💡 Petunjuk!` : `+5 XP Ulasan & +1 💡 Petunjuk!`
+      ];
+      if (heartRestored) msgParts.push("❤️ +1 Nyawa pulih!");
+      if (shieldEarned) msgParts.push("🛡️ Bab tuntas: +1 Tameng Nyawa!");
+      showToast(`🎒 ${msgParts.join(" • ")}`);
+
+      FirebaseSyncManager.pushChildProgress(store.active_child_id);
+    };
+
+    // =========================================================================
+    // 6. FASE 2: RENDER SOAL, PETUNJUK (50:50 / INTIP KATA), & CEK INSTAN
+    // =========================================================================
+    function getIndicatorMeta(indikatorNo) {
+      const found = (QUIZ_DATA.kisi_kisi || []).find(k => k.no === indikatorNo);
+      const bab = found ? found.bab : "Misi Soal";
+      return { bab, nama_misi: resolveMissionName(bab) };
+    }
+
+    function renderQuestions() {
+      const hideAction = quizMode === "ujian" ? "hidden-mode" : "";
+
+      // 1. Pilihan Ganda
+      const pgContainer = document.getElementById("section-pg");
+      const pgList = QUIZ_DATA.pilihan_ganda || [];
+      if (pgList.length > 0) {
+        pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
+          pgList.map(q => {
+            const meta = getIndicatorMeta(q.indikator);
+            const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
+              <label class="option-label" id="pg-${q.no}-lbl-${key}">
+                <input type="radio" name="pg-${q.no}" value="${key}" onchange="updateHud()" />
+                <span><strong>${key}.</strong> ${val}</span>
+              </label>
+            `).join("");
+
+            return `
+              <div class="question-card" id="card-pg-${q.no}">
+                <div class="q-header">
+                  <div class="q-header-left">
+                    <span class="q-num">Soal PG #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                    <button type="button" class="btn-hint" id="btn-hint-pg-${q.no}" onclick="useQuestionHint('pg', ${q.no})">💡 Petunjuk (50:50)</button>
+                  </div>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-pg-${q.no}"></div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="q-action-row ${hideAction}" id="act-pg-${q.no}">
+                  <button type="button" class="btn-outline btn-sm" onclick="checkSingleQuestion('pg', ${q.no})">✔ Kunci Jawaban Ini</button>
+                  <span class="inline-nudge" id="nudge-pg-${q.no}"></span>
+                </div>
+                <div class="explanation-box" id="exp-pg-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 2. Isian Singkat
+      const isianContainer = document.getElementById("section-isian");
+      const isianList = getIsianList();
+      if (isianList.length > 0) {
+        isianContainer.innerHTML = `<h2 class="section-title">Bagian B: Isian Singkat</h2>` +
+          isianList.map(q => {
+            const meta = getIndicatorMeta(q.indikator);
+            return `
+              <div class="question-card" id="card-isian-${q.no}">
+                <div class="q-header">
+                  <div class="q-header-left">
+                    <span class="q-num">Soal Isian #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                    <button type="button" class="btn-hint" id="btn-hint-isian-${q.no}" onclick="useQuestionHint('isian', ${q.no})">💡 Petunjuk</button>
+                  </div>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-isian-${q.no}"></div>
+                <input
+                  type="text"
+                  id="input-isian-${q.no}"
+                  placeholder="Ketik jawaban singkat di sini..."
+                  autocomplete="off"
+                  oninput="updateHud()"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault(); if(quizMode==='latihan') checkSingleQuestion('isian', ${q.no});}"
+                />
+                <div class="q-action-row ${hideAction}" id="act-isian-${q.no}">
+                  <button type="button" class="btn-outline btn-sm" onclick="checkSingleQuestion('isian', ${q.no})">✔ Kunci Jawaban Ini</button>
+                  <span class="inline-nudge" id="nudge-isian-${q.no}"></span>
+                </div>
+                <div class="explanation-box" id="exp-isian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 3. Uraian
+      const uraianContainer = document.getElementById("section-uraian");
+      const uraianList = getUraianList();
+      if (uraianList.length > 0) {
+        uraianContainer.innerHTML = `<h2 class="section-title">Bagian C: Uraian (Essay)</h2>` +
+          uraianList.map(q => {
+            essayScores[q.no] = 0;
+            const meta = getIndicatorMeta(q.indikator);
+            return `
+              <div class="question-card" id="card-uraian-${q.no}">
+                <div class="q-header">
+                  <div class="q-header-left">
+                    <span class="q-num">Soal Uraian #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                    <button type="button" class="btn-hint" id="btn-hint-uraian-${q.no}" onclick="useQuestionHint('uraian', ${q.no})">💡 Panduan</button>
+                  </div>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-uraian-${q.no}"></div>
+                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..." oninput="updateHud()"></textarea>
+                <div class="explanation-box" id="exp-uraian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      updateHud();
+    }
+
+    function buildFirstWordPeek(kunciUtama) {
+      const clean = (kunciUtama || "").trim();
+      if (!clean) return "";
+      const words = clean.split(/\s+/);
+      if (words.length >= 2) {
+        return `Kata pertama: <strong>"${words[0]} ..."</strong> (${words.length} kata)`;
+      }
+      const word = words[0];
+      const take = Math.max(1, Math.min(3, Math.ceil(word.length * 0.35)));
+      return `Huruf awal: <strong>"${word.slice(0, take)}..."</strong> (${word.length} huruf)`;
+    }
+
+    window.useQuestionHint = function(type, no) {
+      const qKey = `${type}-${no}`;
+      if (usedQuestionHints[qKey] || questionState[qKey]?.checked) return;
+
+      if (sessionHints <= 0) {
+        const counts = getClaimedCardsCountForCurrentQuiz();
+        if (counts.sessionCount < counts.total) {
+          const panel = document.getElementById("panel-materi");
+          panel.classList.add("open");
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("📖 Klaim Kartu Rangkuman Materi dulu yuk untuk mendapatkan 💡 Petunjuk gratis!", true);
+          return;
+        }
+        if (sessionQuestionXp >= 30) {
+          sessionQuestionXp -= 30;
+          sessionHints += 1;
+          showToast("⚡ 30 XP Sesi ditukar menjadi +1 💡 Petunjuk!");
+        } else {
+          const panel = document.getElementById("panel-materi");
+          panel.classList.add("open");
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("💡 Petunjuk habis! Buka Rangkuman Materi di atas untuk membaca kembali bekalmu.", true);
+          return;
+        }
+      }
+
+      let qObj = null;
+      if (type === "pg") qObj = (QUIZ_DATA.pilihan_ganda || []).find(x => x.no === no);
+      else if (type === "isian") qObj = getIsianList().find(x => x.no === no);
+      else if (type === "uraian") qObj = getUraianList().find(x => x.no === no);
+      if (!qObj) return;
+
+      sessionHints -= 1;
+      hintsUsedCount += 1;
+      usedQuestionHints[qKey] = true;
+      SoundFX.powerup();
+
+      const hintBtn = document.getElementById(`btn-hint-${type}-${no}`);
+      if (hintBtn) {
+        hintBtn.disabled = true;
+        hintBtn.textContent = "💡 Petunjuk Aktif";
+      }
+
+      const hintBox = document.getElementById(`hint-${type}-${no}`);
+      const baseHint = qObj.hint || "Ingat kembali konsep utama pada kartu rangkuman bab terkait.";
+
+      if (type === "pg") {
+        const wrongKeys = Object.keys(qObj.opsi).filter(k => k !== qObj.jawaban);
+        // Acak dan eliminasi 2 opsi salah (50:50)
+        for (let i = wrongKeys.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [wrongKeys[i], wrongKeys[j]] = [wrongKeys[j], wrongKeys[i]];
+        }
+        const toEliminate = wrongKeys.slice(0, Math.min(2, wrongKeys.length));
+        toEliminate.forEach(k => {
+          const lbl = document.getElementById(`pg-${no}-lbl-${k}`);
+          if (lbl) {
+            lbl.classList.add("opt-eliminated");
+            const inp = lbl.querySelector("input");
+            if (inp) {
+              if (inp.checked) inp.checked = false;
+              inp.disabled = true;
+            }
+          }
+        });
+        hintBox.innerHTML = `<strong>💡 Petunjuk &amp; 50:50:</strong> ${baseHint} <em style="display:block; margin-top:3px; font-size:0.82rem;">(2 pilihan yang kurang tepat telah disamarkan)</em>`;
+      } else if (type === "isian") {
+        const peek = buildFirstWordPeek(qObj.kunci_utama);
+        hintBox.innerHTML = `<strong>💡 Petunjuk:</strong> ${baseHint}<div style="margin-top:4px;">🔑 ${peek}</div>`;
+      } else {
+        hintBox.innerHTML = `<strong>💡 Panduan Poin Jawaban:</strong> ${baseHint}`;
+      }
+
+      hintBox.classList.add("visible");
+      updateHud();
+    };
+
+    function pickRandomMessage(arr, fallback) {
+      if (Array.isArray(arr) && arr.length > 0) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+      return fallback;
+    }
+
+    function evaluateSinglePG(q, applyFeedbackEffects) {
+      const qKey = `pg-${q.no}`;
+      const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
+      const userVal = selected ? selected.value : null;
+      const isRight = userVal === q.jawaban;
+
+      const card = document.getElementById(`card-pg-${q.no}`);
+      card.classList.remove("correct", "incorrect");
+      card.classList.add(isRight ? "correct" : "incorrect");
+
+      Object.keys(q.opsi).forEach(key => {
+        const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+        lbl.classList.remove("opt-correct", "opt-wrong");
+        if (key === q.jawaban) lbl.classList.add("opt-correct");
+        else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+      });
+
+      document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => { el.disabled = true; });
+      const actRow = document.getElementById(`act-pg-${q.no}`);
+      if (actRow) actRow.style.display = "none";
+      const hintBtn = document.getElementById(`btn-hint-pg-${q.no}`);
+      if (hintBtn) hintBtn.disabled = true;
+
+      const motiv = isRight
+        ? pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.benar, "Hebat! Jawabanmu tepat!")
+        : pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.salah_ramah, "Belum tepat, tidak apa-apa! Yuk pelajari pembahasannya.");
+
+      const exp = document.getElementById(`exp-pg-${q.no}`);
+      exp.innerHTML = `
+        <div class="status-tag ${isRight ? "ok" : "no"}">
+          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: ${userVal || "Kosong"}) — ${motiv}`}
+        </div>
+        <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+        <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+      `;
+      exp.classList.add("visible");
+
+      const wasRedeemed = isRemedialMode && questionState[qKey] && !questionState[qKey].isRight && isRight;
+      questionState[qKey] = {
+        checked: true,
+        isRight,
+        usedHint: Boolean(usedQuestionHints[qKey]),
+        redeemed: Boolean(questionState[qKey]?.redeemed || wasRedeemed)
+      };
+
+      if (applyFeedbackEffects) {
+        handleAnswerGamificationEffects(isRight, 10, wasRedeemed);
+      }
+      return isRight;
+    }
+
+    function evaluateSingleIsian(q, applyFeedbackEffects) {
+      const qKey = `isian-${q.no}`;
+      const inputEl = document.getElementById(`input-isian-${q.no}`);
+      const userRaw = inputEl ? inputEl.value : "";
+      const userNorm = normalizeText(userRaw);
+      const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
+      const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
+
+      if (inputEl) inputEl.disabled = true;
+      const actRow = document.getElementById(`act-isian-${q.no}`);
+      if (actRow) actRow.style.display = "none";
+      const hintBtn = document.getElementById(`btn-hint-isian-${q.no}`);
+      if (hintBtn) hintBtn.disabled = true;
+
+      const card = document.getElementById(`card-isian-${q.no}`);
+      card.classList.remove("correct", "incorrect");
+      card.classList.add(isRight ? "correct" : "incorrect");
+
+      const motiv = isRight
+        ? pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.benar, "Tepat sekali! Ingatanmu kuat!")
+        : pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.salah_ramah, "Hampir! Yuk cek kata kunci yang tepat di bawah ini.");
+
+      const exp = document.getElementById(`exp-isian-${q.no}`);
+      exp.innerHTML = `
+        <div class="status-tag ${isRight ? "ok" : "no"}">
+          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: "${userRaw || "Kosong"}") — ${motiv}`}
+        </div>
+        <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
+        <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+      `;
+      exp.classList.add("visible");
+
+      const wasRedeemed = isRemedialMode && questionState[qKey] && !questionState[qKey].isRight && isRight;
+      questionState[qKey] = {
+        checked: true,
+        isRight,
+        usedHint: Boolean(usedQuestionHints[qKey]),
+        redeemed: Boolean(questionState[qKey]?.redeemed || wasRedeemed)
+      };
+
+      if (applyFeedbackEffects) {
+        handleAnswerGamificationEffects(isRight, 15, wasRedeemed);
+      }
+      return isRight;
+    }
+
+    function handleAnswerGamificationEffects(isRight, baseXp, wasRedeemed) {
+      if (isRight) {
+        comboStreak += 1;
+        maxCombo = Math.max(maxCombo, comboStreak);
+        let gainedXp = wasRedeemed ? 10 : baseXp;
+        if (comboStreak >= 3) {
+          gainedXp += 10;
+          sessionQuestionXp += gainedXp;
+          SoundFX.combo(comboStreak);
+          const comboMsg = QUIZ_DATA.gamifikasi?.pesan_motivasi?.combo || "🔥 Combo Beruntun!";
+          showToast(`🔥 ${comboStreak}x COMBO! +${gainedXp} XP — ${comboMsg}`);
+        } else {
+          sessionQuestionXp += gainedXp;
+          SoundFX.ting();
+          showToast(wasRedeemed ? `🛠️ Soal berhasil ditebus! +${gainedXp} XP` : `✨ Benar! +${gainedXp} XP`);
+        }
+      } else {
+        comboStreak = 0;
+        SoundFX.boop();
+        if (!isRemedialMode) {
+          if (sessionShields > 0) {
+            sessionShields -= 1;
+            showToast("🛡️ Tameng Nyawa melindungimu! Nyawamu tetap utuh.", true);
+          } else if (sessionHearts > 0) {
+            sessionHearts -= 1;
+            if (sessionHearts === 0) {
+              showToast("💛 Nyawa habis, tapi TIDAK Game Over! Terus lanjut sampai tuntas atau klaim Kartu Materi untuk +1 ❤️.", true);
+            } else {
+              showToast("💡 Belum tepat. Baca pembahasannya ya, kamu pasti bisa di soal berikutnya!", true);
+            }
+          }
+        }
+      }
+      updateHud();
+    }
+
+    window.checkSingleQuestion = function(type, no) {
+      const qKey = `${type}-${no}`;
+      if (questionState[qKey]?.checked) return;
+
+      if (type === "pg") {
+        const q = (QUIZ_DATA.pilihan_ganda || []).find(x => x.no === no);
+        if (!q) return;
+        const selected = document.querySelector(`input[name="pg-${no}"]:checked`);
+        const nudge = document.getElementById(`nudge-pg-${no}`);
+        if (!selected) {
+          if (nudge) nudge.textContent = "👆 Pilih salah satu jawaban dulu ya!";
+          return;
+        }
+        if (nudge) nudge.textContent = "";
+        evaluateSinglePG(q, true);
+      } else if (type === "isian") {
+        const q = getIsianList().find(x => x.no === no);
+        if (!q) return;
+        const inp = document.getElementById(`input-isian-${no}`);
+        const nudge = document.getElementById(`nudge-isian-${no}`);
+        if (!inp || inp.value.trim().length === 0) {
+          if (nudge) nudge.textContent = "✍️ Ketik jawabanmu dulu ya!";
+          return;
+        }
+        if (nudge) nudge.textContent = "";
+        evaluateSingleIsian(q, true);
+      }
+    };
+
+    // =========================================================================
+    // 7. FASE 3: EVALUASI AKHIR, LENCANA, SKOR URAIAN, & MISI PERBAIKAN
+    // =========================================================================
+    function checkAnswers(options = {}) {
+      const silentEssayUpdate = Boolean(options.silentEssayUpdate);
+      const wasSubmittedBefore = isSubmitted;
+
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      let wrongObjectiveCount = 0;
+      const kisiStats = {};
+      (QUIZ_DATA.kisi_kisi || []).forEach(k => {
+        kisiStats[k.no] = { no: k.no, total: 0, correct: 0, indikator: k.indikator, bab: k.bab };
+      });
+
+      // Evaluasi Pilihan Ganda
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        const qKey = `pg-${q.no}`;
+        let isRight = false;
+        if (questionState[qKey]?.checked) {
+          isRight = questionState[qKey].isRight;
+        } else {
+          isRight = evaluateSinglePG(q, false);
+          if (isRight) {
+            comboStreak += 1;
+            maxCombo = Math.max(maxCombo, comboStreak);
+            sessionQuestionXp += 10 + (comboStreak >= 3 ? 5 : 0);
+          } else {
+            comboStreak = 0;
+            if (!isRemedialMode) {
+              if (sessionShields > 0) sessionShields -= 1;
+              else if (sessionHearts > 0) sessionHearts -= 1;
+            }
+          }
+        }
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) pgCorrect++;
+        else wrongObjectiveCount++;
+      });
+
+      // Evaluasi Isian Singkat
+      getIsianList().forEach(q => {
+        const qKey = `isian-${q.no}`;
+        let isRight = false;
+        if (questionState[qKey]?.checked) {
+          isRight = questionState[qKey].isRight;
+        } else {
+          isRight = evaluateSingleIsian(q, false);
+          if (isRight) {
+            comboStreak += 1;
+            maxCombo = Math.max(maxCombo, comboStreak);
+            sessionQuestionXp += 15 + (comboStreak >= 3 ? 5 : 0);
+          } else {
+            comboStreak = 0;
+            if (!isRemedialMode) {
+              if (sessionShields > 0) sessionShields -= 1;
+              else if (sessionHearts > 0) sessionHearts -= 1;
+            }
+          }
+        }
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) isianCorrect++;
+        else wrongObjectiveCount++;
+      });
+
+      // Tampilkan Kunci & Rubrik Uraian tanpa merusak tombol skor aktif
+      getUraianList().forEach(q => {
+        const inputEl = document.getElementById(`input-uraian-${q.no}`);
+        if (inputEl) inputEl.disabled = true;
+        const hintBtn = document.getElementById(`btn-hint-uraian-${q.no}`);
+        if (hintBtn) hintBtn.disabled = true;
+
+        const exp = document.getElementById(`exp-uraian-${q.no}`);
+        if (!exp.classList.contains("visible")) {
+          const activeVal = essayScores[q.no] || 0;
+          let scoreButtons = "";
+          for (let s = 0; s <= q.skor_maksimal; s++) {
+            scoreButtons += `<button type="button" class="btn-essay-score ${s === activeVal ? "active" : ""}" data-score-val="${s}" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
+          }
+          const rubrikText = q.rubrik || q.pembahasan;
+          exp.innerHTML = `
+            <div><strong>Jawaban Ideal:</strong> ${q.jawaban_ideal}</div>
+            <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${rubrikText}</div>
+            <div class="essay-self-score">
+              <span><strong>Nilai Mandiri (0–${q.skor_maksimal}):</strong></span>
+              ${scoreButtons}
+            </div>
+          `;
+          exp.classList.add("visible");
+        }
+      });
+
+      // Bonus ketelitian nyawa utuh saat pertama kali selesai
+      if (!wasSubmittedBefore && sessionHearts === 3) {
+        sessionQuestionXp += 30;
+      }
+
+      if (isRemedialMode) {
+        isRemedialMode = false;
+        document.getElementById("remedial-banner").classList.remove("visible");
+        document.querySelectorAll(".question-card.hidden-remedial").forEach(el => {
+          el.classList.remove("hidden-remedial");
+        });
+        document.getElementById("btn-submit").textContent = "✅ Selesai & Hitung Skor Akhir";
+      }
+
+      isSubmitted = true;
+      updateScoreBoard(pgCorrect, isianCorrect, kisiStats, wrongObjectiveCount, silentEssayUpdate);
+
+      const resPanel = document.getElementById("result-panel");
+      resPanel.classList.add("visible");
+      if (!silentEssayUpdate) {
+        SoundFX.fanfare();
+        resPanel.scrollIntoView({ behavior: "smooth" });
+      }
+      updateHud();
+    }
+
+    window.setEssayScore = function(no, val, btnEl) {
+      essayScores[no] = val;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(".btn-essay-score").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      if (isSubmitted) {
+        checkAnswers({ silentEssayUpdate: true });
+      }
+    };
+
+    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats, wrongObjectiveCount, silentEssayUpdate) {
+      const totalPG = (QUIZ_DATA.pilihan_ganda || []).length;
+      const totalIsian = getIsianList().length;
+      const uraianList = getUraianList();
+
+      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const maxPoints = (totalPG * 1) + (totalIsian * 2) + maxEssay;
+      const earnedEssay = Object.values(essayScores).reduce((a, b) => a + b, 0);
+      const earnedPoints = (pgCorrect * 1) + (isianCorrect * 2) + earnedEssay;
+      const finalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
+
+      if (!hasStartedRemedial) {
+        initialScoreSnapshot = finalScore;
+      }
+
+      const quizId = resolveQuizId();
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+
+      const allQuizCardsRead = materiCards.length > 0 &&
+        materiCards.every(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]));
+      const anyRedeemed = Object.values(questionState).some(s => Boolean(s.redeemed));
+
+      // Evaluasi 6 Lencana Pencapaian
+      const sessionBadges = [];
+      if (allQuizCardsRead) sessionBadges.push("kutu_buku");
+      if (totalPG > 0 && pgCorrect === totalPG) sessionBadges.push("penembak_jitu");
+      if (maxCombo >= 5) sessionBadges.push("bintang_combo");
+      if (sessionHearts === 3) sessionBadges.push("perisai_tangguh");
+      if (hasStartedRemedial && anyRedeemed) sessionBadges.push("pantang_menyerah");
+      if (finalScore >= 85 && allQuizCardsRead) sessionBadges.push("master_kisi");
+
+      const now = Date.now();
+      sessionBadges.forEach(bid => {
+        if (!child.progress.badges[bid]) {
+          child.progress.badges[bid] = { unlockedAt: now, count: 1, lastQuizId: quizId };
+        } else if (!silentEssayUpdate) {
+          child.progress.badges[bid].lastQuizId = quizId;
+        }
+      });
+
+      // Kisi-kisi yang masih lemah (< 75%)
+      const weakIndicators = Object.values(kisiStats)
+        .filter(st => st.total > 0 && Math.round((st.correct / st.total) * 100) < 75)
+        .map(st => ({
+          no: st.no,
+          indikator: st.indikator,
+          bab: st.bab,
+          pct: Math.round((st.correct / st.total) * 100)
+        }));
+
+      const durationSec = Math.max(5, Math.round((now - sessionStartTime) / 1000));
+      const masterQualified = Boolean(finalScore >= 85 && allQuizCardsRead);
+
+      // Catat ke session_logs[currentSessionId]
+      const existingLog = child.session_logs[currentSessionId];
+      child.session_logs[currentSessionId] = {
+        id: currentSessionId,
+        quizId,
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        mode: quizMode,
+        timestamp: existingLog?.timestamp || now,
+        updatedAt: now,
+        durationSec: existingLog ? Math.max(existingLog.durationSec, durationSec) : durationSec,
+        initialScore: initialScoreSnapshot ?? finalScore,
+        finalScore,
+        remediated: Boolean(hasStartedRemedial),
+        pgCorrect,
+        pgTotal: totalPG,
+        isianCorrect,
+        isianTotal: totalIsian,
+        essayPoints: earnedEssay,
+        essayMax: maxEssay,
+        xpEarned: sessionQuestionXp,
+        hintsUsed: hintsUsedCount,
+        maxCombo,
+        heartsLeft: sessionHearts,
+        readAllMateri: allQuizCardsRead,
+        masterQualified,
+        badgesUnlocked: sessionBadges,
+        weakIndicators
+      };
+
+      // Perbarui quiz_stats[quizId]
+      const prevStat = child.progress.quiz_stats[quizId] || {};
+      const readCardsCount = materiCards.filter(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`])).length;
+      child.progress.quiz_stats[quizId] = {
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        bestScore: Math.max(prevStat.bestScore || 0, finalScore),
+        lastInitialScore: initialScoreSnapshot ?? finalScore,
+        lastFinalScore: finalScore,
+        remediatedScore: hasStartedRemedial ? Math.max(prevStat.remediatedScore || 0, finalScore) : (prevStat.remediatedScore || 0),
+        attempts: existingLog ? (prevStat.attempts || 1) : (prevStat.attempts || 0) + 1,
+        readCardsCount,
+        totalCardsCount: materiCards.length,
+        readAllMateri: Boolean(prevStat.readAllMateri || allQuizCardsRead),
+        masterAchieved: Boolean(prevStat.masterAchieved || masterQualified),
+        weakIndicators,
+        lastPlayedAt: now
+      };
+
+      // Catat daily_log
+      const todayKey = new Date(now).toISOString().slice(0, 10);
+      const todayLogs = Object.values(child.session_logs).filter(l => new Date(l.timestamp).toISOString().slice(0, 10) === todayKey);
+      child.progress.daily_log[todayKey] = {
+        sessions: todayLogs.length,
+        minutes: Math.max(1, Math.round(todayLogs.reduce((a, b) => a + (b.durationSec || 0), 0) / 60)),
+        xpEarned: todayLogs.reduce((a, b) => a + (b.xpEarned || 0), 0)
+      };
+
+      const savedStore = StorageManager.save(store);
+      const updatedChild = StorageManager.getActiveChild(savedStore);
+      const theme = detectJenjangTheme();
+      const totalXp = StorageManager.computeChildTotalXp(updatedChild);
+      const lvl = calculateLevel(totalXp, theme);
+
+      // Render Score Hero
+      document.getElementById("final-score").textContent = finalScore;
+      const compareWrap = document.getElementById("score-compare-wrap");
+      if (hasStartedRemedial && initialScoreSnapshot !== null) {
+        compareWrap.innerHTML = `<span class="score-compare-pill">📈 Skor Awal: ${initialScoreSnapshot} → Skor Setelah Perbaikan: ${finalScore}</span>`;
+      } else {
+        compareWrap.innerHTML = "";
+      }
+
+      let predicate = QUIZ_DATA.gamifikasi?.pesan_motivasi?.selesai || "Terus semangat berlatih!";
+      if (finalScore >= 85) {
+        predicate = allQuizCardsRead
+          ? "👑 Luar Biasa! Kamu meraih kualifikasi MASTER KISI-KISI pada sesi ini!"
+          : "🌟 Sangat Baik! Klaim seluruh Kartu Rangkuman Materi agar gelar Master Kisi-Kisi terbuka!";
+      } else if (finalScore >= 70) {
+        predicate = "👍 Baik! Yuk gunakan Misi Perbaikan untuk menebus nomor yang masih keliru.";
+      } else {
+        predicate = "💪 Awal yang bagus! Pelajari pembahasan di atas lalu klik Ulangi Soal yang Salah Saja.";
+      }
+      document.getElementById("score-predicate").textContent = predicate;
+      document.getElementById("xp-earned-summary").textContent =
+        `+${sessionQuestionXp} XP dari Misi Soal • Total Kumulatif: ${totalXp} XP (${lvl.icon} Lv.${lvl.level} ${lvl.title})`;
+
+      // Render CTA Misi Perbaikan
+      const remBox = document.getElementById("remedial-cta-box");
+      if (wrongObjectiveCount > 0) {
+        remBox.classList.add("visible");
+        document.getElementById("remedial-cta-title").textContent =
+          `🛠️ Ada ${wrongObjectiveCount} Soal Objektif yang Bisa Ditebus!`;
+        document.getElementById("remedial-cta-desc").textContent =
+          "Baca pembahasannya terlebih dahulu, lalu perbaiki khusus nomor yang keliru untuk meraih bonus XP dan lencana Pantang Menyerah.";
+      } else {
+        remBox.classList.remove("visible");
+      }
+
+      // Render Koleksi Lencana
+      document.getElementById("result-badges-grid").innerHTML = BADGE_CATALOG.map(b => {
+        const unlockedNow = sessionBadges.includes(b.id);
+        const unlockedEver = Boolean(updatedChild.progress.badges[b.id]);
+        return `
+          <div class="badge-card ${unlockedNow || unlockedEver ? "unlocked" : ""}">
+            <div class="badge-icon">${b.icon}</div>
+            <div class="badge-info">
+              <strong>${b.name} ${unlockedNow ? "✨" : (unlockedEver ? "✔" : "🔒")}</strong>
+              <span>${b.desc}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Offline Companion Progress
+      const cycleStats = StorageManager.getMasterCycleStats(updatedChild);
+      document.getElementById("companion-mini-card").innerHTML = `
+        <strong>🎁 Misi Hadiah Rumah (Siklus #${cycleStats.currentCycle}): ${cycleStats.cycleProgress} / 3 Sesi Master Kisi-Kisi</strong>
+        <div style="margin-top:4px;">
+          Kesepakatan Hadiah: <em>"${cycleStats.rewardText}"</em>.
+          ${masterQualified
+            ? "✅ Sesi ini tercatat sebagai Sesi Master Kisi-Kisi!"
+            : "💡 Raih skor minimal 85 & klaim seluruh kartu rangkuman untuk menambah progres hadiah rumah."}
+        </div>
+      `;
+
+      // Render Breakdown
+      document.getElementById("score-breakdown").innerHTML = `
+        <div class="stat-box"><span>Pilihan Ganda</span><strong>${pgCorrect} / ${totalPG}</strong></div>
+        <div class="stat-box"><span>Isian Singkat</span><strong>${isianCorrect} / ${totalIsian}</strong></div>
+        ${uraianList.length > 0 ? `<div class="stat-box"><span>Poin Uraian (Mandiri)</span><strong>${earnedEssay} / ${maxEssay}</strong></div>` : ""}
+        <div class="stat-box"><span>Combo Tertinggi</span><strong>🔥 ${maxCombo}x</strong></div>
+      `;
+
+      // Render Tabel Kisi-Kisi
+      document.getElementById("rekap-kisi-tbody").innerHTML = Object.values(kisiStats).map(st => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const badgeColor = pct >= 75 ? "color:var(--success-border);" : "color:var(--error-border);";
+        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong style="${badgeColor}">${pct}%</strong></td></tr>`;
+      }).join("");
+
+      // Sinkronkan ke Firebase di latar belakang
+      FirebaseSyncManager.pushChildProgress(savedStore.active_child_id, currentSessionId);
+    }
+
+    function startRemedialMission() {
+      hasStartedRemedial = true;
+      isRemedialMode = true;
+      showAllDuringRemedial = false;
+      comboStreak = 0;
+      if (sessionHearts < 1) sessionHearts = 1;
+
+      let firstWrongCard = null;
+
+      // Buka kunci hanya pada soal PG yang salah
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        const qKey = `pg-${q.no}`;
+        const card = document.getElementById(`card-pg-${q.no}`);
+        if (questionState[qKey]?.isRight) {
+          card.classList.add("hidden-remedial");
+        } else {
+          if (!firstWrongCard) firstWrongCard = card;
+          questionState[qKey] = { ...questionState[qKey], checked: false };
+          card.classList.remove("correct", "incorrect", "hidden-remedial");
+          Object.keys(q.opsi).forEach(key => {
+            const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+            lbl.classList.remove("opt-correct", "opt-wrong", "opt-eliminated");
+          });
+          document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => {
+            el.disabled = false;
+            el.checked = false;
+          });
+          const exp = document.getElementById(`exp-pg-${q.no}`);
+          exp.classList.remove("visible");
+          const actRow = document.getElementById(`act-pg-${q.no}`);
+          if (actRow && quizMode === "latihan") actRow.style.display = "flex";
+        }
+      });
+
+      // Buka kunci hanya pada soal Isian yang salah
+      getIsianList().forEach(q => {
+        const qKey = `isian-${q.no}`;
+        const card = document.getElementById(`card-isian-${q.no}`);
+        if (questionState[qKey]?.isRight) {
+          card.classList.add("hidden-remedial");
+        } else {
+          if (!firstWrongCard) firstWrongCard = card;
+          questionState[qKey] = { ...questionState[qKey], checked: false };
+          card.classList.remove("correct", "incorrect", "hidden-remedial");
+          const inp = document.getElementById(`input-isian-${q.no}`);
+          if (inp) {
+            inp.disabled = false;
+            inp.value = "";
+          }
+          const exp = document.getElementById(`exp-isian-${q.no}`);
+          exp.classList.remove("visible");
+          const actRow = document.getElementById(`act-isian-${q.no}`);
+          if (actRow && quizMode === "latihan") actRow.style.display = "flex";
+        }
+      });
+
+      // Sembunyikan uraian sementara saat fokus remidi objektif
+      getUraianList().forEach(q => {
+        const card = document.getElementById(`card-uraian-${q.no}`);
+        if (card) card.classList.add("hidden-remedial");
+      });
+
+      document.getElementById("remedial-banner").classList.add("visible");
+      document.getElementById("btn-toggle-show-all").textContent = "👁️ Tampilkan Semua Soal";
+      document.getElementById("btn-submit").textContent = "✅ Selesai Misi Perbaikan & Perbarui Skor";
+      document.getElementById("result-panel").classList.remove("visible");
+
+      SoundFX.powerup();
+      updateHud();
+      showToast("🛠️ Misi Perbaikan dimulai! Tebus soal yang masih keliru untuk meraih lencana Pantang Menyerah!");
+
+      if (firstWrongCard) {
+        firstWrongCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function setQuizMode(mode) {
+      quizMode = mode === "ujian" ? "ujian" : "latihan";
+      const store = StorageManager.load();
+      store.preferences.quiz_mode = quizMode;
+      StorageManager.save(store);
+
+      document.querySelectorAll(".q-action-row").forEach(row => {
+        const idParts = row.id.replace("act-", "");
+        if (questionState[idParts]?.checked) {
+          row.style.display = "none";
+        } else {
+          row.classList.toggle("hidden-mode", quizMode === "ujian");
+          row.style.display = quizMode === "ujian" ? "none" : "flex";
+        }
+      });
+
+      updateHud();
+      showToast(
+        quizMode === "latihan"
+          ? "🎯 Mode Latihan Aktif: Klik 'Kunci Jawaban Ini' di tiap soal untuk cek jawaban & Combo langsung!"
+          : "📝 Mode Ujian Akhir Aktif: Jawab seluruh soal lalu periksa sekaligus di bagian bawah."
+      );
+    }
+
+    function resetFullQuiz() {
+      isSubmitted = false;
+      isRemedialMode = false;
+      hasStartedRemedial = false;
+      showAllDuringRemedial = false;
+      Object.keys(questionState).forEach(k => delete questionState[k]);
+      Object.keys(usedQuestionHints).forEach(k => delete usedQuestionHints[k]);
+
+      sessionHearts = 3;
+      comboStreak = 0;
+      maxCombo = 0;
+      hintsUsedCount = 0;
+      sessionQuestionXp = 0;
+      initialScoreSnapshot = null;
+      sessionStartTime = Date.now();
+      currentSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+      // Beri bekal ulang dari kartu yang sudah diklaim pada sesi ini
+      const claimedInSessionCount = Object.values(cardTimerState).filter(s => s.claimedInSession).length;
+      sessionHints = claimedInSessionCount;
+
+      document.getElementById("remedial-banner").classList.remove("visible");
+      document.getElementById("result-panel").classList.remove("visible");
+      document.getElementById("btn-submit").textContent = "✅ Selesai & Hitung Skor Akhir";
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 8. MODAL PROFIL ANAK & SINKRONISASI KELUARGA
+    // =========================================================================
+    function openProfileModal() {
+      const store = StorageManager.load();
+      const listEl = document.getElementById("modal-child-list");
+      listEl.innerHTML = Object.values(store.children).map(c => {
+        const xp = StorageManager.computeChildTotalXp(c);
+        const isActive = c.profile.id === store.active_child_id;
+        return `
+          <button type="button" class="child-option-btn ${isActive ? "active" : ""}" onclick="selectChildProfile('${c.profile.id}')">
+            <span>${c.profile.avatar || "🦊"} <strong>${c.profile.name}</strong> (${c.profile.grade || "SD"})</span>
+            <span>${xp} XP ${isActive ? "✔" : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("modal-family-code").value = store.family_code || "";
+      const st = FirebaseSyncManager.getStatus();
+      const noteEl = document.getElementById("modal-sync-note");
+      if (st === "permission_denied") {
+        noteEl.textContent = "⚠️ Cloud menolak akses. Buka Dashboard Keluarga di Daftar Isi untuk panduan mengaktifkan Rules /edu_gamifikasi.";
+      } else if (store.family_code) {
+        noteEl.textContent = `Terhubung ke kode keluarga: ${store.family_code}. Progres tersimpan lokal & disinkronkan otomatis.`;
+      } else {
+        noteEl.textContent = "Opsional: Isi Kode Keluarga yang sama dengan HP Orang Tua untuk pantauan jarak jauh.";
+      }
+
+      document.getElementById("profile-modal").classList.add("open");
+    }
+
+    window.selectChildProfile = function(childId) {
+      const store = StorageManager.load();
+      if (!store.children[childId]) return;
+      store.active_child_id = childId;
+      StorageManager.save(store);
+      syncIndexLinks();
+
+      // Reset timer state sesuai profil anak terpilih
+      Object.keys(cardTimerState).forEach(k => delete cardTimerState[k]);
+      Object.keys(sessionCompletedBabs).forEach(k => delete sessionCompletedBabs[k]);
+      sessionShields = 0;
+      sessionHints = 0;
+      renderMateriCards();
+      resetFullQuiz();
+      document.getElementById("profile-modal").classList.remove("open");
+      showToast(`👋 Profil aktif berganti ke ${store.children[childId].profile.name}!`);
+    };
+
+    function bindEvents() {
+      document.getElementById("quiz-form").addEventListener("submit", e => e.preventDefault());
+
+      const toggleMateri = () => {
+        const panel = document.getElementById("panel-materi");
+        panel.classList.toggle("open");
+        if (panel.classList.contains("open")) {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      };
+
+      document.getElementById("btn-toggle-materi").addEventListener("click", toggleMateri);
+      document.getElementById("btn-welcome-materi").addEventListener("click", () => {
+        const panel = document.getElementById("panel-materi");
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("btn-toggle-kisi").addEventListener("click", () => {
+        document.getElementById("panel-kisi").classList.toggle("open");
+      });
+
+      document.getElementById("btn-submit").addEventListener("click", () => checkAnswers());
+      document.getElementById("btn-reset").addEventListener("click", resetFullQuiz);
+      document.getElementById("btn-start-remedial").addEventListener("click", startRemedialMission);
+
+      document.getElementById("btn-toggle-show-all").addEventListener("click", () => {
+        showAllDuringRemedial = !showAllDuringRemedial;
+        document.getElementById("btn-toggle-show-all").textContent =
+          showAllDuringRemedial ? "🎯 Hanya Tampilkan Soal Salah" : "👁️ Tampilkan Semua Soal";
+
+        (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+          if (questionState[`pg-${q.no}`]?.isRight) {
+            document.getElementById(`card-pg-${q.no}`).classList.toggle("hidden-remedial", !showAllDuringRemedial);
+          }
+        });
+        getIsianList().forEach(q => {
+          if (questionState[`isian-${q.no}`]?.isRight) {
+            document.getElementById(`card-isian-${q.no}`).classList.toggle("hidden-remedial", !showAllDuringRemedial);
+          }
+        });
+      });
+
+      document.getElementById("mode-btn-latihan").addEventListener("click", () => setQuizMode("latihan"));
+      document.getElementById("mode-btn-ujian").addEventListener("click", () => setQuizMode("ujian"));
+
+      document.getElementById("btn-mute").addEventListener("click", () => {
+        const store = StorageManager.load();
+        store.preferences.muted = !store.preferences.muted;
+        StorageManager.save(store);
+        updateHud();
+        if (!store.preferences.muted) SoundFX.ting();
+      });
+
+      document.getElementById("btn-open-profile").addEventListener("click", openProfileModal);
+      document.getElementById("btn-sync-status").addEventListener("click", openProfileModal);
+      document.getElementById("btn-close-modal").addEventListener("click", () => {
+        document.getElementById("profile-modal").classList.remove("open");
+      });
+
+      document.getElementById("btn-save-family-code").addEventListener("click", async () => {
+        const raw = document.getElementById("modal-family-code").value;
+        const clean = StorageManager.sanitizeFamilyCode(raw);
+        const store = StorageManager.load();
+        store.family_code = clean;
+        StorageManager.save(store);
+        syncIndexLinks();
+        updateHud();
+        if (clean) {
+          document.getElementById("modal-sync-note").textContent = "🔄 Menghubungkan ke Firebase Cloud...";
+          await FirebaseSyncManager.pullFamily(clean);
+          await FirebaseSyncManager.pushChildProgress(store.active_child_id);
+          renderMateriCards();
+          updateHud();
+          openProfileModal();
+        } else {
+          document.getElementById("modal-sync-note").textContent = "Mode penyimpanan lokal aktif.";
+        }
+      });
+    }
+
+    async function init() {
+      applyUrlParamsToStore();
+      const store = StorageManager.load();
+      quizMode = store.preferences.quiz_mode || "latihan";
+
+      FirebaseSyncManager.onStatus(st => updateSyncPill(st));
+      syncIndexLinks();
+
+      document.title = QUIZ_DATA.judul;
+      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
+      document.getElementById("quiz-meta").innerHTML = `
+        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
+        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
+        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
+      `;
+
+      document.getElementById("kisi-tbody").innerHTML = (QUIZ_DATA.kisi_kisi || []).map(k => `
+        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
+      `).join("");
+
+      materiCards = normalizeMateriCards();
+      renderMateriCards();
+
+      // Buka otomatis panel Bekal Rangkuman jika anak belum mengklaim semua kartu di profilnya
+      const counts = getClaimedCardsCountForCurrentQuiz();
+      if (counts.permanentCount < counts.total) {
+        document.getElementById("panel-materi").classList.add("open");
+      }
+
+      renderQuestions();
+      bindEvents();
+      updateHud();
+
+      if (store.family_code) {
+        await FirebaseSyncManager.flushQueue();
+        await FirebaseSyncManager.pullFamily(store.family_code);
+        syncIndexLinks();
+        renderMateriCards();
+        updateHud();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
