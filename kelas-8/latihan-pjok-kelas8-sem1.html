@@ -1,0 +1,3795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal Interaktif</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --accent-soft: #fef3c7;
+      --purple-soft: #f3e8ff;
+      --purple-text: #6b21a8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 12px 14px 64px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* Sticky Gamification HUD */
+    .gamification-hud {
+      position: sticky;
+      top: 8px;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hud-profile-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .child-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .child-pill:hover { background: #dbeafe; }
+    .sync-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .sync-pill.sync-ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .sync-pill.sync-warn { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple-soft);
+      color: var(--purple-text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+    .xp-mini-bar {
+      width: 64px;
+      height: 7px;
+      background: rgba(107, 33, 168, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .xp-mini-fill {
+      height: 100%;
+      background: #7e22ce;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .hud-stats-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .stat-chip.hearts { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .stat-chip.shields { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .stat-chip.hints { background: var(--accent-soft); border-color: #fcd34d; color: #92400e; }
+    .stat-chip.combo {
+      background: linear-gradient(135deg, #fef3c7, #ffedd5);
+      border-color: #fb923c;
+      color: #c2410c;
+      display: none;
+    }
+    .stat-chip.combo.active {
+      display: inline-flex;
+      animation: popScale 0.32s ease;
+    }
+    .hud-btn-icon {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .hud-btn-icon:hover { background: #f1f5f9; }
+
+    .hud-bottom {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 160px;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .progress-label {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: 2px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 999px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .hud-toast {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .hud-toast.warn {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .hud-toast.visible { display: block; }
+
+    /* Header & Welcome Banner */
+    .header-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .header-card h1 { margin: 0 0 8px; font-size: 1.45rem; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .adventure-welcome {
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .welcome-text strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+    .welcome-text span {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    button, .btn-link {
+      cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-amber { background: var(--accent); color: #fff; }
+    .btn-amber:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
+    .btn-sm { padding: 6px 12px; font-size: 0.83rem; }
+    .btn-lg { padding: 13px 24px; font-size: 1.02rem; }
+
+    /* Collapsible Panels & Interactive Materi Cards */
+    .collapsible-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .collapsible-panel.open { display: block; }
+    .collapsible-panel h2 { margin-top: 0; font-size: 1.22rem; color: var(--primary-dark); }
+
+    .materi-intro-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+    .bab-mission-group {
+      margin-bottom: 20px;
+    }
+    .bab-mission-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .bab-mission-header h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--text);
+    }
+    .shield-reward-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .shield-reward-tag.done {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: #86efac;
+    }
+
+    .materi-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 14px;
+    }
+    .materi-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .materi-card.claimed {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .materi-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .misi-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .materi-card h4 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+    .materi-card-body {
+      font-size: 0.91rem;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
+    .btn-claim-materi {
+      width: 100%;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.85rem;
+      padding: 9px 12px;
+    }
+    .btn-claim-materi.waiting {
+      background: #f1f5f9;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .btn-claim-materi.ready {
+      background: #16a34a;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+    }
+    .btn-claim-materi.claimed-btn {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+
+    /* Remedial Banner */
+    .remedial-banner {
+      display: none;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .remedial-banner.visible { display: flex; }
+
+    /* Questions */
+    .section-title {
+      font-size: 1.18rem;
+      margin: 26px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .question-card.correct { border-color: var(--success-border); background: #fafffc; }
+    .question-card.incorrect { border-color: var(--error-border); background: #fffafa; }
+    .question-card.hidden-remedial { display: none; }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .q-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-num { font-weight: 700; color: var(--primary); }
+    .q-badge {
+      font-size: 0.76rem;
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .btn-hint {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-weight: 700;
+    }
+    .btn-hint:hover:not(:disabled) { background: #fde68a; }
+
+    .q-text { font-weight: 500; margin-bottom: 14px; }
+
+    .hint-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      font-size: 0.89rem;
+      color: #78350f;
+    }
+    .hint-box.visible { display: block; }
+
+    .options-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.2s;
+    }
+    .option-label:hover { background: #f8fafc; }
+    .option-label.opt-eliminated {
+      opacity: 0.42;
+      text-decoration: line-through;
+      background: #f1f5f9;
+      pointer-events: none;
+    }
+    .option-label.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+    .option-label.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 85px; resize: vertical; }
+
+    .q-action-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .q-action-row.hidden-mode { display: none; }
+    .inline-nudge {
+      font-size: 0.83rem;
+      color: #b45309;
+      font-weight: 600;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      font-size: 0.92rem;
+    }
+    .explanation-box.visible { display: block; }
+    .status-tag {
+      display: inline-block;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .status-tag.ok { color: var(--success-border); }
+    .status-tag.no { color: var(--error-border); }
+
+    .essay-self-score {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #93c5fd;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-essay-score {
+      padding: 5px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .btn-essay-score.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .action-footer {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Result Panel, Badges & Companion */
+    .result-panel {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 28px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.1);
+    }
+    .result-panel.visible { display: block; }
+    .score-hero {
+      text-align: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #bfdbfe;
+    }
+    .score-number { font-size: 2.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .score-compare-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .xp-earned-summary {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--purple-text);
+      font-weight: 700;
+    }
+
+    .remedial-cta-box {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .remedial-cta-box.visible { display: flex; }
+
+    .badges-section {
+      margin-bottom: 22px;
+    }
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .badge-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      opacity: 0.58;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      background: #fefce8;
+      border-color: #facc15;
+      box-shadow: 0 2px 6px rgba(234, 179, 8, 0.12);
+    }
+    .badge-icon { font-size: 1.65rem; line-height: 1; }
+    .badge-info strong { display: block; font-size: 0.88rem; }
+    .badge-info span { font-size: 0.77rem; color: var(--muted); }
+
+    .companion-mini-card {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 20px;
+      font-size: 0.89rem;
+      color: #14532d;
+    }
+
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.25rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; }
+
+    /* Profile & Sync Quick Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.2);
+    }
+    .modal-card h3 { margin: 0 0 8px; }
+    .child-list-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .child-option-btn {
+      justify-content: space-between;
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .child-option-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.88); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sticky Gamification Status Bar -->
+    <div class="gamification-hud" id="gamification-hud">
+      <div class="hud-top">
+        <div class="hud-profile-group">
+          <button type="button" class="child-pill" id="btn-open-profile" title="Ganti Profil Anak / Kode Keluarga">
+            <span id="hud-child-avatar">🦊</span>
+            <span id="hud-child-name">Petualang</span>
+          </button>
+          <div class="level-pill" id="hud-level-pill">
+            <span id="hud-level-title">🌱 Lv.1 Penjelajah Pemula</span>
+            <span class="xp-mini-bar"><span class="xp-mini-fill" id="hud-xp-fill" style="width:0%"></span></span>
+            <span id="hud-xp-text">0 XP</span>
+          </div>
+          <button type="button" class="sync-pill" id="btn-sync-status" title="Status Sinkronisasi Cloud Keluarga">
+            📴 Lokal
+          </button>
+        </div>
+
+        <div class="hud-stats-group">
+          <div class="stat-chip hearts" id="hud-hearts" title="Nyawa Ketelitian (Tanpa Game Over!)">❤️❤️❤️</div>
+          <div class="stat-chip shields" id="hud-shields" title="Tameng Pelindung Nyawa dari menuntaskan Bab">🛡️ 0</div>
+          <div class="stat-chip hints" id="hud-hints" title="Kartu Petunjuk dari membaca Rangkuman">💡 0</div>
+          <div class="stat-chip combo" id="hud-combo">🔥 0x Combo!</div>
+          <button type="button" class="hud-btn-icon" id="btn-mute" title="Suara Efek">🔊</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="progress-track" aria-label="Progres pengerjaan soal">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+        </div>
+        <div class="progress-label" id="hud-progress-label">0 / 0 Soal</div>
+        <div class="mode-switch" role="group" aria-label="Pilih mode pengerjaan">
+          <button type="button" class="mode-btn active" id="mode-btn-latihan" data-mode="latihan">🎯 Latihan</button>
+          <button type="button" class="mode-btn" id="mode-btn-ujian" data-mode="ujian">📝 Ujian Akhir</button>
+        </div>
+      </div>
+
+      <div class="hud-toast" id="hud-toast"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header-card">
+      <h1 id="quiz-title">Latihan Soal Ujian</h1>
+      <div class="meta-grid" id="quiz-meta"></div>
+      <div class="toolbar">
+        <a href="../index.html" class="btn-outline btn-link" data-index-link="true" id="btn-back-index">← Daftar Isi &amp; Profil</a>
+        <button type="button" class="btn-amber" id="btn-toggle-materi">🎒 Fase 1: Bekal Rangkuman</button>
+        <button type="button" class="btn-outline" id="btn-toggle-kisi">🎯 Lihat Kisi-Kisi</button>
+      </div>
+    </div>
+
+    <!-- Banner Sambutan Petualangan -->
+    <div class="adventure-welcome" id="adventure-welcome">
+      <div class="welcome-text">
+        <strong id="welcome-headline">🗺️ Siap Memulai Misi Belajar!</strong>
+        <span id="welcome-subtext">Kumpulkan Kartu Petunjuk dari Rangkuman Materi sebelum memulai Misi Soal!</span>
+      </div>
+      <button type="button" class="btn-primary btn-sm" id="btn-welcome-materi">📖 Kumpulkan Bekal (<span id="welcome-cards-stat">0/0</span>)</button>
+    </div>
+
+    <!-- Panel Ringkasan Materi (Fase 1: Gate Bekal Interaktif) -->
+    <div class="collapsible-panel" id="panel-materi">
+      <h2 id="materi-panel-title">🎒 Fase 1: Bekal Petualangan (Rangkuman Materi)</h2>
+      <div class="materi-intro-bar">
+        <div>Baca setiap kartu minimal <strong>10 detik</strong> untuk mengklaim <strong>+50 XP &amp; +1 💡 Petunjuk</strong>. Tuntaskan 1 bab penuh untuk <strong>+1 🛡️ Tameng Nyawa</strong>!</div>
+        <strong id="materi-claimed-counter">0 / 0 Bekal Terklaim</strong>
+      </div>
+      <div id="materi-content"></div>
+    </div>
+
+    <!-- Panel Kisi-Kisi -->
+    <div class="collapsible-panel" id="panel-kisi">
+      <h2>Pemetaan Kisi-Kisi Ujian</h2>
+      <table>
+        <thead>
+          <tr><th>No</th><th>Indikator Kisi-Kisi</th><th>Bab Rujukan</th></tr>
+        </thead>
+        <tbody id="kisi-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Banner Misi Perbaikan (Second Chance) -->
+    <div class="remedial-banner" id="remedial-banner">
+      <div>
+        <strong>🛠️ Misi Perbaikan Aktif!</strong>
+        <div style="font-size:0.87rem; color:#78350f;">Perbaiki nomor soal yang masih keliru di bawah ini untuk menebus poin dan membuka lencana <strong>💪 Pantang Menyerah</strong>.</div>
+      </div>
+      <button type="button" class="btn-outline btn-sm" id="btn-toggle-show-all">👁️ Tampilkan Semua Soal</button>
+    </div>
+
+    <!-- Form Soal -->
+    <form id="quiz-form">
+      <div id="section-pg"></div>
+      <div id="section-isian"></div>
+      <div id="section-uraian"></div>
+
+      <div class="action-footer">
+        <button type="button" class="btn-primary btn-lg" id="btn-submit">✅ Selesai &amp; Hitung Skor Akhir</button>
+        <button type="button" class="btn-outline btn-lg" id="btn-reset">🔄 Mulai Ulang Misi</button>
+        <a href="../index.html" class="btn-outline btn-link btn-lg" data-index-link="true" id="btn-back-index-bottom">🏠 Daftar Isi</a>
+      </div>
+    </form>
+
+    <!-- Panel Hasil & Skor -->
+    <div class="result-panel" id="result-panel">
+      <div class="score-hero">
+        <div id="score-label-top" style="font-weight:700; color:var(--muted);">Skor Akhir Misi</div>
+        <div class="score-number" id="final-score">0</div>
+        <div id="score-compare-wrap"></div>
+        <div id="score-predicate" style="font-weight:600; margin-top:6px;"></div>
+        <div class="xp-earned-summary" id="xp-earned-summary"></div>
+      </div>
+
+      <!-- Tombol Misi Perbaikan -->
+      <div class="remedial-cta-box" id="remedial-cta-box">
+        <div>
+          <strong id="remedial-cta-title">🛠️ Kesempatan Kedua Tersedia!</strong>
+          <div id="remedial-cta-desc" style="font-size:0.87rem; color:#78350f;">Baca pembahasan soal yang keliru, lalu coba tebus kembali!</div>
+        </div>
+        <button type="button" class="btn-amber" id="btn-start-remedial">🛠️ Ulangi Soal yang Salah Saja</button>
+      </div>
+
+      <!-- Lencana Pencapaian -->
+      <div class="badges-section">
+        <h3 style="margin:0 0 4px;">🏅 Koleksi Lencana Pencapaian</h3>
+        <div class="badges-grid" id="result-badges-grid"></div>
+      </div>
+
+      <!-- Progres Offline Companion (Hadiah Rumah) -->
+      <div class="companion-mini-card" id="companion-mini-card"></div>
+
+      <div class="score-breakdown" id="score-breakdown"></div>
+
+      <h3>Rekap Penguasaan per Indikator Kisi-Kisi</h3>
+      <table>
+        <thead>
+          <tr><th>Indikator</th><th>Benar / Total (Objektif)</th><th>Penguasaan</th></tr>
+        </thead>
+        <tbody id="rekap-kisi-tbody"></tbody>
+      </table>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:14px;">
+        💡 Gulir ke atas untuk mempelajari pembahasan lengkap di bawah setiap nomor soal.
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal Profil Anak & Kode Keluarga -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-card">
+      <h3>👨‍👩‍👧‍👦 Profil Belajar &amp; Sinkronisasi Keluarga</h3>
+      <p style="font-size:0.86rem; color:var(--muted); margin:0 0 10px;">
+        Pilih profil anak agar XP dan lencana tersimpan di akun yang tepat. Pengaturan lengkap tersedia di halaman Daftar Isi.
+      </p>
+      <div class="child-list-modal" id="modal-child-list"></div>
+      <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+        <label style="font-size:0.83rem; font-weight:700; display:block; margin-bottom:4px;">Kode Pantau Keluarga (Firebase Cloud):</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="modal-family-code" placeholder="Contoh: CERIA-1234" style="text-transform:uppercase;" />
+          <button type="button" class="btn-primary btn-sm" id="btn-save-family-code">Simpan</button>
+        </div>
+        <div id="modal-sync-note" style="font-size:0.78rem; color:var(--muted); margin-top:6px;"></div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <a href="../index.html" class="btn-outline btn-link btn-sm" data-index-link="true">⚙️ Buka Dashboard Keluarga</a>
+        <button type="button" class="btn-primary btn-sm" id="btn-close-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // === MULAI QUIZ_DATA ===
+    const QUIZ_DATA = {
+      "quiz_id": "kelas-8/latihan-pjok-kelas8-sem1.html",
+      "index_url": "../index.html",
+      "judul": "Latihan Soal ASAS PJOK Kelas 8 Semester 1",
+      "jenjang": "SMP Kelas VIII (Kurikulum Merdeka)",
+      "mapel": "Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK) — Semester 1",
+      "rujukan": "Rangkuman dan Latihan Soal ASAS PJOK Kelas 8 (Materi: Kebugaran Jasmani / Denyut Nadi & Sepak Bola, Kurikulum Merdeka)",
+      "gamifikasi": {
+        "tema_jenjang": "SMP",
+        "misi_bab": {
+          "Bagian A": "🫀 Misi Kebugaran & Denyut Nadi",
+          "Bagian B": "⚽ Misi Teknik & Aturan Sepak Bola"
+        },
+        "pesan_motivasi": {
+          "sambutan": "Selamat datang, Atlet & Pelajar Kelas 8! Kumpulkan 6 Kartu Rangkuman Kebugaran Jasmani & Sepak Bola untuk membuka Petunjuk 50:50 dan Tameng Nyawa!",
+          "benar": [
+            "Tepat sekali! Analisis kebugaran dan aturan sepak bolamu sangat akurat!",
+            "Mantap! Hitungan denyut nadi dan teknik dasarmu jitu!",
+            "Luar biasa! Lanjutkan ketelitianmu ke soal berikutnya!"
+          ],
+          "combo": "🔥 Stamina & fokus luar biasa! Jawaban benarmu beruntun!",
+          "salah_ramah": [
+            "Belum tepat, tidak apa-apa! Baca pembahasannya supaya rumus DNM dan tekniknya makin hafal.",
+            "Terus berlatih! Evaluasi kesalahan sekarang membuatmu siap menghadapi ASAS PJOK."
+          ],
+          "selesai": "Misi ASAS PJOK tuntas! Periksa penguasaan tiap indikator kisi-kisi dan selesaikan Misi Perbaikan jika masih ada yang keliru!"
+        }
+      },
+      "kisi_kisi": [
+        {
+          "no": 1,
+          "indikator": "Mengidentifikasi nama pembuluh arteri (karotis dan radialis), satuan pengukuran (BPM), serta pengertian denyut nadi istirahat dari ilustrasi leher/pergelangan tangan",
+          "bab": "Bagian A: Kebugaran Jasmani — Titik Arteri, Satuan BPM, & Denyut Nadi Istirahat"
+        },
+        {
+          "no": 2,
+          "indikator": "Menentukan cara menghitung denyut nadi 15 detik dikali 4 setelah aktivitas fisik serta mengklasifikasikan kategori denyut nadi normal dan latihan",
+          "bab": "Bagian A: Kebugaran Jasmani — Prosedur Hitung 15 Detik & Klasifikasi Nadi"
+        },
+        {
+          "no": 3,
+          "indikator": "Menghitung Denyut Nadi Maksimal (220 - usia) dan menentukan zona latihan aerobik yang efektif (60%–85% DNM) berdasarkan data usia",
+          "bab": "Bagian A: Kebugaran Jasmani — Rumus DNM & Zona Latihan Aerobik"
+        },
+        {
+          "no": 4,
+          "indikator": "Menganalisis hubungan intensitas latihan terhadap perubahan denyut nadi dan tingkat kebugaran jasmani dari tabel/kasus pemulihan (recovery heart rate)",
+          "bab": "Bagian A: Kebugaran Jasmani — Intensitas Latihan & Pemulihan Denyut Nadi"
+        },
+        {
+          "no": 5,
+          "indikator": "Mengidentifikasi induk organisasi (PSSI/FIFA), ukuran lapangan dan gawang, jumlah pemain, serta durasi waktu pertandingan sepak bola",
+          "bab": "Bagian B: Sepak Bola — Organisasi, Lapangan, Gawang, Pemain, & Durasi"
+        },
+        {
+          "no": 6,
+          "indikator": "Membedakan penggunaan bagian kaki (dalam, luar, punggung kaki, telapak) untuk passing dan controlling dalam berbagai situasi permainan",
+          "bab": "Bagian B: Sepak Bola — Teknik Passing & Controlling"
+        },
+        {
+          "no": 7,
+          "indikator": "Menguraikan prosedur gerakan shooting menggunakan punggung kaki penuh dan teknik heading untuk mencetak gol",
+          "bab": "Bagian B: Sepak Bola — Teknik Shooting & Heading"
+        },
+        {
+          "no": 8,
+          "indikator": "Menganalisis terjadinya offside serta jenis tendangan hukuman (tendangan bebas langsung, tidak langsung, atau penalti) dari ilustrasi posisi dan pelanggaran",
+          "bab": "Bagian B: Sepak Bola — Offside & Tendangan Hukuman Wasit"
+        }
+      ],
+      "sub_materi_kartu": [
+        {
+          "id": "keb-k1",
+          "bab": "Bagian A: Kebugaran Jasmani & Denyut Nadi",
+          "nama_misi": "🫀 Misi Kebugaran & Denyut Nadi",
+          "judul_kartu": "Pengertian, Satuan BPM, & Titik Pembuluh Arteri",
+          "isi": "<strong>Denyut nadi</strong> adalah jumlah denyutan pembuluh arteri dalam satu menit akibat jantung memompa darah, dengan satuan standar <strong>BPM</strong> (<em>beats per minute</em>). Dua titik utama pengukurannya adalah <strong>arteri radialis</strong> di pergelangan tangan sejajar pangkal ibu jari (paling mudah dan sopan) serta <strong>arteri karotis</strong> di sisi leher bagian bawah rahang (jangan menekan terlalu kuat atau kedua sisi sekaligus). Jumlah denyut per menit saat tubuh duduk tenang sebelum beraktivitas disebut <strong>denyut nadi istirahat</strong>, yang kisaran normalnya bagi remaja/dewasa tidak terlatih adalah <strong>60–100 BPM</strong>.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "keb-k2",
+          "bab": "Bagian A: Kebugaran Jasmani & Denyut Nadi",
+          "nama_misi": "🫀 Misi Kebugaran & Denyut Nadi",
+          "judul_kartu": "Cara Menghitung 15 Detik x 4 & Zona Latihan (DNM)",
+          "isi": "Ukur denyut nadi memakai ujung <strong>jari telunjuk dan jari tengah</strong> (bukan ibu jari karena memiliki denyut sendiri yang mengacaukan hitungan). Sesaat setelah berolahraga, ukur segera selama <strong>15 detik lalu dikalikan 4</strong> agar memperoleh nilai BPM sebelum nadi cepat turun. Rumus <strong>Denyut Nadi Maksimal (DNM) = 220 − usia</strong>, sedangkan <strong>zona latihan aerobik</strong> yang efektif dan aman berada pada rentang <strong>60%–80% DNM</strong> (batas maksimal intensitas aerobik tinggi hingga <strong>85% DNM</strong>).",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "keb-k3",
+          "bab": "Bagian A: Kebugaran Jasmani & Denyut Nadi",
+          "nama_misi": "🫀 Misi Kebugaran & Denyut Nadi",
+          "judul_kartu": "Intensitas Latihan, Recovery Heart Rate, & Keamanan",
+          "isi": "Peningkatan intensitas latihan (misalnya dari jalan santai ke lari cepat) membuat otot membutuhkan lebih banyak oksigen dan energi sehingga <strong>denyut nadi langsung meningkat</strong>. Semakin cepat denyut nadi turun kembali setelah istirahat 3–5 menit (<em>recovery heart rate</em>), semakin baik <strong>kebugaran jasmani</strong> dan efisiensi kerja otot jantung seseorang. Jika latihan memaksa nadi melebihi DNM (muncul pusing, mual, pandangan berkunang-kunang), segera hentikan aktivitas, istirahatkan di tempat teduh, longgarkan pakaian, dan beri air minum.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "sb-k1",
+          "bab": "Bagian B: Sepak Bola (Aturan & Teknik Dasar)",
+          "nama_misi": "⚽ Misi Teknik & Aturan Sepak Bola",
+          "judul_kartu": "Induk Organisasi, Lapangan, Gawang, Pemain, & Waktu",
+          "isi": "Induk organisasi sepak bola adalah <strong>FIFA</strong> (dunia) dan <strong>PSSI</strong> (Indonesia). Setiap tim terdiri atas <strong>11 pemain inti</strong> termasuk 1 penjaga gawang (minimal 7 pemain agar laga sah), dengan durasi pertandingan normal <strong>2 × 45 menit</strong> dan istirahat maksimal 15 menit. Ukuran lapangan internasional ialah panjang <strong>100–110 m</strong> dan lebar <strong>64–75 m</strong> (umum: 90–120 m × 45–90 m), lebar gawang <strong>7,32 m</strong> × tinggi <strong>2,44 m</strong>, titik penalti berjarak <strong>11 meter</strong> dari garis gawang, dan jarak pemain lawan minimal <strong>9,15 m</strong>.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "sb-k2",
+          "bab": "Bagian B: Sepak Bola (Aturan & Teknik Dasar)",
+          "nama_misi": "⚽ Misi Teknik & Aturan Sepak Bola",
+          "judul_kartu": "Teknik Passing, Controlling, Shooting, & Heading",
+          "isi": "<strong>Passing</strong> mendatar jarak pendek paling akurat memakai <strong>kaki bagian dalam</strong>, sedangkan umpan lambung jauh (<em>lob</em>) memakai punggung kaki (mencungkil bawah bola) dan menggiring bola (<em>dribbling</em>) memakai punggung kaki atau <strong>kaki bagian luar</strong>. Untuk <strong>controlling</strong>, gunakan kaki bagian dalam (ditarik sedikit saat kena bola), telapak kaki (menahan bola datar dari atas), paha, atau dada. <strong>Shooting</strong> keras memakai <strong>punggung kaki penuh</strong> (tali sepatu) dengan kaki tumpu di samping bola dan badan condong ke depan, sementara <strong>heading</strong> memakai <strong>dahi bagian depan</strong> dengan mata tetap terbuka melihat bola.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        },
+        {
+          "id": "sb-k3",
+          "bab": "Bagian B: Sepak Bola (Aturan & Teknik Dasar)",
+          "nama_misi": "⚽ Misi Teknik & Aturan Sepak Bola",
+          "judul_kartu": "Analisis Offside & Tendangan Hukuman Wasit",
+          "isi": "Pemain berada dalam posisi <strong>offside</strong> jika saat bola dimainkan rekan setim ia berada di separuh lapangan lawan, lebih dekat ke garis gawang lawan dibanding bola dan pemain bertahan kedua terakhir (bek terakhir), serta terlibat aktif—hukumannya adalah <strong>tendangan bebas tidak langsung</strong> (posisi sejajar bek tidak offside, dan tidak ada offside saat lemparan ke dalam, tendangan sudut, maupun tendangan gawang). Pelanggaran keras (menarik baju, tekel dari belakang) di luar kotak penalti berbuah <strong>tendangan bebas langsung</strong>, sedangkan bila terjadi di dalam atau tepat di garis kotak penalti berbuah <strong>tendangan penalti</strong>.",
+          "xp_reward": 50,
+          "powerup_reward": "hint"
+        }
+      ],
+      "materi": [
+        {
+          "bab": "Bagian A: Kebugaran Jasmani & Denyut Nadi",
+          "poin": [
+            "Denyut nadi diukur pada arteri radialis (pergelangan tangan) atau arteri karotis (leher) dengan satuan BPM menggunakan jari telunjuk dan jari tengah.",
+            "Nadi istirahat normal 60–100 BPM; ukur sesaat setelah olahraga 15 detik × 4; DNM = 220 − usia; zona latihan aerobik 60%–85% DNM.",
+            "Pemulihan denyut nadi (recovery heart rate) yang cepat setelah istirahat 3–5 menit menandakan efisiensi jantung dan tingkat kebugaran jasmani yang baik."
+          ]
+        },
+        {
+          "bab": "Bagian B: Sepak Bola (Aturan & Teknik Dasar)",
+          "poin": [
+            "FIFA (dunia) & PSSI (Indonesia); 11 pemain inti (min 7); waktu 2 × 45 menit; lapangan 100–110 m × 64–75 m; gawang 7,32 m × 2,44 m; titik penalti 11 m.",
+            "Passing akurat memakai kaki bagian dalam, shooting keras memakai punggung kaki penuh, dribbling memakai kaki luar/punggung kaki, heading memakai dahi dengan mata terbuka.",
+            "Offside dihukum tendangan bebas tidak langsung; pelanggaran di luar kotak penalti dihukum tendangan bebas langsung, dan di dalam/garis kotak penalti dihukum penalti."
+          ]
+        }
+      ],
+      "pilihan_ganda": [
+        {
+          "no": 1,
+          "indikator": 1,
+          "pertanyaan": "Perhatikan ilustrasi anatomi titik pengukuran denyut nadi pada leher dan pergelangan tangan berikut!<div style=\"margin:8px 0;padding:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;overflow-x:auto;\"><svg viewBox=\"0 0 420 130\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"5\" y=\"5\" width=\"195\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#94a3b8\"/><circle cx=\"100\" cy=\"36\" r=\"18\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.5\"/><rect x=\"90\" y=\"53\" width=\"20\" height=\"22\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.2\"/><path d=\"M62 112 Q65 76 100 75 Q135 76 138 112 Z\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><circle cx=\"92\" cy=\"63\" r=\"4.5\" fill=\"#dc2626\"/><line x1=\"92\" y1=\"63\" x2=\"142\" y2=\"52\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/><text x=\"145\" y=\"55\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\">Titik X</text><text x=\"100\" y=\"120\" font-size=\"10\" text-anchor=\"middle\" fill=\"#475569\">Leher (bawah rahang)</text><rect x=\"215\" y=\"5\" width=\"200\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#94a3b8\"/><path d=\"M235 88 L305 72 L345 48 L352 55 L322 76 L355 72 L357 80 L318 88 L240 102 Z\" fill=\"#fde68a\" stroke=\"#d97706\" stroke-width=\"1.5\"/><circle cx=\"298\" cy=\"79\" r=\"4.5\" fill=\"#dc2626\"/><line x1=\"298\" y1=\"79\" x2=\"275\" y2=\"42\" stroke=\"#dc2626\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/><text x=\"275\" y=\"36\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#b91c1c\">Titik Y</text><text x=\"315\" y=\"120\" font-size=\"10\" text-anchor=\"middle\" fill=\"#475569\">Pergelangan (sejajar ibu jari)</text></svg></div>Berdasarkan ilustrasi tersebut, nama pembuluh arteri pada <strong>Titik X</strong> dan <strong>Titik Y</strong> secara berurutan adalah ....",
+          "opsi": {
+            "A": "arteri femoralis dan arteri brakialis",
+            "B": "arteri karotis dan arteri radialis",
+            "C": "arteri radialis dan arteri karotis",
+            "D": "arteri brakialis dan arteri karotis"
+          },
+          "jawaban": "B",
+          "hint": "Ingat: 'karotis' berada di sisi leher bagian bawah rahang, sedangkan 'radialis' sejajar dengan tulang pengumpil/ibu jari di pergelangan tangan.",
+          "pembahasan": "Titik X terletak di sisi leher bagian bawah rahang yang merupakan pembuluh arteri karotis, sedangkan Titik Y di pergelangan tangan sejajar pangkal ibu jari merupakan arteri radialis."
+        },
+        {
+          "no": 2,
+          "indikator": 2,
+          "pertanyaan": "Setelah menyelesaikan lari bolak-balik (<em>shuttle run</em>), guru PJOK meminta murid segera meraba arteri radialis dengan jari telunjuk dan jari tengah selama <strong>15 detik</strong>. Jika hasil hitungan Rina adalah <strong>36 denyutan</strong>, maka jumlah denyut nadi latihan Rina per menit dan kategorinya adalah ....",
+          "opsi": {
+            "A": "108 BPM, termasuk kategori denyut nadi istirahat normal",
+            "B": "144 BPM, termasuk kategori denyut nadi latihan aktivitas fisik",
+            "C": "152 BPM, termasuk kategori denyut nadi di bawah normal",
+            "D": "72 BPM, termasuk kategori denyut nadi tidur pulas"
+          },
+          "jawaban": "B",
+          "hint": "Kalikan jumlah denyutan selama 15 detik dengan angka 4 (karena 60 detik ÷ 15 detik = 4).",
+          "pembahasan": "Hitungan 15 detik × 4 = 36 × 4 = 144 BPM. Karena nilainya di atas kisaran nadi istirahat normal (60–100 BPM) dan diukur tepat setelah berlari, 144 BPM tergolong denyut nadi latihan."
+        },
+        {
+          "no": 3,
+          "indikator": 2,
+          "pertanyaan": "Perhatikan deskripsi langkah pengukuran dan klasifikasi denyut nadi berikut!<br>1) Mengukur denyut nadi dengan jari telunjuk dan jari tengah tepat setelah berhenti berolahraga.<br>2) Menghitung denyutan selama 15 detik lalu hasilnya dikalikan 4.<br>3) Sebelum berolahraga dalam kondisi duduk tenang, denyut nadi Andi tercatat 74 BPM dan termasuk kategori denyut nadi normal.<br>4) Mengukur denyut nadi memakai ibu jari agar tekanan pada pergelangan tangan lebih kuat.<br><br>Pernyataan prosedur pengukuran dan klasifikasi yang <strong>benar</strong> ditunjukkan oleh nomor ....",
+          "opsi": {
+            "A": "(1), (2), dan (3)",
+            "B": "(1), (2), dan (4)",
+            "C": "(1), (3), dan (4)",
+            "D": "(2), (3), dan (4)"
+          },
+          "jawaban": "A",
+          "hint": "Ingat larangan utama saat meraba denyut nadi: mengapa ibu jari tidak boleh dipakai?",
+          "pembahasan": "Nomor (1), (2), dan (3) benar karena 74 BPM berada dalam rentang normal istirahat (60–100 BPM) dan cara hitungnya memakai telunjuk serta jari tengah selama 15 detik × 4. Nomor (4) salah karena ibu jari memiliki denyut sendiri yang mengacaukan hitungan."
+        },
+        {
+          "no": 4,
+          "indikator": 3,
+          "pertanyaan": "Farel adalah murid kelas 8 SMP berusia <strong>13 tahun</strong> yang menyusun program latihan lari aerobik efektif pada zona <strong>60%–85%</strong> dari Denyut Nadi Maksimal (DNM). Nilai DNM Farel serta rentang zona latihan aerobik yang tepat adalah ....",
+          "opsi": {
+            "A": "DNM 200 BPM; zona latihan 120 – 170 BPM",
+            "B": "DNM 207 BPM; zona latihan 124,2 – 175,95 BPM",
+            "C": "DNM 213 BPM; zona latihan 127,8 – 181,05 BPM",
+            "D": "DNM 205 BPM; zona latihan 123 – 174,25 BPM"
+          },
+          "jawaban": "B",
+          "hint": "Hitung dulu DNM = 220 − 13, lalu kalikan hasilnya dengan 60% dan 85%.",
+          "pembahasan": "DNM Farel = 220 − 13 = 207 BPM. Batas bawah (60% × 207) = 124,2 BPM dan batas atas (85% × 207) = 175,95 BPM."
+        },
+        {
+          "no": 5,
+          "indikator": 4,
+          "pertanyaan": "Perhatikan tabel hasil pengukuran denyut nadi dua murid kelas 8 berusia sama (14 tahun) setelah tes lari 1.200 meter berikut!<br><table style='width:100%;border-collapse:collapse;margin:8px 0;font-size:0.9rem;'><tr style='background:#eff6ff;'><th style='border:1px solid #cbd5e1;padding:6px;'>Murid</th><th style='border:1px solid #cbd5e1;padding:6px;'>Sebelum Lari</th><th style='border:1px solid #cbd5e1;padding:6px;'>Sesaat Setelah Lari</th><th style='border:1px solid #cbd5e1;padding:6px;'>5 Menit Istirahat</th></tr><tr><td style='border:1px solid #cbd5e1;padding:6px;'><strong>Raka</strong></td><td style='border:1px solid #cbd5e1;padding:6px;'>66 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>170 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>82 BPM</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px;'><strong>Fikri</strong></td><td style='border:1px solid #cbd5e1;padding:6px;'>84 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>186 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>138 BPM</td></tr></table>Kesimpulan analisis pemulihan denyut nadi (<em>recovery heart rate</em>) dan tingkat kebugaran jasmani yang paling tepat adalah ....",
+          "opsi": {
+            "A": "Raka memiliki tingkat kebugaran jasmani lebih baik karena denyut nadinya turun jauh lebih cepat mendekati nadi istirahat setelah 5 menit",
+            "B": "Fikri memiliki daya tahan jantung lebih efisien karena denyut nadinya melonjak lebih tinggi saat berlari",
+            "C": "Keduanya memiliki tingkat kebugaran sama karena sama-sama berusia 14 tahun",
+            "D": "Raka mengalami gangguan jantung karena denyut nadi awalnya di bawah 70 BPM"
+          },
+          "jawaban": "A",
+          "hint": "Bandingkan seberapa besar penurunan nadi Raka (dari 170 ke 82 BPM) dan Fikri (dari 186 ke 138 BPM) setelah istirahat 5 menit.",
+          "pembahasan": "Dalam 5 menit istirahat, nadi Raka turun drastis 88 BPM (mendekati nadi istirahat awal), sedangkan Fikri hanya turun 48 BPM dan masih 138 BPM. Pemulihan yang lebih cepat membuktikan kerja otot jantung lebih efisien dan kebugaran jasmani Raka lebih baik."
+        },
+        {
+          "no": 6,
+          "indikator": 5,
+          "pertanyaan": "Perhatikan sketsa lapangan serta pernyataan peraturan sepak bola resmi (FIFA) berikut!<div style=\"margin:8px 0;padding:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;overflow-x:auto;\"><svg viewBox=\"0 0 420 155\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"30\" y=\"20\" width=\"360\" height=\"105\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"210\" y1=\"20\" x2=\"210\" y2=\"125\" stroke=\"#15803d\" stroke-width=\"1.5\"/><circle cx=\"210\" cy=\"72.5\" r=\"22\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"42\" width=\"46\" height=\"61\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"344\" y=\"42\" width=\"46\" height=\"61\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.5\"/><circle cx=\"62\" cy=\"72.5\" r=\"2.5\" fill=\"#dc2626\"/><circle cx=\"358\" cy=\"72.5\" r=\"2.5\" fill=\"#dc2626\"/><rect x=\"22\" y=\"58\" width=\"8\" height=\"29\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><rect x=\"390\" y=\"58\" width=\"8\" height=\"29\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><text x=\"210\" y=\"14\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#14532d\">Panjang Lapangan Internasional: 100 - 110 m</text><text x=\"16\" y=\"72.5\" font-size=\"9\" font-weight=\"bold\" text-anchor=\"middle\" transform=\"rotate(-90 16 72.5)\" fill=\"#14532d\">Lebar 64-75 m</text><text x=\"62\" y=\"142\" font-size=\"10\" text-anchor=\"middle\" fill=\"#b91c1c\">Titik Penalti (11 m)</text><text x=\"358\" y=\"142\" font-size=\"10\" text-anchor=\"middle\" fill=\"#0f172a\">Gawang: 7,32 m x 2,44 m</text></svg></div>1) Induk organisasi sepak bola di Indonesia adalah PSSI, sedangkan tingkat dunia adalah FIFA.<br>2) Jumlah pemain inti satu tim di lapangan adalah 11 orang termasuk 1 penjaga gawang.<br>3) Durasi waktu pertandingan normal adalah 2 × 45 menit dengan istirahat maksimal 15 menit.<br>4) Jarak titik penalti dari garis gawang adalah 9 meter dan tinggi gawang 3 meter.<br><br>Pernyataan yang <strong>benar</strong> ditunjukkan oleh nomor ....",
+          "opsi": {
+            "A": "(1), (2), dan (3)",
+            "B": "(1), (2), dan (4)",
+            "C": "(1), (3), dan (4)",
+            "D": "(2), (3), dan (4)"
+          },
+          "jawaban": "A",
+          "hint": "Periksa kembali keterangan jarak titik penalti dan tinggi gawang pada sketsa lapangan!",
+          "pembahasan": "Pernyataan (1), (2), dan (3) benar. Pernyataan (4) salah karena titik penalti berjarak 11 meter dari garis gawang dan tinggi gawang adalah 2,44 meter (lebar 7,32 meter)."
+        },
+        {
+          "no": 7,
+          "indikator": 6,
+          "pertanyaan": "Dalam permainan sepak bola, Bagas menerima operan mendatar kencang lalu menghentikannya agar bola jatuh jinak, kemudian ia segera memberi umpan pendek mendatar yang akurat kepada rekannya di sisi kanan.<br><br>Penggunaan bagian kaki yang paling tepat untuk <strong>controlling bola datar</strong> dan <strong>passing jarak pendek akurat</strong> secara berurutan adalah ....",
+          "opsi": {
+            "A": "tumit kaki untuk controlling; ujung jari kaki untuk passing",
+            "B": "kaki bagian dalam (atau telapak kaki) untuk controlling; kaki bagian dalam untuk passing",
+            "C": "punggung kaki penuh untuk controlling; tumit untuk passing",
+            "D": "tangan kanan untuk controlling; kaki bagian luar untuk passing"
+          },
+          "jawaban": "B",
+          "hint": "Ingat permukaan kaki yang paling lebar dan stabil untuk meredam sekaligus mengarahkan bola mendatar jarak dekat.",
+          "pembahasan": "Menghentikan bola datar paling efektif memakai kaki bagian dalam (ditarik sedikit untuk meredam laju) atau telapak kaki, sedangkan mengoper jarak pendek paling akurat memakai kaki bagian dalam."
+        },
+        {
+          "no": 8,
+          "indikator": 7,
+          "pertanyaan": "Perhatikan tahapan gerak menendang bola ke arah gawang berikut!<br><em>'Kaki tumpu diletakkan sejajar di samping bola dengan lutut sedikit ditekuk, badan condong ke depan, kemudian kaki tendang diayunkan kuat dari belakang ke depan dan perkenaan tepat di bagian tengah bola menggunakan punggung kaki penuh (bagian tali sepatu).'</em><br><br>Tujuan utama rangkaian tahapan gerak tersebut adalah ....",
+          "opsi": {
+            "A": "menghentikan laju bola pantul dari penjaga gawang lawan",
+            "B": "menghasilkan tendangan keras dan terarah ke gawang untuk mencetak gol (shooting)",
+            "C": "menggiring bola secara perlahan melewati ruang sempit",
+            "D": "memberikan lemparan ke dalam dari garis samping lapangan"
+          },
+          "jawaban": "B",
+          "hint": "Perhatikan penggunaan 'punggung kaki penuh (tali sepatu)' dan posisi badan condong ke depan agar bola meluncur keras dan tidak melambung jauh ke atas.",
+          "pembahasan": "Menendang menggunakan punggung kaki penuh dengan badan condong ke depan dan perkenaan di tengah bola adalah teknik dasar shooting untuk menghasilkan tembakan keras dan terarah ke gawang."
+        },
+        {
+          "no": 9,
+          "indikator": 7,
+          "pertanyaan": "Saat menerima umpan lambung tinggi di depan mulut gawang lawan, seorang penyerang melompat untuk melakukan teknik <strong>heading</strong> (menyundul bola) ke sudut gawang.<br><br>Bagian kepala yang tepat untuk perkenaan bola serta sikap mata saat melakukan teknik <em>heading</em> yang benar adalah ....",
+          "opsi": {
+            "A": "ubun-ubun kepala dengan mata terpejam agar tidak pusing",
+            "B": "bagian samping pelipis dengan mata melirik ke bawah",
+            "C": "dahi bagian depan dengan mata tetap terbuka melihat bola dan leher dikuatkan",
+            "D": "bagian belakang kepala dengan badan membungkuk ke bawah"
+          },
+          "jawaban": "C",
+          "hint": "Gunakan bagian tulang tengkorak depan yang paling rata dan kuat sambil terus mengawasi datangnya bola.",
+          "pembahasan": "Teknik heading yang aman dan akurat menggunakan dahi bagian depan, otot leher dikuatkan (tegang), badan ditarik ke belakang lalu didorong ke depan, serta kedua mata tetap terbuka melihat bola."
+        },
+        {
+          "no": 10,
+          "indikator": 8,
+          "pertanyaan": "Perhatikan ilustrasi posisi pemain saat umpan terobosan dilepaskan berikut!<div style=\"margin:8px 0;padding:10px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;overflow-x:auto;\"><svg viewBox=\"0 0 420 135\" width=\"100%\" style=\"max-width:420px;display:block;margin:0 auto;\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"15\" y=\"12\" width=\"390\" height=\"110\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"150\" y1=\"12\" x2=\"150\" y2=\"122\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"335\" y=\"27\" width=\"70\" height=\"80\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"405\" y=\"47\" width=\"8\" height=\"40\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><circle cx=\"395\" cy=\"67\" r=\"7\" fill=\"#0284c7\"/><text x=\"395\" y=\"70\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">GK</text><circle cx=\"290\" cy=\"67\" r=\"7\" fill=\"#0284c7\"/><text x=\"290\" y=\"70\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">B</text><line x1=\"290\" y1=\"12\" x2=\"290\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><circle cx=\"220\" cy=\"82\" r=\"7\" fill=\"#ea580c\"/><text x=\"220\" y=\"85\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">P1</text><circle cx=\"232\" cy=\"86\" r=\"4\" fill=\"#0f172a\"/><circle cx=\"325\" cy=\"48\" r=\"7\" fill=\"#ea580c\"/><text x=\"325\" y=\"51\" font-size=\"8\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">P2</text><line x1=\"232\" y1=\"84\" x2=\"318\" y2=\"52\" stroke=\"#ea580c\" stroke-width=\"1.5\" stroke-dasharray=\"3,2\"/><text x=\"210\" y=\"116\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"#1e293b\">P1 mengumpan ke P2 (di belakang bek terakhir B &amp; lebih dekat ke gawang)</text></svg></div>Pada saat rekan setimnya (P1) melepaskan umpan, penyerang P2 berada di separuh lapangan lawan dan lebih dekat ke garis gawang daripada bek terakhir B serta bola, lalu P2 mengejar dan memainkan bola.<br><br>Keputusan wasit yang tepat berdasarkan aturan FIFA adalah ....",
+          "opsi": {
+            "A": "menghentikan permainan karena offside dan memberikan tendangan bebas tidak langsung untuk tim bertahan",
+            "B": "membiarkan permainan berlanjut karena P2 belum menyentuh bola saat umpan baru dilepas",
+            "C": "memberikan tendangan bebas langsung untuk tim penyerang",
+            "D": "memberikan tendangan penalti untuk tim penyerang"
+          },
+          "jawaban": "A",
+          "hint": "P2 memenuhi seluruh syarat offside saat umpan dilepaskan P1. Apa jenis tendangan hukuman untuk pelanggaran offside?",
+          "pembahasan": "Karena P2 berada di separuh lapangan lawan, lebih dekat ke garis gawang daripada bek terakhir B dan bola pada saat umpan dilepaskan, serta terlibat aktif mengejar bola, P2 berada dalam posisi offside. Hukumannya adalah tendangan bebas tidak langsung untuk tim lawan."
+        }
+      ],
+      "isian": [
+        {
+          "no": 1,
+          "indikator": 1,
+          "pertanyaan": "Perhatikan ilustrasi leher dan tangan pada materi anatomi nadi. Pembuluh darah di sisi leher bagian bawah rahang yang diraba untuk mengukur denyut nadi disebut arteri ....",
+          "kunci_utama": "karotis",
+          "kunci_alternatif": [
+            "karotis",
+            "arteri karotis"
+          ],
+          "hint": "Namanya berawalan huruf 'k', berbeda dengan arteri radialis di pergelangan tangan.",
+          "pembahasan": "Arteri karotis terletak di sisi leher bagian bawah rahang (diukur dengan satu sisi saja secara ringan)."
+        },
+        {
+          "no": 2,
+          "indikator": 1,
+          "pertanyaan": "Selain di leher, pembuluh darah di pergelangan tangan sejajar pangkal ibu jari yang paling mudah dan sopan untuk meraba denyut nadi disebut arteri ....",
+          "kunci_utama": "radialis",
+          "kunci_alternatif": [
+            "radialis",
+            "arteri radialis"
+          ],
+          "hint": "Namanya berasal dari tulang pengumpil (radius) di lengan bawah, berawalan huruf 'r'.",
+          "pembahasan": "Arteri radialis berada di pergelangan tangan sejajar pangkal ibu jari dan merupakan titik paling aman serta praktis untuk mengukur denyut nadi."
+        },
+        {
+          "no": 3,
+          "indikator": 1,
+          "pertanyaan": "Jumlah detak jantung atau denyutan arteri per menit saat tubuh duduk tenang dan belum melakukan aktivitas fisik apa pun disebut denyut nadi istirahat, yang dinyatakan dengan satuan standar internasional ....",
+          "kunci_utama": "BPM",
+          "kunci_alternatif": [
+            "bpm",
+            "beats per minute",
+            "denyut per menit"
+          ],
+          "hint": "Singkatan 3 huruf berbahasa Inggris dari 'beats per minute'.",
+          "pembahasan": "Satuan pengukuran denyut nadi adalah BPM (beats per minute atau denyut per menit)."
+        },
+        {
+          "no": 4,
+          "indikator": 2,
+          "pertanyaan": "Sesaat setelah berlari, denyut nadi cepat menurun sehingga penghitungannya cukup dilakukan selama 15 detik. Agar menjadi satuan per menit (BPM), hasil hitungan 15 detik harus dikalikan dengan bilangan ....",
+          "kunci_utama": "4",
+          "kunci_alternatif": [
+            "4",
+            "empat"
+          ],
+          "hint": "Satu menit terdiri atas 60 detik, dibagi 15 detik menghasilkan bilangan pengali ini.",
+          "pembahasan": "Karena 60 detik ÷ 15 detik = 4, hasil hitungan denyut nadi selama 15 detik dikalikan 4 untuk mendapatkan BPM."
+        },
+        {
+          "no": 5,
+          "indikator": 2,
+          "pertanyaan": "Bagi remaja dan orang dewasa yang tidak sedang menjalani latihan atletik khusus, kisaran kategori <strong>denyut nadi istirahat normal</strong> adalah antara 60 hingga ... BPM.",
+          "kunci_utama": "100",
+          "kunci_alternatif": [
+            "100",
+            "100 bpm"
+          ],
+          "hint": "Bilangan bulat kelipatan sepuluh yang menjadi batas atas rentang normal (60–... BPM).",
+          "pembahasan": "Kisaran denyut nadi istirahat normal remaja dan dewasa tidak terlatih adalah 60 sampai 100 BPM; angka di atasnya setelah berolahraga masuk kategori denyut nadi latihan."
+        },
+        {
+          "no": 6,
+          "indikator": 3,
+          "pertanyaan": "Bima adalah murid kelas 8 SMP yang berusia <strong>16 tahun</strong>. Berdasarkan rumus Denyut Nadi Maksimal (220 − usia), nilai DNM Bima adalah ... BPM.",
+          "kunci_utama": "204",
+          "kunci_alternatif": [
+            "204",
+            "204 bpm"
+          ],
+          "hint": "Kurangkan angka 220 dengan usia Bima (16).",
+          "pembahasan": "DNM = 220 − 16 = 204 BPM."
+        },
+        {
+          "no": 7,
+          "indikator": 3,
+          "pertanyaan": "Seorang atlet berusia <strong>20 tahun</strong> memiliki DNM 200 BPM. Apabila ia berlatih pada batas bawah zona latihan aerobik efektif yaitu <strong>60% DNM</strong>, maka denyut nadi minimal yang harus dicapainya adalah ... BPM.",
+          "kunci_utama": "120",
+          "kunci_alternatif": [
+            "120",
+            "120 bpm"
+          ],
+          "hint": "Hitung 60/100 dikalikan 200.",
+          "pembahasan": "Batas bawah zona aerobik = 60% × 200 BPM = 120 BPM."
+        },
+        {
+          "no": 8,
+          "indikator": 3,
+          "pertanyaan": "Dengan data usia atlet <strong>20 tahun</strong> (DNM = 200 BPM), apabila batas atas zona latihan aerobik ditetapkan sebesar <strong>85% dari DNM</strong>, maka batas maksimal denyut nadi latihan aerobiknya adalah ... BPM.",
+          "kunci_utama": "170",
+          "kunci_alternatif": [
+            "170",
+            "170 bpm"
+          ],
+          "hint": "Hitung 85% × 200 (atau 0,85 × 200).",
+          "pembahasan": "Batas atas zona aerobik 85% × 200 BPM = 170 BPM."
+        },
+        {
+          "no": 9,
+          "indikator": 4,
+          "pertanyaan": "Ketika seseorang meningkatkan intensitas latihan dari berjalan santai menjadi lari cepat (<em>sprint</em>), otot membutuhkan lebih banyak oksigen dan energi sehingga akibat langsung terhadap denyut nadi adalah ....",
+          "kunci_utama": "meningkat",
+          "kunci_alternatif": [
+            "meningkat",
+            "naik",
+            "bertambah cepat",
+            "semakin cepat",
+            "denyut nadi meningkat"
+          ],
+          "hint": "Jantung memompa lebih cepat agar pasokan oksigen dan darah ke otot terpenuhi.",
+          "pembahasan": "Semakin tinggi intensitas aktivitas fisik, semakin banyak oksigen dan energi yang dibutuhkan otot sehingga denyut nadi meningkat (bertambah cepat)."
+        },
+        {
+          "no": 10,
+          "indikator": 4,
+          "pertanyaan": "Dua murid berusia sama berlari 1.200 m dengan kecepatan identik. Setelah istirahat 5 menit, nadi Murid A sudah turun mendekati nadi istirahat, sedangkan nadi Murid B masih tinggi. Kecepatan pemulihan (<em>recovery heart rate</em>) yang lebih cepat tersebut menunjukkan Murid A memiliki tingkat ... yang lebih baik.",
+          "kunci_utama": "kebugaran jasmani",
+          "kunci_alternatif": [
+            "kebugaran jasmani",
+            "kebugaran",
+            "daya tahan jantung",
+            "daya tahan kardiorespirasi"
+          ],
+          "hint": "Topik utama bagian A yang berkaitan dengan efisiensi kerja jantung dan paru-paru.",
+          "pembahasan": "Semakin cepat denyut nadi turun kembali mendekati normal setelah istirahat 3–5 menit, semakin baik efisiensi kerja jantung dan tingkat kebugaran jasmani seseorang."
+        },
+        {
+          "no": 11,
+          "indikator": 5,
+          "pertanyaan": "Induk organisasi tertinggi yang menaungi olahraga sepak bola di Indonesia adalah ....",
+          "kunci_utama": "PSSI",
+          "kunci_alternatif": [
+            "pssi",
+            "persatuan sepak bola seluruh indonesia"
+          ],
+          "hint": "Singkatan 4 huruf dari Persatuan Sepak Bola Seluruh Indonesia.",
+          "pembahasan": "Induk organisasi sepak bola di Indonesia adalah PSSI, sedangkan di tingkat dunia adalah FIFA."
+        },
+        {
+          "no": 12,
+          "indikator": 5,
+          "pertanyaan": "Sesuai peraturan resmi FIFA, lebar antara kedua tiang gawang adalah 7,32 meter, sedangkan tinggi gawang dari permukaan tanah hingga bagian bawah mistar adalah ... meter.",
+          "kunci_utama": "2,44",
+          "kunci_alternatif": [
+            "2,44",
+            "2.44",
+            "2,44 meter",
+            "2,44 m"
+          ],
+          "hint": "Angka desimal sedikit di bawah 2,5 meter (persisnya 2 koma ... meter).",
+          "pembahasan": "Ukuran gawang sepak bola standar FIFA adalah lebar 7,32 meter dan tinggi 2,44 meter."
+        },
+        {
+          "no": 13,
+          "indikator": 5,
+          "pertanyaan": "Dalam pertandingan sepak bola resmi, satu tim menurunkan 11 pemain inti termasuk 1 penjaga gawang dan bermain selama 2 × 45 menit dengan waktu istirahat antarbabak maksimal ... menit.",
+          "kunci_utama": "15",
+          "kunci_alternatif": [
+            "15",
+            "lima belas",
+            "15 menit"
+          ],
+          "hint": "Seperempat jam.",
+          "pembahasan": "Durasi pertandingan normal adalah 2 × 45 menit dengan jeda istirahat paruh waktu maksimal 15 menit."
+        },
+        {
+          "no": 14,
+          "indikator": 6,
+          "pertanyaan": "Untuk memberikan umpan jarak pendek mendatar yang paling akurat kepada rekan setim yang berdiri bebas, bagian kaki yang paling tepat digunakan dalam teknik <em>passing</em> adalah kaki bagian ....",
+          "kunci_utama": "dalam",
+          "kunci_alternatif": [
+            "dalam",
+            "kaki bagian dalam",
+            "sisi dalam"
+          ],
+          "hint": "Bukan bagian luar atau punggung kaki, melainkan sisi kaki yang menghadap ke kaki satunya.",
+          "pembahasan": "Kaki bagian dalam memiliki bidang sentuh yang luas dan rata sehingga menghasilkan passing datar jarak pendek yang paling akurat."
+        },
+        {
+          "no": 15,
+          "indikator": 6,
+          "pertanyaan": "Ketika pemain sayap menggiring bola (<em>dribbling</em>) cepat menyusuri sisi lapangan atau membelokkan arah operan ke samping luar, bagian kaki yang sering digunakan selain punggung kaki adalah kaki bagian ....",
+          "kunci_utama": "luar",
+          "kunci_alternatif": [
+            "luar",
+            "kaki bagian luar",
+            "sisi luar"
+          ],
+          "hint": "Kebalikan dari kaki bagian dalam.",
+          "pembahasan": "Kaki bagian luar (serta punggung kaki) digunakan untuk menggiring bola cepat maupun melakukan passing pendek/berbelok saat ruang gerak berada di sisi luar kaki."
+        },
+        {
+          "no": 16,
+          "indikator": 6,
+          "pertanyaan": "Sedangkan apabila bek ingin mengirim umpan lambung jauh (<em>long pass / lob</em>) melewati kepala pemain lawan, bagian kaki yang digunakan untuk mencungkil bagian bawah bola adalah ....",
+          "kunci_utama": "punggung kaki",
+          "kunci_alternatif": [
+            "punggung kaki",
+            "punggung",
+            "kura-kura kaki"
+          ],
+          "hint": "Bagian atas kaki tempat tali sepatu berada.",
+          "pembahasan": "Umpan lambung jauh (lob) dilakukan dengan punggung kaki (mencungkil bagian bawah bola) agar bola terangkat melambung tinggi."
+        },
+        {
+          "no": 17,
+          "indikator": 7,
+          "pertanyaan": "Saat melakukan tendangan keras (<em>shooting</em>) ke arah gawang menggunakan punggung kaki penuh, posisi kaki tumpu diletakkan di ... bola dengan ujung kaki menghadap ke arah sasaran.",
+          "kunci_utama": "samping",
+          "kunci_alternatif": [
+            "samping",
+            "samping bola",
+            "sejajar bola"
+          ],
+          "hint": "Tidak terlalu jauh di belakang atau di depan bola, melainkan sejajar di sebelah bola.",
+          "pembahasan": "Pada teknik shooting, kaki tumpu diletakkan di samping (sejajar) bola dengan lutut sedikit ditekuk dan ujung kaki menghadap target."
+        },
+        {
+          "no": 18,
+          "indikator": 7,
+          "pertanyaan": "Banyak pemain pemula memejamkan mata saat menyundul bola (<em>heading</em>) sehingga arah sundulan melenceng. Agar arah bola tepat ke gawang dan aman dari benturan, kondisi kedua mata saat melakukan <em>heading</em> harus tetap ....",
+          "kunci_utama": "terbuka",
+          "kunci_alternatif": [
+            "terbuka",
+            "terbuka melihat bola",
+            "melek",
+            "melihat bola"
+          ],
+          "hint": "Kebalikan dari terpejam.",
+          "pembahasan": "Saat menyundul bola dengan dahi bagian depan, kedua mata harus tetap terbuka melihat datangnya bola hingga saat perkenaan."
+        },
+        {
+          "no": 19,
+          "indikator": 8,
+          "pertanyaan": "Dalam situasi penyerang melakukan pelanggaran posisi <em>offside</em> di wilayah pertahanan lawan, wasit menghentikan pertandingan dan memberikan jenis tendangan hukuman kepada tim bertahan berupa tendangan bebas ....",
+          "kunci_utama": "tidak langsung",
+          "kunci_alternatif": [
+            "tidak langsung",
+            "tendangan bebas tidak langsung"
+          ],
+          "hint": "Bola harus disentuh pemain lain lebih dahulu sebelum masuk ke gawang agar sah menjadi gol.",
+          "pembahasan": "Hukuman atas pelanggaran offside menurut peraturan FIFA adalah tendangan bebas tidak langsung untuk tim lawan dari posisi terjadinya offside."
+        },
+        {
+          "no": 20,
+          "indikator": 8,
+          "pertanyaan": "Apabila pemain bertahan melakukan tekel keras atau menarik baju penyerang tepat di dalam area kotak penalti (termasuk di atas garis kotak penalti), maka wasit memberikan hukuman tendangan ... dari jarak 11 meter.",
+          "kunci_utama": "penalti",
+          "kunci_alternatif": [
+            "penalti",
+            "tendangan penalti",
+            "pinalti"
+          ],
+          "hint": "Tendangan hukuman berhadapan satu lawan satu dengan kiper dari titik 11 meter.",
+          "pembahasan": "Pelanggaran yang biasanya berbuah tendangan bebas langsung bila terjadi di luar kotak penalti, jika dilakukan di dalam atau tepat di garis kotak penalti akan dihukum tendangan penalti."
+        }
+      ],
+      "uraian": [
+        {
+          "no": 1,
+          "indikator": 1,
+          "pertanyaan": "Perhatikan ilustrasi anatomi titik nadi pada leher dan pergelangan tangan di soal pilihan ganda nomor 1. Jelaskan <strong>letak arteri radialis dan arteri karotis</strong>, hal yang harus diperhatikan saat meraba arteri karotis, <strong>satuan pengukurannya</strong>, serta <strong>pengertian denyut nadi istirahat</strong>!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Arteri radialis terletak di pergelangan tangan sejajar pangkal ibu jari (titik paling mudah dan sopan). 2) Arteri karotis terletak di sisi leher bagian bawah rahang; saat merabanya jangan menekan terlalu kuat dan jangan menekan kedua sisi leher sekaligus. 3) Satuan pengukuran denyut nadi adalah BPM (beats per minute / denyut per menit). 4) Denyut nadi istirahat adalah jumlah denyutan arteri per menit saat tubuh dalam kondisi duduk tenang/rileks sebelum melakukan aktivitas fisik.",
+          "hint": "Pastikan keempat unsur terjawab: letak arteri radialis, letak & kehati-hatian meraba arteri karotis, satuan BPM, dan arti denyut nadi istirahat.",
+          "rubrik": "Skor 4: menjelaskan letak arteri radialis dan karotis (beserta aturan merabanya), satuan BPM, serta pengertian denyut nadi istirahat dengan tepat. Skor 2–3: hanya 2–3 unsur yang lengkap. Skor 1: jawaban sangat minim.",
+          "pembahasan": "Skor 4: menjelaskan letak arteri radialis dan karotis (beserta aturan merabanya), satuan BPM, serta pengertian denyut nadi istirahat dengan tepat. Skor 2–3: hanya 2–3 unsur yang lengkap. Skor 1: jawaban sangat minim."
+        },
+        {
+          "no": 2,
+          "indikator": 2,
+          "pertanyaan": "Seorang murid selesai berlari lalu langsung mengukur denyut nadinya selama 15 detik dan memperoleh 38 denyutan. Uraikan <strong>langkah pengukuran denyut nadi yang benar</strong> setelah aktivitas fisik (beserta alasan tidak memakai ibu jari), hitunglah hasil nadinya dalam <strong>BPM</strong>, dan klasifikasikan apakah termasuk kategori <strong>denyut nadi normal istirahat atau denyut nadi latihan</strong>!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "Langkah pengukuran: (1) Segera raba arteri radialis (pergelangan tangan) atau karotis (leher) dalam hitungan detik setelah berhenti karena nadi cepat turun; (2) Gunakan ujung jari telunjuk dan jari tengah (ibu jari dilarang karena memiliki denyut pembuluh darah sendiri yang mengacaukan hitungan); (3) Tekan ringan dan hitung selama 15 detik lalu kalikan 4. Perhitungan: 38 × 4 = 152 BPM. Klasifikasi: 152 BPM termasuk kategori denyut nadi latihan (karena berada di atas kisaran normal istirahat 60–100 BPM dan diukur sesaat setelah aktivitas fisik).",
+          "hint": "Sertakan prosedur (segera setelah berhenti, jari telunjuk+tengah, alasan larangan ibu jari, 15 detik × 4), hitungan 38 × 4, dan klasifikasinya.",
+          "rubrik": "Skor 4: menguraikan prosedur lengkap + alasan larangan ibu jari, menghitung benar (152 BPM), dan mengklasifikasikannya sebagai nadi latihan (bandingkan dengan normal 60–100 BPM). Skor 2–3: hitungan benar namun prosedur atau klasifikasi kurang lengkap. Skor 1: banyak kekeliruan.",
+          "pembahasan": "Skor 4: menguraikan prosedur lengkap + alasan larangan ibu jari, menghitung benar (152 BPM), dan mengklasifikasikannya sebagai nadi latihan (bandingkan dengan normal 60–100 BPM). Skor 2–3: hitungan benar namun prosedur atau klasifikasi kurang lengkap. Skor 1: banyak kekeliruan."
+        },
+        {
+          "no": 3,
+          "indikator": 3,
+          "pertanyaan": "Sinta adalah murid SMP berusia <strong>15 tahun</strong> yang ingin berlatih joging 30 menit secara aman dan efektif pada <strong>zona latihan aerobik (60%–85% DNM)</strong>. Hitunglah <strong>Denyut Nadi Maksimal (DNM)</strong> Sinta menggunakan rumus (220 − usia), lalu tentukan <strong>batas bawah (60%) dan batas atas (85%) zona latihan aerobiknya</strong>!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Denyut Nadi Maksimal (DNM) = 220 − usia = 220 − 15 = 205 BPM.\n2) Batas bawah zona latihan aerobik (60% × DNM) = 60% × 205 = 123 BPM.\n3) Batas atas zona latihan aerobik (85% × DNM) = 85% × 205 = 174,25 BPM (sekitar 174 BPM).\nJadi, Sinta sebaiknya menjaga denyut nadinya selama joging pada rentang 123 sampai 174,25 BPM (dengan zona sedang optimal 60%–80% yaitu 123–164 BPM).",
+          "hint": "Tunjukkan langkah hitungan: DNM = 220 − 15, lalu hitung 60% × DNM dan 85% × DNM.",
+          "rubrik": "Skor 4: menghitung DNM = 205 BPM, batas bawah 60% = 123 BPM, dan batas atas 85% = 174,25 BPM dengan langkah jelas. Skor 2–3: DNM benar tetapi salah satu persentase keliru. Skor 1: rumus atau hitungan salah.",
+          "pembahasan": "Skor 4: menghitung DNM = 205 BPM, batas bawah 60% = 123 BPM, dan batas atas 85% = 174,25 BPM dengan langkah jelas. Skor 2–3: DNM benar tetapi salah satu persentase keliru. Skor 1: rumus atau hitungan salah."
+        },
+        {
+          "no": 4,
+          "indikator": 4,
+          "pertanyaan": "Dani dan Eko (sama-sama berusia 14 tahun) mengikuti tes lari 1.200 meter. Dani rutin berolahraga 3 kali seminggu, sedangkan Eko jarang berolahraga. Tabel pengukurannya sebagai berikut:<br><table style='width:100%;border-collapse:collapse;margin:8px 0;font-size:0.9rem;'><tr style='background:#eff6ff;'><th style='border:1px solid #cbd5e1;padding:6px;'>Murid</th><th style='border:1px solid #cbd5e1;padding:6px;'>Sebelum Lari</th><th style='border:1px solid #cbd5e1;padding:6px;'>Sesaat Setelah Lari</th><th style='border:1px solid #cbd5e1;padding:6px;'>5 Menit Setelah Istirahat</th></tr><tr><td style='border:1px solid #cbd5e1;padding:6px;'>Dani</td><td style='border:1px solid #cbd5e1;padding:6px;'>64 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>168 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>78 BPM</td></tr><tr><td style='border:1px solid #cbd5e1;padding:6px;'>Eko</td><td style='border:1px solid #cbd5e1;padding:6px;'>82 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>188 BPM</td><td style='border:1px solid #cbd5e1;padding:6px;'>142 BPM</td></tr></table>Analisislah penyebab perbedaan kecepatan pemulihan denyut nadi (<em>recovery heart rate</em>) setelah 5 menit antara Dani dan Eko dikaitkan dengan <strong>efisiensi kerja otot jantung</strong> serta <strong>tingkat kebugaran jasmani</strong> keduanya!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Setelah 5 menit istirahat, denyut nadi Dani turun 90 BPM hingga mendekati nadi awalnya (78 BPM), sedangkan Eko hanya turun 46 BPM dan masih tinggi (142 BPM). 2) Penyebabnya, Dani rutin berolahraga sehingga daya tahan jantung-parunya terlatih, sedangkan Eko jarang berolahraga. 3) Hubungan efisiensi kerja jantung: otot jantung Dani lebih kuat dan memompa volume darah lebih banyak dalam setiap denyutan, sehingga jantung tidak perlu berdetak terlalu cepat dan cepat pulih; sebaliknya jantung Eko memompa lebih sedikit darah tiap denyut sehingga berdetak lebih sering dan lambat turun. 4) Kesimpulannya, pemulihan nadi yang cepat menandakan tingkat kebugaran jasmani Dani jauh lebih baik.",
+          "hint": "Bandingkan selisih penurunan nadi keduanya setelah 5 menit, kaitkan dengan kekuatan pompa darah otot jantung per denyut, dan simpulkan kebugarannya.",
+          "rubrik": "Skor 4: membandingkan data penurunan nadi 5 menit dengan tepat, menjelaskan hubungan efisiensi otot jantung (volume pompa darah), dan menyimpulkan tingkat kebugaran keduanya. Skor 2–3: tidak menjelaskan efisiensi pompa otot jantung. Skor 1: jawaban terlalu umum.",
+          "pembahasan": "Skor 4: membandingkan data penurunan nadi 5 menit dengan tepat, menjelaskan hubungan efisiensi otot jantung (volume pompa darah), dan menyimpulkan tingkat kebugaran keduanya. Skor 2–3: tidak menjelaskan efisiensi pompa otot jantung. Skor 1: jawaban terlalu umum."
+        },
+        {
+          "no": 5,
+          "indikator": 4,
+          "pertanyaan": "Saat pelajaran PJOK, seorang murid kelas 8 berusia 13 tahun berlari cepat (<em>sprint</em>) di cuaca terik hingga denyut nadinya melonjak dari 76 BPM menjadi <strong>212 BPM</strong>, lalu merasa pusing, pandangan berkunang-kunang, dan mual.<br><br>Analisislah <strong>hubungan peningkatan intensitas latihan terhadap perubahan denyut nadi</strong> pada kasus tersebut, jelaskan <strong>bahaya melebihi DNM</strong> (220 − 13 = 207 BPM), serta sebutkan <strong>langkah pertolongan pertama</strong> yang harus dilakukan!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Hubungan intensitas & denyut nadi: peningkatan intensitas dari diam ke lari sprint membuat otot membutuhkan pasokan oksigen dan energi jauh lebih besar sehingga jantung memompa darah lebih cepat dan denyut nadi melonjak tajam. 2) Bahaya melebihi DNM: nadi 212 BPM telah melampaui DNM usia 13 tahun (207 BPM); jantung bekerja berlebihan sehingga suplai oksigen ke otak terganggu dan berisiko menyebabkan pusing, mual, pandangan berkunang-kunang, kelelahan panas (heat exhaustion), gangguan irama jantung, pingsan, hingga henti jantung. 3) Pertolongan pertama: hentikan lari segera, bawa ke tempat teduh, baringkan (kaki sedikit ditinggikan bila pucat/pusing), longgarkan pakaian, dinginkan tubuh, beri minum air bila sadar, pantau napas/nadi, dan cari bantuan medis bila pingsan atau sesak napas.",
+          "hint": "Jawab 3 poin: alasan nadi naik saat sprint, bahaya fisik saat melewati DNM 207 BPM, dan minimal 4 tindakan pertolongan pertama.",
+          "rubrik": "Skor 4: menjelaskan hubungan intensitas-denyut nadi, menghitung DNM 207 BPM & bahayanya jika terlampaui, serta menyebutkan langkah pertolongan pertama secara tepat. Skor 2–3: hanya menjawab dua bagian lengkap. Skor 1: uraian terlalu singkat.",
+          "pembahasan": "Skor 4: menjelaskan hubungan intensitas-denyut nadi, menghitung DNM 207 BPM & bahayanya jika terlampaui, serta menyebutkan langkah pertolongan pertama secara tepat. Skor 2–3: hanya menjawab dua bagian lengkap. Skor 1: uraian terlalu singkat."
+        },
+        {
+          "no": 6,
+          "indikator": 5,
+          "pertanyaan": "Berdasarkan peraturan resmi pertandingan sepak bola (<strong>FIFA</strong>), jelaskan secara lengkap ketentuan mengenai:<br>a. Induk organisasi tingkat nasional dan internasional<br>b. Ukuran panjang dan lebar lapangan (internasional) serta ukuran gawang<br>c. Jumlah pemain inti dan batas minimal pemain satu tim agar laga dapat dilanjutkan<br>d. Pembagian durasi waktu pertandingan dan waktu istirahat",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "a) Induk organisasi: PSSI (Indonesia/nasional) dan FIFA (dunia/internasional).\nb) Ukuran lapangan internasional: panjang 100–110 meter dan lebar 64–75 meter (ketentuan umum Laws of the Game: 90–120 m × 45–90 m); ukuran gawang: lebar 7,32 meter dan tinggi 2,44 meter.\nc) Jumlah pemain: 11 pemain inti termasuk 1 penjaga gawang; batas minimal agar pertandingan sah berlangsung adalah 7 pemain per tim.\nd) Durasi waktu: 2 babak × 45 menit (total 90 menit waktu normal) dengan istirahat paruh waktu maksimal 15 menit.",
+          "hint": "Pastikan seluruh 4 poin (a–d) terisi dengan angka ukuran, jumlah pemain, dan durasi yang tepat.",
+          "rubrik": "Skor 4: keempat poin (a–d) dijawab lengkap dan angkanya tepat. Skor 2–3: terdapat 1–2 angka ukuran/batas minimal pemain yang terlewat. Skor 1: hanya menjawab sebagian kecil.",
+          "pembahasan": "Skor 4: keempat poin (a–d) dijawab lengkap dan angkanya tepat. Skor 2–3: terdapat 1–2 angka ukuran/batas minimal pemain yang terlewat. Skor 1: hanya menjawab sebagian kecil."
+        },
+        {
+          "no": 7,
+          "indikator": 6,
+          "pertanyaan": "Tim kelas 8A kerap kehilangan bola karena operan mendatarnya melenceng dan bola sering memantul jauh saat diterima.<br><br>Jelaskan <strong>perbedaan prosedur gerakan dan perkenaan kaki</strong> antara teknik <strong>passing memakai kaki bagian dalam</strong>, <strong>controlling memakai kaki bagian dalam (serta telapak kaki)</strong>, dan <strong>menggunakan kaki bagian luar atau punggung kaki</strong> dalam situasi permainan!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Passing kaki bagian dalam: kaki tumpu di samping bola menghadap sasaran, kaki ayun digerakkan dari belakang ke depan dengan pergelangan kaki terkunci mengenai tengah bola pada sisi dalam kaki untuk mengirim operan pendek akurat. 2) Controlling kaki bagian dalam/telapak: kaki penerima sedikit diangkat dengan sisi dalam terbuka menghadap bola lalu ditarik sedikit ke belakang saat menyentuh bola untuk meredam laju bola agar jatuh jinak (atau menekan bagian atas bola dengan telapak kaki untuk bola datar). 3) Kaki bagian luar/punggung kaki: digunakan saat menggiring bola (dribbling) cepat atau mengubah arah operan ke sisi samping, sedangkan punggung kaki (mencungkil bawah bola) dipakai untuk umpan lambung jauh.",
+          "hint": "Bandingkan arah gerakan kaki (mendorong ke depan saat passing vs menarik/meredam saat controlling) serta peran kaki bagian luar dan punggung kaki.",
+          "rubrik": "Skor 4: membedakan prosedur passing kaki dalam (ayunan dorong), controlling kaki dalam/telapak (tarik/tekan redam), dan fungsi kaki luar serta punggung kaki secara jelas. Skor 2–3: hanya membandingkan passing & controlling kaki dalam saja. Skor 1: uraian kurang tepat.",
+          "pembahasan": "Skor 4: membedakan prosedur passing kaki dalam (ayunan dorong), controlling kaki dalam/telapak (tarik/tekan redam), dan fungsi kaki luar serta punggung kaki secara jelas. Skor 2–3: hanya membandingkan passing & controlling kaki dalam saja. Skor 1: uraian kurang tepat."
+        },
+        {
+          "no": 8,
+          "indikator": 7,
+          "pertanyaan": "Seorang penyerang berpeluang mencetak gol melalui tembakan keras dari luar kotak penalti maupun sundulan umpan lambung.<br><br>Uraikan prosedur gerakan <strong>shooting menggunakan punggung kaki penuh</strong> (posisi kaki tumpu, sikap badan, perkenaan bola, dan gerak lanjutan) serta teknik <strong>heading</strong> (bagian kepala, sikap mata/leher, dan dorongan badan) yang benar!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Prosedur Shooting (Punggung Kaki Penuh): awalan mendekati bola, letakkan kaki tumpu sejajar di samping bola dengan lutut sedikit ditekuk dan ujung kaki menghadap gawang; badan condong sedikit ke depan (agar bola tidak melambung jauh); ayunkan kaki tendang kuat dari belakang ke depan dengan pergelangan kaki dikunci, perkenaan pada bagian tengah bola memakai punggung kaki penuh (tali sepatu); ikuti gerak lanjutan (follow through) mengayun ke depan.\n2) Prosedur Heading (Menyundul): lompat atau posisikan tubuh di bawah arah bola, kedua mata tetap terbuka melihat bola, otot leher dikuatkan/tegang, tarik badan sedikit ke belakang lalu dorong kuat ke depan dengan perkenaan bola tepat pada dahi bagian depan menuju sudut gawang.",
+          "hint": "Uraikan dua teknik secara terpisah: 4 tahap shooting punggung kaki dan 3 kunci heading (mata terbuka, leher tegang, dahi depan).",
+          "rubrik": "Skor 4: menguraikan prosedur shooting punggung kaki (kaki tumpu, badan condong ke depan, perkenaan tali sepatu/tengah bola, follow through) dan teknik heading (dahi depan, mata terbuka, leher tegang, dorongan badan) secara lengkap. Skor 2–3: salah satu teknik kurang rinci. Skor 1: jawaban terlalu singkat.",
+          "pembahasan": "Skor 4: menguraikan prosedur shooting punggung kaki (kaki tumpu, badan condong ke depan, perkenaan tali sepatu/tengah bola, follow through) dan teknik heading (dahi depan, mata terbuka, leher tegang, dorongan badan) secara lengkap. Skor 2–3: salah satu teknik kurang rinci. Skor 1: jawaban terlalu singkat."
+        },
+        {
+          "no": 9,
+          "indikator": 8,
+          "pertanyaan": "Perhatikan situasi pertandingan berikut!<br><em>'Penyerang Tim A berdiri <strong>sejajar</strong> dengan pemain bertahan terakhir Tim B di area pertahanan Tim B tepat pada saat gelandang Tim A menendang umpan terobosan. Sesaat setelah bola ditendang, penyerang Tim A berlari cepat melewati bek terakhir Tim B, mengejar bola, lalu mencetak gol.'</em><br><br>Analisislah <strong>sah atau tidaknya gol tersebut</strong> berdasarkan aturan <strong>offside</strong> FIFA, jelaskan <strong>tiga syarat pemain dinyatakan offside</strong>, serta sebutkan <strong>hukuman tendangan</strong> jika offside benar-benar terjadi!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Keputusan gol: Gol SAH (bukan offside), karena penilaian posisi offside dilakukan pada saat bola dimainkan/ditendang oleh rekan setim, bukan saat penerima berlari mengejar bola. Posisi sejajar dengan pemain bertahan kedua terakhir (bek terakhir) tidak dihitung offside.\n2) Tiga syarat offside: pada saat bola dimainkan rekan setim, pemain berada di separuh lapangan lawan; lebih dekat ke garis gawang lawan daripada bola dan pemain bertahan kedua terakhir; serta terlibat aktif dalam permainan (kecuali pada lemparan ke dalam, tendangan sudut, dan tendangan gawang).\n3) Hukuman bila offside terjadi: tendangan bebas tidak langsung untuk tim lawan di posisi terjadinya offside.",
+          "hint": "Tentukan sah/tidaknya gol dengan melihat posisi 'sejajar' saat bola ditendang, lalu sebutkan 3 syarat offside dan jenis tendangan hukumannya.",
+          "rubrik": "Skor 4: menyatakan gol sah beserta alasan posisi sejajar saat bola ditendang, menyebutkan 3 syarat offside lengkap, dan menyebutkan hukuman tendangan bebas tidak langsung. Skor 2–3: analisis sah/tidaknya benar namun syarat atau hukuman terlewat. Skor 1: kesimpulan salah.",
+          "pembahasan": "Skor 4: menyatakan gol sah beserta alasan posisi sejajar saat bola ditendang, menyebutkan 3 syarat offside lengkap, dan menyebutkan hukuman tendangan bebas tidak langsung. Skor 2–3: analisis sah/tidaknya benar namun syarat atau hukuman terlewat. Skor 1: kesimpulan salah."
+        },
+        {
+          "no": 10,
+          "indikator": 8,
+          "pertanyaan": "Dalam serangan balik, seorang penyerang dilanggar dengan tekel dari belakang oleh bek lawan. <strong>Kejadian A</strong> berlangsung 3 meter di luar garis kotak penalti, sedangkan <strong>Kejadian B</strong> berlangsung tepat di atas garis batas kotak penalti.<br><br>Analisislah <strong>perbedaan jenis tendangan hukuman</strong> yang diberikan wasit pada Kejadian A dan Kejadian B, bedakan dengan pelanggaran yang berbuah <strong>tendangan bebas tidak langsung</strong>, serta jelaskan <strong>aturan posisi pemain lain</strong> saat tendangan hukuman dijalankan!",
+          "skor_maksimal": 4,
+          "jawaban_ideal": "1) Perbedaan tendangan hukuman: Kejadian A (di luar kotak penalti) dihukum tendangan bebas langsung untuk tim penyerang dari titik pelanggaran; Kejadian B (tepat di atas garis kotak penalti) dihukum tendangan penalti karena garis batas merupakan bagian dari kotak penalti.\n2) Perbedaan dengan tendangan bebas tidak langsung: tendangan bebas tidak langsung diberikan untuk pelanggaran teknis seperti offside atau kiper menangkap backpass (bola harus menyentuh pemain lain sebelum masuk gawang), sedangkan tendangan bebas langsung dapat langsung diarahkan ke gawang menjadi gol.\n3) Aturan posisi pemain: pada tendangan bebas, pemain lawan minimal berjarak 9,15 meter dari bola; pada tendangan penalti (11 m), kiper berdiri di garis gawang di antara kedua tiang, sedangkan seluruh pemain lain berada di luar kotak penalti, di belakang titik penalti, dan minimal 9,15 meter dari titik penalti.",
+          "hint": "Ingat status garis kotak penalti, perbedaan tendangan langsung vs tidak langsung, dan jarak minimal 9,15 m.",
+          "rubrik": "Skor 4: membedakan Kejadian A (tendangan bebas langsung) & Kejadian B (penalti karena garis termasuk kotak), membedakannya dengan tendangan bebas tidak langsung, dan menjelaskan aturan posisi pemain (jarak 9,15 m & posisi saat penalti). Skor 2–3: salah satu komponen belum lengkap. Skor 1: jawaban kurang tepat.",
+          "pembahasan": "Skor 4: membedakan Kejadian A (tendangan bebas langsung) & Kejadian B (penalti karena garis termasuk kotak), membedakannya dengan tendangan bebas tidak langsung, dan menjelaskan aturan posisi pemain (jarak 9,15 m & posisi saat penalti). Skor 2–3: salah satu komponen belum lengkap. Skor 1: jawaban kurang tepat."
+        }
+      ]
+    };
+    // === AKHIR QUIZ_DATA ===
+    // =========================================================================
+
+    // =========================================================================
+    // KONFIGURASI FIREBASE REST API (100% OFFLINE-FIRST TANPA SDK CDN)
+    // Namespace terisolasi ketat pada: /edu_gamifikasi/families/{familyCode}
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCYpi2RC-hYJjferrwXUkf3VYBaw2kwT1s",
+      authDomain: "puspensi-engineering-culture.firebaseapp.com",
+      databaseURL: "https://puspensi-engineering-culture-default-rtdb.firebaseio.com",
+      projectId: "puspensi-engineering-culture",
+      storageBucket: "puspensi-engineering-culture.firebasestorage.app",
+      messagingSenderId: "897580513816",
+      appId: "1:897580513816:web:1e75b3cc9bdd31de49a16d",
+      measurementId: "G-TK6WJYT7W0"
+    };
+
+    const STORAGE_KEY = "edu_gamifikasi_v2";
+    const AUTH_STORAGE_KEY = "edu_firebase_auth_v1";
+
+    const BADGE_CATALOG = [
+      { id: "kutu_buku", icon: "📚", name: "Kutu Buku", desc: "Membaca seluruh kartu rangkuman materi" },
+      { id: "penembak_jitu", icon: "🎯", name: "Penembak Jitu", desc: "Benar 100% pada Pilihan Ganda" },
+      { id: "bintang_combo", icon: "🔥", name: "Bintang Combo", desc: "Meraih minimal 5x Combo beruntun" },
+      { id: "perisai_tangguh", icon: "🛡️", name: "Perisai Tangguh", desc: "Menyelesaikan misi dengan 3 Nyawa utuh" },
+      { id: "pantang_menyerah", icon: "💪", name: "Pantang Menyerah", desc: "Menuntaskan Misi Perbaikan soal yang keliru" },
+      { id: "master_kisi", icon: "👑", name: "Master Kisi-Kisi", desc: "Skor >= 85 & membaca seluruh rangkuman" }
+    ];
+
+    // =========================================================================
+    // 1. SOUND FX SYNTHESIZER (MURNI WEB AUDIO API TANPA FILE MP3)
+    // =========================================================================
+    const SoundFX = (() => {
+      let audioCtx = null;
+
+      function getCtx() {
+        if (StorageManager.isMuted()) return null;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playNotes(notes) {
+        try {
+          const ctx = getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          notes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = n.type || "sine";
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+            if (n.endFreq) {
+              osc.frequency.exponentialRampToValueAtTime(n.endFreq, now + n.start + n.dur);
+            }
+            const peak = n.gain || 0.1;
+            gain.gain.setValueAtTime(0.001, now + n.start);
+            gain.gain.exponentialRampToValueAtTime(peak, now + n.start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        } catch (_) {}
+      }
+
+      return {
+        ting() {
+          playNotes([
+            { freq: 523.25, start: 0, dur: 0.11, gain: 0.1, type: "sine" },
+            { freq: 659.25, start: 0.08, dur: 0.18, gain: 0.12, type: "triangle" }
+          ]);
+        },
+        combo(streak) {
+          const mult = Math.min(1.25, 1 + (streak - 3) * 0.04);
+          playNotes([
+            { freq: 523.25 * mult, start: 0, dur: 0.09, gain: 0.1, type: "triangle" },
+            { freq: 659.25 * mult, start: 0.07, dur: 0.09, gain: 0.11, type: "triangle" },
+            { freq: 783.99 * mult, start: 0.14, dur: 0.22, gain: 0.13, type: "sine" }
+          ]);
+        },
+        powerup() {
+          playNotes([
+            { freq: 440, start: 0, dur: 0.09, gain: 0.09, type: "sine" },
+            { freq: 554.37, start: 0.07, dur: 0.09, gain: 0.1, type: "sine" },
+            { freq: 659.25, start: 0.14, dur: 0.18, gain: 0.11, type: "triangle" }
+          ]);
+        },
+        boop() {
+          playNotes([
+            { freq: 250, endFreq: 195, start: 0, dur: 0.2, gain: 0.08, type: "sine" }
+          ]);
+        },
+        fanfare() {
+          playNotes([
+            { freq: 523.25, start: 0, dur: 0.11, gain: 0.1, type: "triangle" },
+            { freq: 659.25, start: 0.1, dur: 0.11, gain: 0.1, type: "triangle" },
+            { freq: 783.99, start: 0.2, dur: 0.12, gain: 0.11, type: "triangle" },
+            { freq: 1046.5, start: 0.32, dur: 0.3, gain: 0.13, type: "sine" }
+          ]);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. STORAGE MANAGER (MULTI-PROFIL ANAK & CRDT-FRIENDLY MERGE)
+    // =========================================================================
+    const StorageManager = (() => {
+      let memoryFallback = null;
+
+      function createDefaultChild(id, name, avatar, grade) {
+        const now = Date.now();
+        return {
+          profile: { id, name, avatar, grade: grade || "SD", createdAt: now, updatedAt: now },
+          progress: {
+            claimed_cards: {},
+            badges: {},
+            quiz_stats: {},
+            companion_request: null,
+            daily_log: {},
+            updatedAt: now
+          },
+          session_logs: {},
+          parent_controls: {
+            rewardAgreementText: "Pilih menu makan malam favorit atau ekstra waktu bermain 15 menit",
+            approvedClaimsHistory: [],
+            updatedAt: now
+          }
+        };
+      }
+
+      function createDefaultStore() {
+        return {
+          version: 2,
+          family_code: "",
+          active_child_id: "anak-1",
+          role_view: "anak",
+          preferences: { muted: false, quiz_mode: "latihan" },
+          children: {
+            "anak-1": createDefaultChild("anak-1", "Petualang Cilik", "🦊", "SD")
+          },
+          pending_sync_queue: []
+        };
+      }
+
+      function sanitizeFamilyCode(code) {
+        return (code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 24);
+      }
+
+      function sanitizeRtdbKey(key) {
+        return String(key || "").replace(/[\/.#$\[\]]/g, "_");
+      }
+
+      function sanitizeKeyedObject(obj) {
+        const out = {};
+        if (!obj || typeof obj !== "object") return out;
+        Object.entries(obj).forEach(([k, v]) => {
+          out[sanitizeRtdbKey(k)] = v;
+        });
+        return out;
+      }
+
+      function ensureValidStore(raw) {
+        const base = createDefaultStore();
+        if (!raw || typeof raw !== "object") return base;
+        base.family_code = typeof raw.family_code === "string" ? sanitizeFamilyCode(raw.family_code) : "";
+        base.role_view = raw.role_view === "orang_tua" ? "orang_tua" : "anak";
+        if (raw.preferences && typeof raw.preferences === "object") {
+          base.preferences.muted = Boolean(raw.preferences.muted);
+          base.preferences.quiz_mode = raw.preferences.quiz_mode === "ujian" ? "ujian" : "latihan";
+        }
+        if (raw.children && typeof raw.children === "object" && Object.keys(raw.children).length > 0) {
+          base.children = {};
+          Object.entries(raw.children).forEach(([cid, cval]) => {
+            if (!cval || typeof cval !== "object") return;
+            const safeCid = sanitizeRtdbKey(cid);
+            const def = createDefaultChild(safeCid, cval.profile?.name || "Anak", cval.profile?.avatar || "🦊", cval.profile?.grade || "SD");
+            def.profile = { ...def.profile, ...(cval.profile || {}), id: safeCid };
+            def.progress = {
+              ...def.progress,
+              ...(cval.progress || {}),
+              claimed_cards: sanitizeKeyedObject(cval.progress?.claimed_cards),
+              badges: sanitizeKeyedObject(cval.progress?.badges),
+              quiz_stats: sanitizeKeyedObject(cval.progress?.quiz_stats),
+              daily_log: sanitizeKeyedObject(cval.progress?.daily_log)
+            };
+            def.session_logs = sanitizeKeyedObject(cval.session_logs);
+            def.parent_controls = {
+              ...def.parent_controls,
+              ...(cval.parent_controls || {}),
+              approvedClaimsHistory: Array.isArray(cval.parent_controls?.approvedClaimsHistory)
+                ? cval.parent_controls.approvedClaimsHistory
+                : []
+            };
+            base.children[safeCid] = def;
+          });
+        }
+        if (!base.children[raw.active_child_id]) {
+          base.active_child_id = Object.keys(base.children)[0];
+        } else {
+          base.active_child_id = raw.active_child_id;
+        }
+        base.pending_sync_queue = Array.isArray(raw.pending_sync_queue) ? raw.pending_sync_queue.slice(-30) : [];
+        return base;
+      }
+
+      function load() {
+        try {
+          const str = window.localStorage.getItem(STORAGE_KEY);
+          if (!str) {
+            const initStore = createDefaultStore();
+            save(initStore);
+            return initStore;
+          }
+          return ensureValidStore(JSON.parse(str));
+        } catch (_) {
+          if (!memoryFallback) memoryFallback = createDefaultStore();
+          return ensureValidStore(memoryFallback);
+        }
+      }
+
+      function save(storeObj) {
+        const clean = ensureValidStore(storeObj);
+        memoryFallback = clean;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+        } catch (_) {}
+        return clean;
+      }
+
+      function getActiveChild(storeObj) {
+        const s = storeObj || load();
+        return s.children[s.active_child_id] || Object.values(s.children)[0];
+      }
+
+      function computeChildTotalXp(child) {
+        if (!child) return 0;
+        const cardXp = Object.values(child.progress?.claimed_cards || {}).reduce((acc, c) => acc + (Number(c.xp) || 0), 0);
+        const sessionXp = Object.values(child.session_logs || {}).reduce((acc, s) => acc + (Number(s.xpEarned) || 0), 0);
+        return cardXp + sessionXp;
+      }
+
+      function getMasterCycleStats(child) {
+        const logs = Object.values(child?.session_logs || {});
+        const masterSessions = logs.filter(l => Boolean(l.masterQualified));
+        const approvedList = Array.isArray(child?.parent_controls?.approvedClaimsHistory)
+          ? child.parent_controls.approvedClaimsHistory
+          : [];
+        const approvedCount = approvedList.length;
+        const currentCycle = approvedCount + 1;
+        const rawInCycle = Math.max(0, masterSessions.length - (approvedCount * 3));
+        const cycleProgress = Math.min(3, rawInCycle);
+        return {
+          totalMasterSessions: masterSessions.length,
+          approvedCount,
+          currentCycle,
+          cycleProgress,
+          rewardText: child?.parent_controls?.rewardAgreementText || "Pilih menu makan malam favorit atau ekstra bermain 15 menit"
+        };
+      }
+
+      function mergeRemoteFamily(remoteData) {
+        if (!remoteData || typeof remoteData !== "object" || !remoteData.children) return load();
+        const local = load();
+        Object.entries(remoteData.children).forEach(([cid, rChild]) => {
+          if (!rChild || typeof rChild !== "object") return;
+          if (!local.children[cid]) {
+            local.children[cid] = createDefaultChild(
+              cid,
+              rChild.profile?.name || "Anak",
+              rChild.profile?.avatar || "🦊",
+              rChild.profile?.grade || "SD"
+            );
+          }
+          const lChild = local.children[cid];
+
+          // Merge profile by updatedAt
+          if ((rChild.profile?.updatedAt || 0) >= (lChild.profile?.updatedAt || 0)) {
+            lChild.profile = { ...lChild.profile, ...(rChild.profile || {}), id: cid };
+          }
+
+          // Merge claimed_cards (union)
+          Object.entries(rChild.progress?.claimed_cards || {}).forEach(([k, v]) => {
+            if (!lChild.progress.claimed_cards[k]) lChild.progress.claimed_cards[k] = v;
+          });
+
+          // Merge badges (union)
+          Object.entries(rChild.progress?.badges || {}).forEach(([k, v]) => {
+            if (!lChild.progress.badges[k]) {
+              lChild.progress.badges[k] = v;
+            } else {
+              lChild.progress.badges[k].count = Math.max(lChild.progress.badges[k].count || 1, v.count || 1);
+            }
+          });
+
+          // Merge quiz_stats
+          Object.entries(rChild.progress?.quiz_stats || {}).forEach(([qid, rStat]) => {
+            const lStat = lChild.progress.quiz_stats[qid];
+            if (!lStat) {
+              lChild.progress.quiz_stats[qid] = rStat;
+            } else {
+              lChild.progress.quiz_stats[qid] = {
+                ...lStat,
+                ...((rStat.lastPlayedAt || 0) >= (lStat.lastPlayedAt || 0) ? rStat : {}),
+                bestScore: Math.max(lStat.bestScore || 0, rStat.bestScore || 0),
+                remediatedScore: Math.max(lStat.remediatedScore || 0, rStat.remediatedScore || 0),
+                attempts: Math.max(lStat.attempts || 0, rStat.attempts || 0),
+                readAllMateri: Boolean(lStat.readAllMateri || rStat.readAllMateri),
+                masterAchieved: Boolean(lStat.masterAchieved || rStat.masterAchieved)
+              };
+            }
+          });
+
+          // Merge daily_log
+          Object.entries(rChild.progress?.daily_log || {}).forEach(([day, rLog]) => {
+            const lLog = lChild.progress.daily_log[day];
+            if (!lLog || (rLog.xpEarned || 0) > (lLog.xpEarned || 0)) {
+              lChild.progress.daily_log[day] = rLog;
+            }
+          });
+
+          if ((rChild.progress?.companion_request?.requestedAt || 0) > (lChild.progress?.companion_request?.requestedAt || 0)) {
+            lChild.progress.companion_request = rChild.progress.companion_request;
+          }
+
+          // Merge session_logs (union by sessionId; prefer higher finalScore if remediated)
+          Object.entries(rChild.session_logs || {}).forEach(([sid, rSess]) => {
+            const lSess = lChild.session_logs[sid];
+            if (!lSess || (rSess.finalScore || 0) >= (lSess.finalScore || 0)) {
+              lChild.session_logs[sid] = rSess;
+            }
+          });
+
+          // Merge parent_controls (remote parent phone wins if newer or has more approvals)
+          if (rChild.parent_controls) {
+            const rAppr = Array.isArray(rChild.parent_controls.approvedClaimsHistory) ? rChild.parent_controls.approvedClaimsHistory : [];
+            const lAppr = Array.isArray(lChild.parent_controls.approvedClaimsHistory) ? lChild.parent_controls.approvedClaimsHistory : [];
+            if ((rChild.parent_controls.updatedAt || 0) >= (lChild.parent_controls.updatedAt || 0) || rAppr.length > lAppr.length) {
+              lChild.parent_controls = {
+                ...lChild.parent_controls,
+                ...rChild.parent_controls,
+                approvedClaimsHistory: rAppr.length >= lAppr.length ? rAppr : lAppr
+              };
+            }
+          }
+        });
+
+        if (!local.children[local.active_child_id]) {
+          local.active_child_id = Object.keys(local.children)[0];
+        }
+        return save(local);
+      }
+
+      return {
+        load,
+        save,
+        sanitizeFamilyCode,
+        sanitizeRtdbKey,
+        createDefaultChild,
+        getActiveChild,
+        computeChildTotalXp,
+        getMasterCycleStats,
+        mergeRemoteFamily,
+        isMuted() { return Boolean(load().preferences.muted); }
+      };
+    })();
+
+    // =========================================================================
+    // 3. FIREBASE REST AUTH & SYNC MANAGER (NAMESPACE /edu_gamifikasi)
+    // =========================================================================
+    const FirebaseAuthClient = (() => {
+      let authDisabledInConsole = false;
+
+      function loadCachedAuth() {
+        try {
+          const raw = window.localStorage.getItem(AUTH_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) { return null; }
+      }
+
+      function saveCachedAuth(data) {
+        try { window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs = 6000) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          return await fetch(url, { ...options, signal: ctrl.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function getIdToken() {
+        if (authDisabledInConsole || !navigator.onLine) return null;
+        const cached = loadCachedAuth();
+        const now = Date.now();
+        if (cached && cached.idToken && cached.expiresAt && cached.expiresAt > now + 120000) {
+          return cached.idToken;
+        }
+        if (cached && cached.refreshToken) {
+          try {
+            const res = await fetchWithTimeout(
+              `https://securetoken.googleapis.com/v1/token?key=${FIREBASE_CONFIG.apiKey}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(cached.refreshToken)}`
+              }
+            );
+            if (res.ok) {
+              const d = await res.json();
+              const next = {
+                idToken: d.id_token,
+                refreshToken: d.refresh_token,
+                uid: d.user_id,
+                expiresAt: now + (Number(d.expires_in) || 3600) * 1000
+              };
+              saveCachedAuth(next);
+              return next.idToken;
+            }
+          } catch (_) {}
+        }
+
+        try {
+          const res = await fetchWithTimeout(
+            `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FIREBASE_CONFIG.apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ returnSecureToken: true })
+            }
+          );
+          if (res.ok) {
+            const d = await res.json();
+            const next = {
+              idToken: d.idToken,
+              refreshToken: d.refreshToken,
+              uid: d.localId,
+              expiresAt: now + (Number(d.expiresIn) || 3600) * 1000
+            };
+            saveCachedAuth(next);
+            return next.idToken;
+          } else {
+            const errBody = await res.json().catch(() => ({}));
+            const msg = errBody?.error?.message || "";
+            if (
+              msg.includes("CONFIGURATION_NOT_FOUND") ||
+              msg.includes("OPERATION_NOT_ALLOWED") ||
+              msg.includes("ADMIN_ONLY_OPERATION")
+            ) {
+              authDisabledInConsole = true;
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      return { getIdToken, fetchWithTimeout };
+    })();
+
+    const FirebaseSyncManager = (() => {
+      let status = "local"; // local | syncing | synced | offline | permission_denied
+      let onStatusChange = null;
+
+      function setStatus(next) {
+        status = next;
+        if (typeof onStatusChange === "function") onStatusChange(status);
+      }
+
+      async function buildUrl(subPath) {
+        const base = FIREBASE_CONFIG.databaseURL.replace(/\/$/, "");
+        const token = await FirebaseAuthClient.getIdToken();
+        const cleanPath = subPath.replace(/^\//, "");
+        return `${base}/edu_gamifikasi/${cleanPath}.json${token ? `?auth=${encodeURIComponent(token)}` : ""}`;
+      }
+
+      async function pullFamily(familyCode) {
+        const code = StorageManager.sanitizeFamilyCode(familyCode || StorageManager.load().family_code);
+        if (!code) { setStatus("local"); return null; }
+        if (!navigator.onLine) { setStatus("offline"); return null; }
+
+        setStatus("syncing");
+        try {
+          const url = await buildUrl(`families/${code}`);
+          const res = await FirebaseAuthClient.fetchWithTimeout(url, { method: "GET" });
+          if (res.status === 401 || res.status === 403) {
+            setStatus("permission_denied");
+            return null;
+          }
+          if (!res.ok) {
+            setStatus("offline");
+            return null;
+          }
+          const data = await res.json();
+          if (data && typeof data === "object") {
+            StorageManager.mergeRemoteFamily(data);
+          }
+          setStatus("synced");
+          return data;
+        } catch (_) {
+          setStatus("offline");
+          return null;
+        }
+      }
+
+      async function pushChildProgress(childId, sessionId = null) {
+        const store = StorageManager.load();
+        const code = StorageManager.sanitizeFamilyCode(store.family_code);
+        const targetChildId = childId || store.active_child_id;
+        const child = store.children[targetChildId];
+        if (!code || !child) {
+          setStatus("local");
+          return false;
+        }
+
+        if (!navigator.onLine) {
+          enqueuePending(targetChildId, sessionId);
+          setStatus("offline");
+          return false;
+        }
+
+        setStatus("syncing");
+        try {
+          // Hanya tulis profile & progress (jangan timpa parent_controls!)
+          const childUrl = await buildUrl(`families/${code}/children/${targetChildId}`);
+          const payload = {
+            profile: { ...child.profile, updatedAt: Date.now() },
+            progress: { ...child.progress, updatedAt: Date.now() }
+          };
+          const res1 = await FirebaseAuthClient.fetchWithTimeout(childUrl, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (res1.status === 401 || res1.status === 403) {
+            enqueuePending(targetChildId, sessionId);
+            setStatus("permission_denied");
+            return false;
+          }
+          if (!res1.ok) throw new Error("RTDB_PATCH_FAILED");
+
+          if (sessionId && child.session_logs[sessionId]) {
+            const sessUrl = await buildUrl(`families/${code}/children/${targetChildId}/session_logs/${sessionId}`);
+            await FirebaseAuthClient.fetchWithTimeout(sessUrl, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(child.session_logs[sessionId])
+            });
+          }
+
+          const metaUrl = await buildUrl(`families/${code}/meta`);
+          await FirebaseAuthClient.fetchWithTimeout(metaUrl, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ updatedAt: Date.now(), lastActiveChildId: targetChildId })
+          });
+
+          setStatus("synced");
+          return true;
+        } catch (_) {
+          enqueuePending(targetChildId, sessionId);
+          setStatus("offline");
+          return false;
+        }
+      }
+
+      function enqueuePending(childId, sessionId) {
+        const store = StorageManager.load();
+        store.pending_sync_queue.push({ childId, sessionId, at: Date.now() });
+        StorageManager.save(store);
+      }
+
+      async function flushQueue() {
+        const store = StorageManager.load();
+        if (!store.family_code || store.pending_sync_queue.length === 0 || !navigator.onLine) return;
+        const items = [...store.pending_sync_queue];
+        store.pending_sync_queue = [];
+        StorageManager.save(store);
+
+        const uniqueKeys = new Set();
+        for (const item of items) {
+          const key = `${item.childId}::${item.sessionId || ""}`;
+          if (uniqueKeys.has(key)) continue;
+          uniqueKeys.add(key);
+          const ok = await pushChildProgress(item.childId, item.sessionId);
+          if (!ok) break;
+        }
+      }
+
+      window.addEventListener("online", () => {
+        flushQueue();
+        const code = StorageManager.load().family_code;
+        if (code) pullFamily(code);
+      });
+
+      return {
+        getStatus: () => status,
+        onStatus(fn) { onStatusChange = fn; },
+        pullFamily,
+        pushChildProgress,
+        flushQueue
+      };
+    })();
+
+    // =========================================================================
+    // 4. LOGIKA ENGINE GAMIFIKASI & PENILAIAN KUIS
+    // =========================================================================
+    let isSubmitted = false;
+    let isRemedialMode = false;
+    let hasStartedRemedial = false;
+    let showAllDuringRemedial = false;
+    let quizMode = "latihan"; // "latihan" | "ujian"
+
+    const essayScores = {};
+    const questionState = {}; // key: "pg-1" | "isian-1" -> { checked, isRight, usedHint, redeemed }
+    const usedQuestionHints = {};
+
+    let materiCards = [];
+    const cardTimerState = {}; // cardId -> { remaining, visible, claimedInSession, intervalReady }
+    const sessionCompletedBabs = {};
+    let readingTickInterval = null;
+    let cardObserver = null;
+
+    let sessionHearts = 3;
+    let sessionShields = 0;
+    let sessionHints = 0;
+    let comboStreak = 0;
+    let maxCombo = 0;
+    let hintsUsedCount = 0;
+    let sessionQuestionXp = 0;
+    let initialScoreSnapshot = null;
+    let sessionStartTime = Date.now();
+    let currentSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    let toastTimer = null;
+
+    function getIsianList() {
+      return QUIZ_DATA.isian || QUIZ_DATA.isian_singkat || [];
+    }
+
+    function getUraianList() {
+      return QUIZ_DATA.uraian || [];
+    }
+
+    function resolveQuizId() {
+      let rawId = "";
+      if (QUIZ_DATA.quiz_id) {
+        rawId = QUIZ_DATA.quiz_id;
+      } else {
+        const path = (window.location.pathname || "").replace(/\\/g, "/");
+        const match = path.match(/(kelas-[^/]+\/[^/]+\.html)$/i);
+        rawId = match
+          ? match[1]
+          : (QUIZ_DATA.judul || "kuis-latihan").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      }
+      return StorageManager.sanitizeRtdbKey(rawId);
+    }
+
+    function detectJenjangTheme() {
+      const explicit = QUIZ_DATA.gamifikasi?.tema_jenjang;
+      if (explicit === "SD" || explicit === "SMP" || explicit === "SMA") return explicit;
+      const j = QUIZ_DATA.jenjang || "";
+      if (/\b(SMP|MTS|VII|VIII|IX|Kelas\s*[789])\b/i.test(j)) return "SMP";
+      if (/\b(SMA|SMK|MA|Kelas\s*1[012])\b/i.test(j)) return "SMA";
+      return "SD";
+    }
+
+    function calculateLevel(totalXp, theme) {
+      const tiers = theme === "SD"
+        ? [
+            { level: 1, min: 0, next: 250, icon: "🌱", title: "Penjelajah Pemula" },
+            { level: 2, min: 250, next: 600, icon: "📖", title: "Pembaca Tekun" },
+            { level: 3, min: 600, next: 1200, icon: "🦉", title: "Sahabat Bijak" },
+            { level: 4, min: 1200, next: 2000, icon: "👑", title: "Master Kisi-Kisi" }
+          ]
+        : [
+            { level: 1, min: 0, next: 250, icon: "🧭", title: "Inisiator Materi" },
+            { level: 2, min: 250, next: 600, icon: "🔍", title: "Analis Muda" },
+            { level: 3, min: 600, next: 1200, icon: "⚡", title: "Strategis Akademik" },
+            { level: 4, min: 1200, next: 2000, icon: "🏆", title: "Master Kisi-Kisi" }
+          ];
+
+      let active = tiers[0];
+      for (const t of tiers) {
+        if (totalXp >= t.min) active = t;
+      }
+      const span = Math.max(1, active.next - active.min);
+      const pct = active.level === 4
+        ? Math.min(100, Math.round(((totalXp - active.min) / span) * 100))
+        : Math.min(100, Math.round(((totalXp - active.min) / span) * 100));
+      return { ...active, totalXp, pct };
+    }
+
+    function resolveMissionName(babText) {
+      const map = QUIZ_DATA.gamifikasi?.misi_bab || {};
+      for (const [prefix, label] of Object.entries(map)) {
+        if ((babText || "").toLowerCase().includes(prefix.toLowerCase())) return label;
+      }
+      const shortBab = (babText || "Misi Belajar").split(":")[0].trim();
+      return detectJenjangTheme() === "SD" ? `🗺️ Misi ${shortBab}` : `🎯 Target ${shortBab}`;
+    }
+
+    function normalizeMateriCards() {
+      if (Array.isArray(QUIZ_DATA.sub_materi_kartu) && QUIZ_DATA.sub_materi_kartu.length > 0) {
+        return QUIZ_DATA.sub_materi_kartu.map((c, idx) => ({
+          id: c.id || `kartu-${idx + 1}`,
+          bab: c.bab || "Ringkasan Materi",
+          nama_misi: c.nama_misi || resolveMissionName(c.bab),
+          judul_kartu: c.judul_kartu || `Bekal #${idx + 1}`,
+          isi: c.isi || "",
+          xp_reward: Number(c.xp_reward) || 50
+        }));
+      }
+
+      const cards = [];
+      (QUIZ_DATA.materi || []).forEach((m, bIdx) => {
+        (m.poin || []).forEach((p, pIdx) => {
+          let title = `Bekal Materi ${bIdx + 1}.${pIdx + 1}`;
+          let body = p;
+          const strongMatch = p.match(/^<strong>([^<]{3,65}?)<\/strong>\s*:?\s*/i);
+          if (strongMatch) {
+            title = strongMatch[1].replace(/:$/, "");
+          }
+          cards.push({
+            id: `auto-b${bIdx + 1}-k${pIdx + 1}`,
+            bab: m.bab || `Bab ${bIdx + 1}`,
+            nama_misi: resolveMissionName(m.bab),
+            judul_kartu: title,
+            isi: body,
+            xp_reward: 50
+          });
+        });
+      });
+      return cards;
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim()
+        .replace(/['’‘`"]/g, "")
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_~()]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function showToast(msg, isWarn = false) {
+      const el = document.getElementById("hud-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle("warn", Boolean(isWarn));
+      el.classList.add("visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("visible"), 4600);
+    }
+
+    function applyUrlParamsToStore() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fc = StorageManager.sanitizeFamilyCode(params.get("fc") || "");
+        const childParam = params.get("child") || "";
+        const store = StorageManager.load();
+        let changed = false;
+        if (fc && fc !== store.family_code) {
+          store.family_code = fc;
+          changed = true;
+        }
+        if (childParam) {
+          if (!store.children[childParam]) {
+            store.children[childParam] = StorageManager.createDefaultChild(childParam, "Petualang", "🦊", QUIZ_DATA.jenjang);
+          }
+          if (store.active_child_id !== childParam) {
+            store.active_child_id = childParam;
+            changed = true;
+          }
+        }
+        if (changed) StorageManager.save(store);
+      } catch (_) {}
+    }
+
+    function syncIndexLinks() {
+      const baseHref = QUIZ_DATA.index_url || "../index.html";
+      const store = StorageManager.load();
+      const params = new URLSearchParams();
+      if (store.family_code) params.set("fc", store.family_code);
+      if (store.active_child_id) params.set("child", store.active_child_id);
+      const qs = params.toString();
+      const finalHref = qs ? `${baseHref}${baseHref.includes("?") ? "&" : "?"}${qs}` : baseHref;
+      document.querySelectorAll("[data-index-link]").forEach(el => {
+        el.setAttribute("href", finalHref);
+      });
+    }
+
+    function getDisplayedTotalXp() {
+      const child = StorageManager.getActiveChild();
+      const baseXp = StorageManager.computeChildTotalXp(child);
+      // Bila sesi ini sudah pernah disubmit, sessionQuestionXp sudah tercatat di session_logs[currentSessionId]
+      const alreadyLogged = Number(child?.session_logs?.[currentSessionId]?.xpEarned) || 0;
+      return baseXp - alreadyLogged + sessionQuestionXp;
+    }
+
+    function countAnsweredQuestions() {
+      let answered = 0;
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        if (document.querySelector(`input[name="pg-${q.no}"]:checked`)) answered++;
+      });
+      getIsianList().forEach(q => {
+        const el = document.getElementById(`input-isian-${q.no}`);
+        if (el && el.value.trim().length > 0) answered++;
+      });
+      getUraianList().forEach(q => {
+        const el = document.getElementById(`input-uraian-${q.no}`);
+        if (el && el.value.trim().length > 0) answered++;
+      });
+      return answered;
+    }
+
+    function getTotalQuestionsCount() {
+      return (QUIZ_DATA.pilihan_ganda?.length || 0) + getIsianList().length + getUraianList().length;
+    }
+
+    function updateHud() {
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+      const theme = detectJenjangTheme();
+      const totalXp = getDisplayedTotalXp();
+      const lvl = calculateLevel(totalXp, theme);
+
+      document.getElementById("hud-child-avatar").textContent = child.profile.avatar || "🦊";
+      document.getElementById("hud-child-name").textContent = child.profile.name || "Petualang";
+      document.getElementById("hud-level-title").textContent = `${lvl.icon} Lv.${lvl.level} ${lvl.title}`;
+      document.getElementById("hud-xp-fill").style.width = `${lvl.pct}%`;
+      document.getElementById("hud-xp-text").textContent = `${totalXp} XP`;
+
+      const heartsStr = sessionHearts > 0
+        ? "❤️".repeat(sessionHearts) + "🤍".repeat(Math.max(0, 3 - sessionHearts))
+        : "💪 Terus!";
+      document.getElementById("hud-hearts").textContent = heartsStr;
+      document.getElementById("hud-shields").textContent = `🛡️ ${sessionShields}`;
+      document.getElementById("hud-hints").textContent = `💡 ${sessionHints}`;
+
+      const comboEl = document.getElementById("hud-combo");
+      if (comboStreak >= 3) {
+        comboEl.textContent = `🔥 ${comboStreak}x Combo!`;
+        comboEl.classList.add("active");
+      } else {
+        comboEl.classList.remove("active");
+      }
+
+      document.getElementById("btn-mute").textContent = store.preferences.muted ? "🔇" : "🔊";
+
+      const totalQ = getTotalQuestionsCount();
+      const ansQ = countAnsweredQuestions();
+      const qPct = totalQ > 0 ? Math.round((ansQ / totalQ) * 100) : 0;
+      document.getElementById("hud-progress-fill").style.width = `${qPct}%`;
+      document.getElementById("hud-progress-label").textContent = `${ansQ} / ${totalQ} Soal`;
+
+      document.getElementById("mode-btn-latihan").classList.toggle("active", quizMode === "latihan");
+      document.getElementById("mode-btn-ujian").classList.toggle("active", quizMode === "ujian");
+
+      updateSyncPill(FirebaseSyncManager.getStatus());
+      updateWelcomeAndMateriCounters();
+    }
+
+    function updateSyncPill(syncStatus) {
+      const store = StorageManager.load();
+      const pill = document.getElementById("btn-sync-status");
+      if (!pill) return;
+      pill.classList.remove("sync-ok", "sync-warn");
+      if (!store.family_code) {
+        pill.textContent = "📴 Lokal";
+        return;
+      }
+      if (syncStatus === "synced") {
+        pill.textContent = `☁️ ${store.family_code}`;
+        pill.classList.add("sync-ok");
+      } else if (syncStatus === "syncing") {
+        pill.textContent = "🔄 Sync...";
+      } else if (syncStatus === "permission_denied") {
+        pill.textContent = "⚠️ Atur Izin Cloud";
+        pill.classList.add("sync-warn");
+      } else {
+        pill.textContent = `📴 Antre (${store.family_code})`;
+        pill.classList.add("sync-warn");
+      }
+    }
+
+    function getClaimedCardsCountForCurrentQuiz() {
+      const quizId = resolveQuizId();
+      const child = StorageManager.getActiveChild();
+      let permanentCount = 0;
+      let sessionCount = 0;
+      materiCards.forEach(c => {
+        const gKey = `${quizId}::${c.id}`;
+        if (child?.progress?.claimed_cards?.[gKey]) permanentCount++;
+        if (cardTimerState[c.id]?.claimedInSession) sessionCount++;
+      });
+      return { permanentCount, sessionCount, total: materiCards.length };
+    }
+
+    function updateWelcomeAndMateriCounters() {
+      const theme = detectJenjangTheme();
+      const child = StorageManager.getActiveChild();
+      const counts = getClaimedCardsCountForCurrentQuiz();
+      const customGreet = QUIZ_DATA.gamifikasi?.pesan_motivasi?.sambutan;
+
+      document.getElementById("welcome-headline").textContent =
+        theme === "SD"
+          ? `🗺️ Halo, ${child.profile.name}! Siap Memulai Petualangan?`
+          : `🎯 Halo, ${child.profile.name}! Siap Menguasai Target Materi?`;
+
+      document.getElementById("welcome-subtext").textContent =
+        customGreet ||
+        (theme === "SD"
+          ? `Kumpulkan ${counts.total} Kartu Petunjuk dari Rangkuman Materi sebelum memulai Misi Soal!`
+          : `Pelajari ${counts.total} Kartu Konsep Inti untuk membuka Petunjuk Strategis pengerjaan soal!`);
+
+      document.getElementById("welcome-cards-stat").textContent = `${counts.sessionCount}/${counts.total}`;
+      document.getElementById("materi-claimed-counter").textContent =
+        `${counts.sessionCount} / ${counts.total} Bekal Sesi Aktif (${counts.permanentCount}/${counts.total} Tersimpan)`;
+
+      document.getElementById("materi-panel-title").textContent =
+        theme === "SD"
+          ? "🎒 Fase 1: Bekal Petualangan (Rangkuman Materi)"
+          : "📘 Fase 1: Bekal Konsep Inti (Kartu Materi)";
+    }
+
+    // =========================================================================
+    // 5. FASE 1: RENDER KARTU RANGKUMAN & TIMER BACA 10 DETIK
+    // =========================================================================
+    function renderMateriCards() {
+      const quizId = resolveQuizId();
+      const child = StorageManager.getActiveChild();
+      const container = document.getElementById("materi-content");
+
+      // Kelompokkan berdasarkan bab
+      const groups = [];
+      const groupMap = {};
+      materiCards.forEach(c => {
+        if (!groupMap[c.bab]) {
+          groupMap[c.bab] = { bab: c.bab, nama_misi: c.nama_misi, cards: [] };
+          groups.push(groupMap[c.bab]);
+        }
+        groupMap[c.bab].cards.push(c);
+
+        const gKey = `${quizId}::${c.id}`;
+        const previouslyClaimed = Boolean(child.progress.claimed_cards[gKey]);
+        if (!cardTimerState[c.id]) {
+          cardTimerState[c.id] = {
+            remaining: previouslyClaimed ? 5 : 10,
+            visible: false,
+            claimedInSession: false
+          };
+        }
+      });
+
+      container.innerHTML = groups.map((g, gIdx) => {
+        const allDoneInSession = g.cards.every(c => cardTimerState[c.id]?.claimedInSession);
+        const cardsHtml = g.cards.map((c, idx) => {
+          const gKey = `${quizId}::${c.id}`;
+          const previouslyClaimed = Boolean(child.progress.claimed_cards[gKey]);
+          const st = cardTimerState[c.id];
+          let btnClass = "waiting";
+          let btnDisabled = "disabled";
+          let btnLabel = `⏳ Baca perlahan... (${st.remaining} dtk)`;
+
+          if (st.claimedInSession) {
+            btnClass = "claimed-btn";
+            btnDisabled = "disabled";
+            btnLabel = "✅ Bekal Terklaim (+1 💡 Petunjuk)";
+          } else if (st.remaining <= 0) {
+            btnClass = "ready";
+            btnDisabled = "";
+            btnLabel = previouslyClaimed
+              ? "🔄 Klaim Ulang Bekal (+5 XP & +1 💡 Petunjuk)"
+              : `✨ Saya Sudah Baca & Paham (+${c.xp_reward} XP & +1 💡)`;
+          }
+
+          return `
+            <div class="materi-card ${st.claimedInSession ? "claimed" : ""}" id="mcard-${c.id}" data-card-id="${c.id}">
+              <div>
+                <div class="materi-card-top">
+                  <span class="misi-tag">${c.nama_misi}</span>
+                  <span style="font-size:0.75rem; color:var(--muted); font-weight:600;">
+                    ${previouslyClaimed ? "✔ Pernah Dibaca" : `Kartu #${idx + 1}`}
+                  </span>
+                </div>
+                <h4>${c.judul_kartu}</h4>
+                <div class="materi-card-body">${c.isi}</div>
+              </div>
+              <button
+                type="button"
+                class="btn-claim-materi ${btnClass}"
+                id="btn-claim-${c.id}"
+                onclick="claimMateriCard('${c.id}')"
+                ${btnDisabled}
+              >${btnLabel}</button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="bab-mission-group" data-bab-group="${gIdx}">
+            <div class="bab-mission-header">
+              <h3>${g.bab}</h3>
+              <span class="shield-reward-tag ${allDoneInSession ? "done" : ""}" id="bab-shield-tag-${gIdx}">
+                ${allDoneInSession ? "🛡️ +1 Tameng Bab Aktif!" : "🛡️ Klaim semua kartu bab = +1 Tameng"}
+              </span>
+            </div>
+            <div class="materi-cards-grid">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      setupReadingTimers();
+    }
+
+    function setupReadingTimers() {
+      if (cardObserver) cardObserver.disconnect();
+      if ("IntersectionObserver" in window) {
+        cardObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const cid = entry.target.getAttribute("data-card-id");
+            if (cid && cardTimerState[cid]) {
+              cardTimerState[cid].visible = entry.isIntersecting;
+            }
+          });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll(".materi-card[data-card-id]").forEach(el => {
+          cardObserver.observe(el);
+        });
+      } else {
+        Object.keys(cardTimerState).forEach(cid => { cardTimerState[cid].visible = true; });
+      }
+
+      if (readingTickInterval) clearInterval(readingTickInterval);
+      readingTickInterval = setInterval(() => {
+        const panelOpen = document.getElementById("panel-materi")?.classList.contains("open");
+        if (!panelOpen) return;
+
+        const quizId = resolveQuizId();
+        const child = StorageManager.getActiveChild();
+
+        materiCards.forEach(c => {
+          const st = cardTimerState[c.id];
+          if (!st || st.claimedInSession || !st.visible || st.remaining <= 0) return;
+          st.remaining = Math.max(0, st.remaining - 1);
+          const btn = document.getElementById(`btn-claim-${c.id}`);
+          if (!btn) return;
+          if (st.remaining > 0) {
+            btn.textContent = `⏳ Baca perlahan... (${st.remaining} dtk)`;
+          } else {
+            const previouslyClaimed = Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]);
+            btn.disabled = false;
+            btn.classList.remove("waiting");
+            btn.classList.add("ready");
+            btn.textContent = previouslyClaimed
+              ? "🔄 Klaim Ulang Bekal (+5 XP & +1 💡 Petunjuk)"
+              : `✨ Saya Sudah Baca & Paham (+${c.xp_reward} XP & +1 💡)`;
+          }
+        });
+      }, 1000);
+    }
+
+    window.claimMateriCard = function(cardId) {
+      const card = materiCards.find(c => c.id === cardId);
+      const st = cardTimerState[cardId];
+      if (!card || !st || st.claimedInSession || st.remaining > 0) return;
+
+      const quizId = resolveQuizId();
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+      const gKey = `${quizId}::${card.id}`;
+      const isFirstClaim = !child.progress.claimed_cards[gKey];
+
+      st.claimedInSession = true;
+      sessionHints += 1;
+
+      if (isFirstClaim) {
+        child.progress.claimed_cards[gKey] = {
+          xp: card.xp_reward,
+          quizId,
+          cardId: card.id,
+          claimedAt: Date.now()
+        };
+      } else {
+        sessionQuestionXp += 5;
+      }
+
+      // Pulihkan +1 Nyawa jika nyawa sedang berkurang
+      let heartRestored = false;
+      if (sessionHearts < 3) {
+        sessionHearts += 1;
+        heartRestored = true;
+      }
+
+      // Cek apakah seluruh kartu dalam bab ini sudah diklaim untuk bonus +1 Tameng
+      const sameBabCards = materiCards.filter(c => c.bab === card.bab);
+      let shieldEarned = false;
+      if (!sessionCompletedBabs[card.bab] && sameBabCards.every(c => cardTimerState[c.id]?.claimedInSession)) {
+        sessionCompletedBabs[card.bab] = true;
+        sessionShields += 1;
+        shieldEarned = true;
+      }
+
+      // Cek apakah seluruh kartu kuis sudah pernah dibaca untuk Kutu Buku
+      const allQuizCardsRead = materiCards.every(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]));
+      if (allQuizCardsRead && !child.progress.badges.kutu_buku) {
+        child.progress.badges.kutu_buku = { unlockedAt: Date.now(), count: 1, lastQuizId: quizId };
+      }
+
+      const prevStat = child.progress.quiz_stats[quizId] || {};
+      const claimedCount = materiCards.filter(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`])).length;
+      child.progress.quiz_stats[quizId] = {
+        ...prevStat,
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        readCardsCount: claimedCount,
+        totalCardsCount: materiCards.length,
+        readAllMateri: allQuizCardsRead
+      };
+
+      StorageManager.save(store);
+      SoundFX.powerup();
+
+      const cardEl = document.getElementById(`mcard-${card.id}`);
+      if (cardEl) cardEl.classList.add("claimed");
+      const btn = document.getElementById(`btn-claim-${card.id}`);
+      if (btn) {
+        btn.disabled = true;
+        btn.className = "btn-claim-materi claimed-btn";
+        btn.textContent = "✅ Bekal Terklaim (+1 💡 Petunjuk)";
+      }
+
+      // Update label shield bab
+      renderMateriCards();
+      updateHud();
+
+      const msgParts = [
+        isFirstClaim ? `+${card.xp_reward} XP & +1 💡 Petunjuk!` : `+5 XP Ulasan & +1 💡 Petunjuk!`
+      ];
+      if (heartRestored) msgParts.push("❤️ +1 Nyawa pulih!");
+      if (shieldEarned) msgParts.push("🛡️ Bab tuntas: +1 Tameng Nyawa!");
+      showToast(`🎒 ${msgParts.join(" • ")}`);
+
+      FirebaseSyncManager.pushChildProgress(store.active_child_id);
+    };
+
+    // =========================================================================
+    // 6. FASE 2: RENDER SOAL, PETUNJUK (50:50 / INTIP KATA), & CEK INSTAN
+    // =========================================================================
+    function getIndicatorMeta(indikatorNo) {
+      const found = (QUIZ_DATA.kisi_kisi || []).find(k => k.no === indikatorNo);
+      const bab = found ? found.bab : "Misi Soal";
+      return { bab, nama_misi: resolveMissionName(bab) };
+    }
+
+    function renderQuestions() {
+      const hideAction = quizMode === "ujian" ? "hidden-mode" : "";
+
+      // 1. Pilihan Ganda
+      const pgContainer = document.getElementById("section-pg");
+      const pgList = QUIZ_DATA.pilihan_ganda || [];
+      if (pgList.length > 0) {
+        pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
+          pgList.map(q => {
+            const meta = getIndicatorMeta(q.indikator);
+            const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
+              <label class="option-label" id="pg-${q.no}-lbl-${key}">
+                <input type="radio" name="pg-${q.no}" value="${key}" onchange="updateHud()" />
+                <span><strong>${key}.</strong> ${val}</span>
+              </label>
+            `).join("");
+
+            return `
+              <div class="question-card" id="card-pg-${q.no}">
+                <div class="q-header">
+                  <div class="q-header-left">
+                    <span class="q-num">Soal PG #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                    <button type="button" class="btn-hint" id="btn-hint-pg-${q.no}" onclick="useQuestionHint('pg', ${q.no})">💡 Petunjuk (50:50)</button>
+                  </div>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-pg-${q.no}"></div>
+                <div class="options-list">${optsHtml}</div>
+                <div class="q-action-row ${hideAction}" id="act-pg-${q.no}">
+                  <button type="button" class="btn-outline btn-sm" onclick="checkSingleQuestion('pg', ${q.no})">✔ Kunci Jawaban Ini</button>
+                  <span class="inline-nudge" id="nudge-pg-${q.no}"></span>
+                </div>
+                <div class="explanation-box" id="exp-pg-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 2. Isian Singkat
+      const isianContainer = document.getElementById("section-isian");
+      const isianList = getIsianList();
+      if (isianList.length > 0) {
+        isianContainer.innerHTML = `<h2 class="section-title">Bagian B: Isian Singkat</h2>` +
+          isianList.map(q => {
+            const meta = getIndicatorMeta(q.indikator);
+            return `
+              <div class="question-card" id="card-isian-${q.no}">
+                <div class="q-header">
+                  <div class="q-header-left">
+                    <span class="q-num">Soal Isian #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator}</span>
+                    <button type="button" class="btn-hint" id="btn-hint-isian-${q.no}" onclick="useQuestionHint('isian', ${q.no})">💡 Petunjuk</button>
+                  </div>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-isian-${q.no}"></div>
+                <input
+                  type="text"
+                  id="input-isian-${q.no}"
+                  placeholder="Ketik jawaban singkat di sini..."
+                  autocomplete="off"
+                  oninput="updateHud()"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault(); if(quizMode==='latihan') checkSingleQuestion('isian', ${q.no});}"
+                />
+                <div class="q-action-row ${hideAction}" id="act-isian-${q.no}">
+                  <button type="button" class="btn-outline btn-sm" onclick="checkSingleQuestion('isian', ${q.no})">✔ Kunci Jawaban Ini</button>
+                  <span class="inline-nudge" id="nudge-isian-${q.no}"></span>
+                </div>
+                <div class="explanation-box" id="exp-isian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      // 3. Uraian
+      const uraianContainer = document.getElementById("section-uraian");
+      const uraianList = getUraianList();
+      if (uraianList.length > 0) {
+        uraianContainer.innerHTML = `<h2 class="section-title">Bagian C: Uraian (Essay)</h2>` +
+          uraianList.map(q => {
+            essayScores[q.no] = 0;
+            const meta = getIndicatorMeta(q.indikator);
+            return `
+              <div class="question-card" id="card-uraian-${q.no}">
+                <div class="q-header">
+                  <div class="q-header-left">
+                    <span class="q-num">Soal Uraian #${q.no}</span>
+                    <span class="misi-tag">${meta.nama_misi}</span>
+                  </div>
+                  <div class="q-header-right">
+                    <span class="q-badge">Kisi-kisi #${q.indikator} • Maks ${q.skor_maksimal} poin</span>
+                    <button type="button" class="btn-hint" id="btn-hint-uraian-${q.no}" onclick="useQuestionHint('uraian', ${q.no})">💡 Panduan</button>
+                  </div>
+                </div>
+                <div class="q-text">${q.pertanyaan}</div>
+                <div class="hint-box" id="hint-uraian-${q.no}"></div>
+                <textarea id="input-uraian-${q.no}" placeholder="Tulis jawaban uraian lengkap di sini..." oninput="updateHud()"></textarea>
+                <div class="explanation-box" id="exp-uraian-${q.no}"></div>
+              </div>
+            `;
+          }).join("");
+      }
+
+      updateHud();
+    }
+
+    function buildFirstWordPeek(kunciUtama) {
+      const clean = (kunciUtama || "").trim();
+      if (!clean) return "";
+      const words = clean.split(/\s+/);
+      if (words.length >= 2) {
+        return `Kata pertama: <strong>"${words[0]} ..."</strong> (${words.length} kata)`;
+      }
+      const word = words[0];
+      const take = Math.max(1, Math.min(3, Math.ceil(word.length * 0.35)));
+      return `Huruf awal: <strong>"${word.slice(0, take)}..."</strong> (${word.length} huruf)`;
+    }
+
+    window.useQuestionHint = function(type, no) {
+      const qKey = `${type}-${no}`;
+      if (usedQuestionHints[qKey] || questionState[qKey]?.checked) return;
+
+      if (sessionHints <= 0) {
+        const counts = getClaimedCardsCountForCurrentQuiz();
+        if (counts.sessionCount < counts.total) {
+          const panel = document.getElementById("panel-materi");
+          panel.classList.add("open");
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("📖 Klaim Kartu Rangkuman Materi dulu yuk untuk mendapatkan 💡 Petunjuk gratis!", true);
+          return;
+        }
+        if (sessionQuestionXp >= 30) {
+          sessionQuestionXp -= 30;
+          sessionHints += 1;
+          showToast("⚡ 30 XP Sesi ditukar menjadi +1 💡 Petunjuk!");
+        } else {
+          const panel = document.getElementById("panel-materi");
+          panel.classList.add("open");
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("💡 Petunjuk habis! Buka Rangkuman Materi di atas untuk membaca kembali bekalmu.", true);
+          return;
+        }
+      }
+
+      let qObj = null;
+      if (type === "pg") qObj = (QUIZ_DATA.pilihan_ganda || []).find(x => x.no === no);
+      else if (type === "isian") qObj = getIsianList().find(x => x.no === no);
+      else if (type === "uraian") qObj = getUraianList().find(x => x.no === no);
+      if (!qObj) return;
+
+      sessionHints -= 1;
+      hintsUsedCount += 1;
+      usedQuestionHints[qKey] = true;
+      SoundFX.powerup();
+
+      const hintBtn = document.getElementById(`btn-hint-${type}-${no}`);
+      if (hintBtn) {
+        hintBtn.disabled = true;
+        hintBtn.textContent = "💡 Petunjuk Aktif";
+      }
+
+      const hintBox = document.getElementById(`hint-${type}-${no}`);
+      const baseHint = qObj.hint || "Ingat kembali konsep utama pada kartu rangkuman bab terkait.";
+
+      if (type === "pg") {
+        const wrongKeys = Object.keys(qObj.opsi).filter(k => k !== qObj.jawaban);
+        // Acak dan eliminasi 2 opsi salah (50:50)
+        for (let i = wrongKeys.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [wrongKeys[i], wrongKeys[j]] = [wrongKeys[j], wrongKeys[i]];
+        }
+        const toEliminate = wrongKeys.slice(0, Math.min(2, wrongKeys.length));
+        toEliminate.forEach(k => {
+          const lbl = document.getElementById(`pg-${no}-lbl-${k}`);
+          if (lbl) {
+            lbl.classList.add("opt-eliminated");
+            const inp = lbl.querySelector("input");
+            if (inp) {
+              if (inp.checked) inp.checked = false;
+              inp.disabled = true;
+            }
+          }
+        });
+        hintBox.innerHTML = `<strong>💡 Petunjuk &amp; 50:50:</strong> ${baseHint} <em style="display:block; margin-top:3px; font-size:0.82rem;">(2 pilihan yang kurang tepat telah disamarkan)</em>`;
+      } else if (type === "isian") {
+        const peek = buildFirstWordPeek(qObj.kunci_utama);
+        hintBox.innerHTML = `<strong>💡 Petunjuk:</strong> ${baseHint}<div style="margin-top:4px;">🔑 ${peek}</div>`;
+      } else {
+        hintBox.innerHTML = `<strong>💡 Panduan Poin Jawaban:</strong> ${baseHint}`;
+      }
+
+      hintBox.classList.add("visible");
+      updateHud();
+    };
+
+    function pickRandomMessage(arr, fallback) {
+      if (Array.isArray(arr) && arr.length > 0) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+      return fallback;
+    }
+
+    function evaluateSinglePG(q, applyFeedbackEffects) {
+      const qKey = `pg-${q.no}`;
+      const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
+      const userVal = selected ? selected.value : null;
+      const isRight = userVal === q.jawaban;
+
+      const card = document.getElementById(`card-pg-${q.no}`);
+      card.classList.remove("correct", "incorrect");
+      card.classList.add(isRight ? "correct" : "incorrect");
+
+      Object.keys(q.opsi).forEach(key => {
+        const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+        lbl.classList.remove("opt-correct", "opt-wrong");
+        if (key === q.jawaban) lbl.classList.add("opt-correct");
+        else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+      });
+
+      document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => { el.disabled = true; });
+      const actRow = document.getElementById(`act-pg-${q.no}`);
+      if (actRow) actRow.style.display = "none";
+      const hintBtn = document.getElementById(`btn-hint-pg-${q.no}`);
+      if (hintBtn) hintBtn.disabled = true;
+
+      const motiv = isRight
+        ? pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.benar, "Hebat! Jawabanmu tepat!")
+        : pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.salah_ramah, "Belum tepat, tidak apa-apa! Yuk pelajari pembahasannya.");
+
+      const exp = document.getElementById(`exp-pg-${q.no}`);
+      exp.innerHTML = `
+        <div class="status-tag ${isRight ? "ok" : "no"}">
+          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: ${userVal || "Kosong"}) — ${motiv}`}
+        </div>
+        <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+        <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+      `;
+      exp.classList.add("visible");
+
+      const wasRedeemed = isRemedialMode && questionState[qKey] && !questionState[qKey].isRight && isRight;
+      questionState[qKey] = {
+        checked: true,
+        isRight,
+        usedHint: Boolean(usedQuestionHints[qKey]),
+        redeemed: Boolean(questionState[qKey]?.redeemed || wasRedeemed)
+      };
+
+      if (applyFeedbackEffects) {
+        handleAnswerGamificationEffects(isRight, 10, wasRedeemed);
+      }
+      return isRight;
+    }
+
+    function evaluateSingleIsian(q, applyFeedbackEffects) {
+      const qKey = `isian-${q.no}`;
+      const inputEl = document.getElementById(`input-isian-${q.no}`);
+      const userRaw = inputEl ? inputEl.value : "";
+      const userNorm = normalizeText(userRaw);
+      const validAnswers = [q.kunci_utama, ...(q.kunci_alternatif || [])].map(normalizeText);
+      const isRight = userNorm.length > 0 && validAnswers.includes(userNorm);
+
+      if (inputEl) inputEl.disabled = true;
+      const actRow = document.getElementById(`act-isian-${q.no}`);
+      if (actRow) actRow.style.display = "none";
+      const hintBtn = document.getElementById(`btn-hint-isian-${q.no}`);
+      if (hintBtn) hintBtn.disabled = true;
+
+      const card = document.getElementById(`card-isian-${q.no}`);
+      card.classList.remove("correct", "incorrect");
+      card.classList.add(isRight ? "correct" : "incorrect");
+
+      const motiv = isRight
+        ? pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.benar, "Tepat sekali! Ingatanmu kuat!")
+        : pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.salah_ramah, "Hampir! Yuk cek kata kunci yang tepat di bawah ini.");
+
+      const exp = document.getElementById(`exp-isian-${q.no}`);
+      exp.innerHTML = `
+        <div class="status-tag ${isRight ? "ok" : "no"}">
+          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: "${userRaw || "Kosong"}") — ${motiv}`}
+        </div>
+        <div><strong>Kunci Jawaban:</strong> ${q.kunci_utama}</div>
+        <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
+      `;
+      exp.classList.add("visible");
+
+      const wasRedeemed = isRemedialMode && questionState[qKey] && !questionState[qKey].isRight && isRight;
+      questionState[qKey] = {
+        checked: true,
+        isRight,
+        usedHint: Boolean(usedQuestionHints[qKey]),
+        redeemed: Boolean(questionState[qKey]?.redeemed || wasRedeemed)
+      };
+
+      if (applyFeedbackEffects) {
+        handleAnswerGamificationEffects(isRight, 15, wasRedeemed);
+      }
+      return isRight;
+    }
+
+    function handleAnswerGamificationEffects(isRight, baseXp, wasRedeemed) {
+      if (isRight) {
+        comboStreak += 1;
+        maxCombo = Math.max(maxCombo, comboStreak);
+        let gainedXp = wasRedeemed ? 10 : baseXp;
+        if (comboStreak >= 3) {
+          gainedXp += 10;
+          sessionQuestionXp += gainedXp;
+          SoundFX.combo(comboStreak);
+          const comboMsg = QUIZ_DATA.gamifikasi?.pesan_motivasi?.combo || "🔥 Combo Beruntun!";
+          showToast(`🔥 ${comboStreak}x COMBO! +${gainedXp} XP — ${comboMsg}`);
+        } else {
+          sessionQuestionXp += gainedXp;
+          SoundFX.ting();
+          showToast(wasRedeemed ? `🛠️ Soal berhasil ditebus! +${gainedXp} XP` : `✨ Benar! +${gainedXp} XP`);
+        }
+      } else {
+        comboStreak = 0;
+        SoundFX.boop();
+        if (!isRemedialMode) {
+          if (sessionShields > 0) {
+            sessionShields -= 1;
+            showToast("🛡️ Tameng Nyawa melindungimu! Nyawamu tetap utuh.", true);
+          } else if (sessionHearts > 0) {
+            sessionHearts -= 1;
+            if (sessionHearts === 0) {
+              showToast("💛 Nyawa habis, tapi TIDAK Game Over! Terus lanjut sampai tuntas atau klaim Kartu Materi untuk +1 ❤️.", true);
+            } else {
+              showToast("💡 Belum tepat. Baca pembahasannya ya, kamu pasti bisa di soal berikutnya!", true);
+            }
+          }
+        }
+      }
+      updateHud();
+    }
+
+    window.checkSingleQuestion = function(type, no) {
+      const qKey = `${type}-${no}`;
+      if (questionState[qKey]?.checked) return;
+
+      if (type === "pg") {
+        const q = (QUIZ_DATA.pilihan_ganda || []).find(x => x.no === no);
+        if (!q) return;
+        const selected = document.querySelector(`input[name="pg-${no}"]:checked`);
+        const nudge = document.getElementById(`nudge-pg-${no}`);
+        if (!selected) {
+          if (nudge) nudge.textContent = "👆 Pilih salah satu jawaban dulu ya!";
+          return;
+        }
+        if (nudge) nudge.textContent = "";
+        evaluateSinglePG(q, true);
+      } else if (type === "isian") {
+        const q = getIsianList().find(x => x.no === no);
+        if (!q) return;
+        const inp = document.getElementById(`input-isian-${no}`);
+        const nudge = document.getElementById(`nudge-isian-${no}`);
+        if (!inp || inp.value.trim().length === 0) {
+          if (nudge) nudge.textContent = "✍️ Ketik jawabanmu dulu ya!";
+          return;
+        }
+        if (nudge) nudge.textContent = "";
+        evaluateSingleIsian(q, true);
+      }
+    };
+
+    // =========================================================================
+    // 7. FASE 3: EVALUASI AKHIR, LENCANA, SKOR URAIAN, & MISI PERBAIKAN
+    // =========================================================================
+    function checkAnswers(options = {}) {
+      const silentEssayUpdate = Boolean(options.silentEssayUpdate);
+      const wasSubmittedBefore = isSubmitted;
+
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      let wrongObjectiveCount = 0;
+      const kisiStats = {};
+      (QUIZ_DATA.kisi_kisi || []).forEach(k => {
+        kisiStats[k.no] = { no: k.no, total: 0, correct: 0, indikator: k.indikator, bab: k.bab };
+      });
+
+      // Evaluasi Pilihan Ganda
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        const qKey = `pg-${q.no}`;
+        let isRight = false;
+        if (questionState[qKey]?.checked) {
+          isRight = questionState[qKey].isRight;
+        } else {
+          isRight = evaluateSinglePG(q, false);
+          if (isRight) {
+            comboStreak += 1;
+            maxCombo = Math.max(maxCombo, comboStreak);
+            sessionQuestionXp += 10 + (comboStreak >= 3 ? 5 : 0);
+          } else {
+            comboStreak = 0;
+            if (!isRemedialMode) {
+              if (sessionShields > 0) sessionShields -= 1;
+              else if (sessionHearts > 0) sessionHearts -= 1;
+            }
+          }
+        }
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) pgCorrect++;
+        else wrongObjectiveCount++;
+      });
+
+      // Evaluasi Isian Singkat
+      getIsianList().forEach(q => {
+        const qKey = `isian-${q.no}`;
+        let isRight = false;
+        if (questionState[qKey]?.checked) {
+          isRight = questionState[qKey].isRight;
+        } else {
+          isRight = evaluateSingleIsian(q, false);
+          if (isRight) {
+            comboStreak += 1;
+            maxCombo = Math.max(maxCombo, comboStreak);
+            sessionQuestionXp += 15 + (comboStreak >= 3 ? 5 : 0);
+          } else {
+            comboStreak = 0;
+            if (!isRemedialMode) {
+              if (sessionShields > 0) sessionShields -= 1;
+              else if (sessionHearts > 0) sessionHearts -= 1;
+            }
+          }
+        }
+        if (kisiStats[q.indikator]) {
+          kisiStats[q.indikator].total++;
+          if (isRight) kisiStats[q.indikator].correct++;
+        }
+        if (isRight) isianCorrect++;
+        else wrongObjectiveCount++;
+      });
+
+      // Tampilkan Kunci & Rubrik Uraian tanpa merusak tombol skor aktif
+      getUraianList().forEach(q => {
+        const inputEl = document.getElementById(`input-uraian-${q.no}`);
+        if (inputEl) inputEl.disabled = true;
+        const hintBtn = document.getElementById(`btn-hint-uraian-${q.no}`);
+        if (hintBtn) hintBtn.disabled = true;
+
+        const exp = document.getElementById(`exp-uraian-${q.no}`);
+        if (!exp.classList.contains("visible")) {
+          const activeVal = essayScores[q.no] || 0;
+          let scoreButtons = "";
+          for (let s = 0; s <= q.skor_maksimal; s++) {
+            scoreButtons += `<button type="button" class="btn-essay-score ${s === activeVal ? "active" : ""}" data-score-val="${s}" onclick="setEssayScore(${q.no}, ${s}, this)">${s}</button>`;
+          }
+          const rubrikText = q.rubrik || q.pembahasan;
+          exp.innerHTML = `
+            <div><strong>Jawaban Ideal:</strong> ${q.jawaban_ideal}</div>
+            <div style="margin-top:4px;"><strong>Rubrik Penilaian:</strong> ${rubrikText}</div>
+            <div class="essay-self-score">
+              <span><strong>Nilai Mandiri (0–${q.skor_maksimal}):</strong></span>
+              ${scoreButtons}
+            </div>
+          `;
+          exp.classList.add("visible");
+        }
+      });
+
+      // Bonus ketelitian nyawa utuh saat pertama kali selesai
+      if (!wasSubmittedBefore && sessionHearts === 3) {
+        sessionQuestionXp += 30;
+      }
+
+      if (isRemedialMode) {
+        isRemedialMode = false;
+        document.getElementById("remedial-banner").classList.remove("visible");
+        document.querySelectorAll(".question-card.hidden-remedial").forEach(el => {
+          el.classList.remove("hidden-remedial");
+        });
+        document.getElementById("btn-submit").textContent = "✅ Selesai & Hitung Skor Akhir";
+      }
+
+      isSubmitted = true;
+      updateScoreBoard(pgCorrect, isianCorrect, kisiStats, wrongObjectiveCount, silentEssayUpdate);
+
+      const resPanel = document.getElementById("result-panel");
+      resPanel.classList.add("visible");
+      if (!silentEssayUpdate) {
+        SoundFX.fanfare();
+        resPanel.scrollIntoView({ behavior: "smooth" });
+      }
+      updateHud();
+    }
+
+    window.setEssayScore = function(no, val, btnEl) {
+      essayScores[no] = val;
+      if (btnEl && btnEl.parentElement) {
+        btnEl.parentElement.querySelectorAll(".btn-essay-score").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      if (isSubmitted) {
+        checkAnswers({ silentEssayUpdate: true });
+      }
+    };
+
+    function updateScoreBoard(pgCorrect, isianCorrect, kisiStats, wrongObjectiveCount, silentEssayUpdate) {
+      const totalPG = (QUIZ_DATA.pilihan_ganda || []).length;
+      const totalIsian = getIsianList().length;
+      const uraianList = getUraianList();
+
+      const maxEssay = uraianList.reduce((acc, q) => acc + q.skor_maksimal, 0);
+      const maxPoints = (totalPG * 1) + (totalIsian * 2) + maxEssay;
+      const earnedEssay = Object.values(essayScores).reduce((a, b) => a + b, 0);
+      const earnedPoints = (pgCorrect * 1) + (isianCorrect * 2) + earnedEssay;
+      const finalScore = maxPoints > 0 ? Math.round((earnedPoints / maxPoints) * 100) : 0;
+
+      if (!hasStartedRemedial) {
+        initialScoreSnapshot = finalScore;
+      }
+
+      const quizId = resolveQuizId();
+      const store = StorageManager.load();
+      const child = StorageManager.getActiveChild(store);
+
+      const allQuizCardsRead = materiCards.length > 0 &&
+        materiCards.every(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`]));
+      const anyRedeemed = Object.values(questionState).some(s => Boolean(s.redeemed));
+
+      // Evaluasi 6 Lencana Pencapaian
+      const sessionBadges = [];
+      if (allQuizCardsRead) sessionBadges.push("kutu_buku");
+      if (totalPG > 0 && pgCorrect === totalPG) sessionBadges.push("penembak_jitu");
+      if (maxCombo >= 5) sessionBadges.push("bintang_combo");
+      if (sessionHearts === 3) sessionBadges.push("perisai_tangguh");
+      if (hasStartedRemedial && anyRedeemed) sessionBadges.push("pantang_menyerah");
+      if (finalScore >= 85 && allQuizCardsRead) sessionBadges.push("master_kisi");
+
+      const now = Date.now();
+      sessionBadges.forEach(bid => {
+        if (!child.progress.badges[bid]) {
+          child.progress.badges[bid] = { unlockedAt: now, count: 1, lastQuizId: quizId };
+        } else if (!silentEssayUpdate) {
+          child.progress.badges[bid].lastQuizId = quizId;
+        }
+      });
+
+      // Kisi-kisi yang masih lemah (< 75%)
+      const weakIndicators = Object.values(kisiStats)
+        .filter(st => st.total > 0 && Math.round((st.correct / st.total) * 100) < 75)
+        .map(st => ({
+          no: st.no,
+          indikator: st.indikator,
+          bab: st.bab,
+          pct: Math.round((st.correct / st.total) * 100)
+        }));
+
+      const durationSec = Math.max(5, Math.round((now - sessionStartTime) / 1000));
+      const masterQualified = Boolean(finalScore >= 85 && allQuizCardsRead);
+
+      // Catat ke session_logs[currentSessionId]
+      const existingLog = child.session_logs[currentSessionId];
+      child.session_logs[currentSessionId] = {
+        id: currentSessionId,
+        quizId,
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        mode: quizMode,
+        timestamp: existingLog?.timestamp || now,
+        updatedAt: now,
+        durationSec: existingLog ? Math.max(existingLog.durationSec, durationSec) : durationSec,
+        initialScore: initialScoreSnapshot ?? finalScore,
+        finalScore,
+        remediated: Boolean(hasStartedRemedial),
+        pgCorrect,
+        pgTotal: totalPG,
+        isianCorrect,
+        isianTotal: totalIsian,
+        essayPoints: earnedEssay,
+        essayMax: maxEssay,
+        xpEarned: sessionQuestionXp,
+        hintsUsed: hintsUsedCount,
+        maxCombo,
+        heartsLeft: sessionHearts,
+        readAllMateri: allQuizCardsRead,
+        masterQualified,
+        badgesUnlocked: sessionBadges,
+        weakIndicators
+      };
+
+      // Perbarui quiz_stats[quizId]
+      const prevStat = child.progress.quiz_stats[quizId] || {};
+      const readCardsCount = materiCards.filter(c => Boolean(child.progress.claimed_cards[`${quizId}::${c.id}`])).length;
+      child.progress.quiz_stats[quizId] = {
+        quizTitle: QUIZ_DATA.judul,
+        mapel: QUIZ_DATA.mapel,
+        jenjang: QUIZ_DATA.jenjang,
+        bestScore: Math.max(prevStat.bestScore || 0, finalScore),
+        lastInitialScore: initialScoreSnapshot ?? finalScore,
+        lastFinalScore: finalScore,
+        remediatedScore: hasStartedRemedial ? Math.max(prevStat.remediatedScore || 0, finalScore) : (prevStat.remediatedScore || 0),
+        attempts: existingLog ? (prevStat.attempts || 1) : (prevStat.attempts || 0) + 1,
+        readCardsCount,
+        totalCardsCount: materiCards.length,
+        readAllMateri: Boolean(prevStat.readAllMateri || allQuizCardsRead),
+        masterAchieved: Boolean(prevStat.masterAchieved || masterQualified),
+        weakIndicators,
+        lastPlayedAt: now
+      };
+
+      // Catat daily_log
+      const todayKey = new Date(now).toISOString().slice(0, 10);
+      const todayLogs = Object.values(child.session_logs).filter(l => new Date(l.timestamp).toISOString().slice(0, 10) === todayKey);
+      child.progress.daily_log[todayKey] = {
+        sessions: todayLogs.length,
+        minutes: Math.max(1, Math.round(todayLogs.reduce((a, b) => a + (b.durationSec || 0), 0) / 60)),
+        xpEarned: todayLogs.reduce((a, b) => a + (b.xpEarned || 0), 0)
+      };
+
+      const savedStore = StorageManager.save(store);
+      const updatedChild = StorageManager.getActiveChild(savedStore);
+      const theme = detectJenjangTheme();
+      const totalXp = StorageManager.computeChildTotalXp(updatedChild);
+      const lvl = calculateLevel(totalXp, theme);
+
+      // Render Score Hero
+      document.getElementById("final-score").textContent = finalScore;
+      const compareWrap = document.getElementById("score-compare-wrap");
+      if (hasStartedRemedial && initialScoreSnapshot !== null) {
+        compareWrap.innerHTML = `<span class="score-compare-pill">📈 Skor Awal: ${initialScoreSnapshot} → Skor Setelah Perbaikan: ${finalScore}</span>`;
+      } else {
+        compareWrap.innerHTML = "";
+      }
+
+      let predicate = QUIZ_DATA.gamifikasi?.pesan_motivasi?.selesai || "Terus semangat berlatih!";
+      if (finalScore >= 85) {
+        predicate = allQuizCardsRead
+          ? "👑 Luar Biasa! Kamu meraih kualifikasi MASTER KISI-KISI pada sesi ini!"
+          : "🌟 Sangat Baik! Klaim seluruh Kartu Rangkuman Materi agar gelar Master Kisi-Kisi terbuka!";
+      } else if (finalScore >= 70) {
+        predicate = "👍 Baik! Yuk gunakan Misi Perbaikan untuk menebus nomor yang masih keliru.";
+      } else {
+        predicate = "💪 Awal yang bagus! Pelajari pembahasan di atas lalu klik Ulangi Soal yang Salah Saja.";
+      }
+      document.getElementById("score-predicate").textContent = predicate;
+      document.getElementById("xp-earned-summary").textContent =
+        `+${sessionQuestionXp} XP dari Misi Soal • Total Kumulatif: ${totalXp} XP (${lvl.icon} Lv.${lvl.level} ${lvl.title})`;
+
+      // Render CTA Misi Perbaikan
+      const remBox = document.getElementById("remedial-cta-box");
+      if (wrongObjectiveCount > 0) {
+        remBox.classList.add("visible");
+        document.getElementById("remedial-cta-title").textContent =
+          `🛠️ Ada ${wrongObjectiveCount} Soal Objektif yang Bisa Ditebus!`;
+        document.getElementById("remedial-cta-desc").textContent =
+          "Baca pembahasannya terlebih dahulu, lalu perbaiki khusus nomor yang keliru untuk meraih bonus XP dan lencana Pantang Menyerah.";
+      } else {
+        remBox.classList.remove("visible");
+      }
+
+      // Render Koleksi Lencana
+      document.getElementById("result-badges-grid").innerHTML = BADGE_CATALOG.map(b => {
+        const unlockedNow = sessionBadges.includes(b.id);
+        const unlockedEver = Boolean(updatedChild.progress.badges[b.id]);
+        return `
+          <div class="badge-card ${unlockedNow || unlockedEver ? "unlocked" : ""}">
+            <div class="badge-icon">${b.icon}</div>
+            <div class="badge-info">
+              <strong>${b.name} ${unlockedNow ? "✨" : (unlockedEver ? "✔" : "🔒")}</strong>
+              <span>${b.desc}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Render Offline Companion Progress
+      const cycleStats = StorageManager.getMasterCycleStats(updatedChild);
+      document.getElementById("companion-mini-card").innerHTML = `
+        <strong>🎁 Misi Hadiah Rumah (Siklus #${cycleStats.currentCycle}): ${cycleStats.cycleProgress} / 3 Sesi Master Kisi-Kisi</strong>
+        <div style="margin-top:4px;">
+          Kesepakatan Hadiah: <em>"${cycleStats.rewardText}"</em>.
+          ${masterQualified
+            ? "✅ Sesi ini tercatat sebagai Sesi Master Kisi-Kisi!"
+            : "💡 Raih skor minimal 85 & klaim seluruh kartu rangkuman untuk menambah progres hadiah rumah."}
+        </div>
+      `;
+
+      // Render Breakdown
+      document.getElementById("score-breakdown").innerHTML = `
+        <div class="stat-box"><span>Pilihan Ganda</span><strong>${pgCorrect} / ${totalPG}</strong></div>
+        <div class="stat-box"><span>Isian Singkat</span><strong>${isianCorrect} / ${totalIsian}</strong></div>
+        ${uraianList.length > 0 ? `<div class="stat-box"><span>Poin Uraian (Mandiri)</span><strong>${earnedEssay} / ${maxEssay}</strong></div>` : ""}
+        <div class="stat-box"><span>Combo Tertinggi</span><strong>🔥 ${maxCombo}x</strong></div>
+      `;
+
+      // Render Tabel Kisi-Kisi
+      document.getElementById("rekap-kisi-tbody").innerHTML = Object.values(kisiStats).map(st => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        const badgeColor = pct >= 75 ? "color:var(--success-border);" : "color:var(--error-border);";
+        return `<tr><td>${st.indikator}</td><td>${st.correct} / ${st.total}</td><td><strong style="${badgeColor}">${pct}%</strong></td></tr>`;
+      }).join("");
+
+      // Sinkronkan ke Firebase di latar belakang
+      FirebaseSyncManager.pushChildProgress(savedStore.active_child_id, currentSessionId);
+    }
+
+    function startRemedialMission() {
+      hasStartedRemedial = true;
+      isRemedialMode = true;
+      showAllDuringRemedial = false;
+      comboStreak = 0;
+      if (sessionHearts < 1) sessionHearts = 1;
+
+      let firstWrongCard = null;
+
+      // Buka kunci hanya pada soal PG yang salah
+      (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+        const qKey = `pg-${q.no}`;
+        const card = document.getElementById(`card-pg-${q.no}`);
+        if (questionState[qKey]?.isRight) {
+          card.classList.add("hidden-remedial");
+        } else {
+          if (!firstWrongCard) firstWrongCard = card;
+          questionState[qKey] = { ...questionState[qKey], checked: false };
+          card.classList.remove("correct", "incorrect", "hidden-remedial");
+          Object.keys(q.opsi).forEach(key => {
+            const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
+            lbl.classList.remove("opt-correct", "opt-wrong", "opt-eliminated");
+          });
+          document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => {
+            el.disabled = false;
+            el.checked = false;
+          });
+          const exp = document.getElementById(`exp-pg-${q.no}`);
+          exp.classList.remove("visible");
+          const actRow = document.getElementById(`act-pg-${q.no}`);
+          if (actRow && quizMode === "latihan") actRow.style.display = "flex";
+        }
+      });
+
+      // Buka kunci hanya pada soal Isian yang salah
+      getIsianList().forEach(q => {
+        const qKey = `isian-${q.no}`;
+        const card = document.getElementById(`card-isian-${q.no}`);
+        if (questionState[qKey]?.isRight) {
+          card.classList.add("hidden-remedial");
+        } else {
+          if (!firstWrongCard) firstWrongCard = card;
+          questionState[qKey] = { ...questionState[qKey], checked: false };
+          card.classList.remove("correct", "incorrect", "hidden-remedial");
+          const inp = document.getElementById(`input-isian-${q.no}`);
+          if (inp) {
+            inp.disabled = false;
+            inp.value = "";
+          }
+          const exp = document.getElementById(`exp-isian-${q.no}`);
+          exp.classList.remove("visible");
+          const actRow = document.getElementById(`act-isian-${q.no}`);
+          if (actRow && quizMode === "latihan") actRow.style.display = "flex";
+        }
+      });
+
+      // Sembunyikan uraian sementara saat fokus remidi objektif
+      getUraianList().forEach(q => {
+        const card = document.getElementById(`card-uraian-${q.no}`);
+        if (card) card.classList.add("hidden-remedial");
+      });
+
+      document.getElementById("remedial-banner").classList.add("visible");
+      document.getElementById("btn-toggle-show-all").textContent = "👁️ Tampilkan Semua Soal";
+      document.getElementById("btn-submit").textContent = "✅ Selesai Misi Perbaikan & Perbarui Skor";
+      document.getElementById("result-panel").classList.remove("visible");
+
+      SoundFX.powerup();
+      updateHud();
+      showToast("🛠️ Misi Perbaikan dimulai! Tebus soal yang masih keliru untuk meraih lencana Pantang Menyerah!");
+
+      if (firstWrongCard) {
+        firstWrongCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function setQuizMode(mode) {
+      quizMode = mode === "ujian" ? "ujian" : "latihan";
+      const store = StorageManager.load();
+      store.preferences.quiz_mode = quizMode;
+      StorageManager.save(store);
+
+      document.querySelectorAll(".q-action-row").forEach(row => {
+        const idParts = row.id.replace("act-", "");
+        if (questionState[idParts]?.checked) {
+          row.style.display = "none";
+        } else {
+          row.classList.toggle("hidden-mode", quizMode === "ujian");
+          row.style.display = quizMode === "ujian" ? "none" : "flex";
+        }
+      });
+
+      updateHud();
+      showToast(
+        quizMode === "latihan"
+          ? "🎯 Mode Latihan Aktif: Klik 'Kunci Jawaban Ini' di tiap soal untuk cek jawaban & Combo langsung!"
+          : "📝 Mode Ujian Akhir Aktif: Jawab seluruh soal lalu periksa sekaligus di bagian bawah."
+      );
+    }
+
+    function resetFullQuiz() {
+      isSubmitted = false;
+      isRemedialMode = false;
+      hasStartedRemedial = false;
+      showAllDuringRemedial = false;
+      Object.keys(questionState).forEach(k => delete questionState[k]);
+      Object.keys(usedQuestionHints).forEach(k => delete usedQuestionHints[k]);
+
+      sessionHearts = 3;
+      comboStreak = 0;
+      maxCombo = 0;
+      hintsUsedCount = 0;
+      sessionQuestionXp = 0;
+      initialScoreSnapshot = null;
+      sessionStartTime = Date.now();
+      currentSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+      // Beri bekal ulang dari kartu yang sudah diklaim pada sesi ini
+      const claimedInSessionCount = Object.values(cardTimerState).filter(s => s.claimedInSession).length;
+      sessionHints = claimedInSessionCount;
+
+      document.getElementById("remedial-banner").classList.remove("visible");
+      document.getElementById("result-panel").classList.remove("visible");
+      document.getElementById("btn-submit").textContent = "✅ Selesai & Hitung Skor Akhir";
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 8. MODAL PROFIL ANAK & SINKRONISASI KELUARGA
+    // =========================================================================
+    function openProfileModal() {
+      const store = StorageManager.load();
+      const listEl = document.getElementById("modal-child-list");
+      listEl.innerHTML = Object.values(store.children).map(c => {
+        const xp = StorageManager.computeChildTotalXp(c);
+        const isActive = c.profile.id === store.active_child_id;
+        return `
+          <button type="button" class="child-option-btn ${isActive ? "active" : ""}" onclick="selectChildProfile('${c.profile.id}')">
+            <span>${c.profile.avatar || "🦊"} <strong>${c.profile.name}</strong> (${c.profile.grade || "SD"})</span>
+            <span>${xp} XP ${isActive ? "✔" : ""}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("modal-family-code").value = store.family_code || "";
+      const st = FirebaseSyncManager.getStatus();
+      const noteEl = document.getElementById("modal-sync-note");
+      if (st === "permission_denied") {
+        noteEl.textContent = "⚠️ Cloud menolak akses. Buka Dashboard Keluarga di Daftar Isi untuk panduan mengaktifkan Rules /edu_gamifikasi.";
+      } else if (store.family_code) {
+        noteEl.textContent = `Terhubung ke kode keluarga: ${store.family_code}. Progres tersimpan lokal & disinkronkan otomatis.`;
+      } else {
+        noteEl.textContent = "Opsional: Isi Kode Keluarga yang sama dengan HP Orang Tua untuk pantauan jarak jauh.";
+      }
+
+      document.getElementById("profile-modal").classList.add("open");
+    }
+
+    window.selectChildProfile = function(childId) {
+      const store = StorageManager.load();
+      if (!store.children[childId]) return;
+      store.active_child_id = childId;
+      StorageManager.save(store);
+      syncIndexLinks();
+
+      // Reset timer state sesuai profil anak terpilih
+      Object.keys(cardTimerState).forEach(k => delete cardTimerState[k]);
+      Object.keys(sessionCompletedBabs).forEach(k => delete sessionCompletedBabs[k]);
+      sessionShields = 0;
+      sessionHints = 0;
+      renderMateriCards();
+      resetFullQuiz();
+      document.getElementById("profile-modal").classList.remove("open");
+      showToast(`👋 Profil aktif berganti ke ${store.children[childId].profile.name}!`);
+    };
+
+    function bindEvents() {
+      document.getElementById("quiz-form").addEventListener("submit", e => e.preventDefault());
+
+      const toggleMateri = () => {
+        const panel = document.getElementById("panel-materi");
+        panel.classList.toggle("open");
+        if (panel.classList.contains("open")) {
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      };
+
+      document.getElementById("btn-toggle-materi").addEventListener("click", toggleMateri);
+      document.getElementById("btn-welcome-materi").addEventListener("click", () => {
+        const panel = document.getElementById("panel-materi");
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("btn-toggle-kisi").addEventListener("click", () => {
+        document.getElementById("panel-kisi").classList.toggle("open");
+      });
+
+      document.getElementById("btn-submit").addEventListener("click", () => checkAnswers());
+      document.getElementById("btn-reset").addEventListener("click", resetFullQuiz);
+      document.getElementById("btn-start-remedial").addEventListener("click", startRemedialMission);
+
+      document.getElementById("btn-toggle-show-all").addEventListener("click", () => {
+        showAllDuringRemedial = !showAllDuringRemedial;
+        document.getElementById("btn-toggle-show-all").textContent =
+          showAllDuringRemedial ? "🎯 Hanya Tampilkan Soal Salah" : "👁️ Tampilkan Semua Soal";
+
+        (QUIZ_DATA.pilihan_ganda || []).forEach(q => {
+          if (questionState[`pg-${q.no}`]?.isRight) {
+            document.getElementById(`card-pg-${q.no}`).classList.toggle("hidden-remedial", !showAllDuringRemedial);
+          }
+        });
+        getIsianList().forEach(q => {
+          if (questionState[`isian-${q.no}`]?.isRight) {
+            document.getElementById(`card-isian-${q.no}`).classList.toggle("hidden-remedial", !showAllDuringRemedial);
+          }
+        });
+      });
+
+      document.getElementById("mode-btn-latihan").addEventListener("click", () => setQuizMode("latihan"));
+      document.getElementById("mode-btn-ujian").addEventListener("click", () => setQuizMode("ujian"));
+
+      document.getElementById("btn-mute").addEventListener("click", () => {
+        const store = StorageManager.load();
+        store.preferences.muted = !store.preferences.muted;
+        StorageManager.save(store);
+        updateHud();
+        if (!store.preferences.muted) SoundFX.ting();
+      });
+
+      document.getElementById("btn-open-profile").addEventListener("click", openProfileModal);
+      document.getElementById("btn-sync-status").addEventListener("click", openProfileModal);
+      document.getElementById("btn-close-modal").addEventListener("click", () => {
+        document.getElementById("profile-modal").classList.remove("open");
+      });
+
+      document.getElementById("btn-save-family-code").addEventListener("click", async () => {
+        const raw = document.getElementById("modal-family-code").value;
+        const clean = StorageManager.sanitizeFamilyCode(raw);
+        const store = StorageManager.load();
+        store.family_code = clean;
+        StorageManager.save(store);
+        syncIndexLinks();
+        updateHud();
+        if (clean) {
+          document.getElementById("modal-sync-note").textContent = "🔄 Menghubungkan ke Firebase Cloud...";
+          await FirebaseSyncManager.pullFamily(clean);
+          await FirebaseSyncManager.pushChildProgress(store.active_child_id);
+          renderMateriCards();
+          updateHud();
+          openProfileModal();
+        } else {
+          document.getElementById("modal-sync-note").textContent = "Mode penyimpanan lokal aktif.";
+        }
+      });
+    }
+
+    async function init() {
+      applyUrlParamsToStore();
+      const store = StorageManager.load();
+      quizMode = store.preferences.quiz_mode || "latihan";
+
+      FirebaseSyncManager.onStatus(st => updateSyncPill(st));
+      syncIndexLinks();
+
+      document.title = QUIZ_DATA.judul;
+      document.getElementById("quiz-title").textContent = QUIZ_DATA.judul;
+      document.getElementById("quiz-meta").innerHTML = `
+        <div><strong>Jenjang:</strong> ${QUIZ_DATA.jenjang}</div>
+        <div><strong>Mata Pelajaran:</strong> ${QUIZ_DATA.mapel}</div>
+        <div style="grid-column: 1 / -1;"><strong>Rujukan:</strong> ${QUIZ_DATA.rujukan}</div>
+      `;
+
+      document.getElementById("kisi-tbody").innerHTML = (QUIZ_DATA.kisi_kisi || []).map(k => `
+        <tr><td>${k.no}</td><td>${k.indikator}</td><td>${k.bab}</td></tr>
+      `).join("");
+
+      materiCards = normalizeMateriCards();
+      renderMateriCards();
+
+      // Buka otomatis panel Bekal Rangkuman jika anak belum mengklaim semua kartu di profilnya
+      const counts = getClaimedCardsCountForCurrentQuiz();
+      if (counts.permanentCount < counts.total) {
+        document.getElementById("panel-materi").classList.add("open");
+      }
+
+      renderQuestions();
+      bindEvents();
+      updateHud();
+
+      if (store.family_code) {
+        await FirebaseSyncManager.flushQueue();
+        await FirebaseSyncManager.pullFamily(store.family_code);
+        syncIndexLinks();
+        renderMateriCards();
+        updateHud();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
