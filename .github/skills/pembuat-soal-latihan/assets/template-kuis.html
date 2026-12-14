@@ -2240,9 +2240,14 @@
         pgContainer.innerHTML = `<h2 class="section-title">Bagian A: Pilihan Ganda</h2>` +
           pgList.map(q => {
             const meta = getIndicatorMeta(q.indikator);
+            const isMulti = isPgMulti(q);
+            const inputType = isMulti ? "checkbox" : "radio";
+            const multiBadge = isMulti
+              ? `<span class="q-badge" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">☑️ Pilih ${getPgCorrectKeys(q).length} jawaban</span>`
+              : "";
             const optsHtml = Object.entries(q.opsi).map(([key, val]) => `
               <label class="option-label" id="pg-${q.no}-lbl-${key}">
-                <input type="radio" name="pg-${q.no}" value="${key}" onchange="updateHud()" />
+                <input type="${inputType}" name="pg-${q.no}" value="${key}" onchange="updateHud()" />
                 <span><strong>${key}.</strong> ${val}</span>
               </label>
             `).join("");
@@ -2253,6 +2258,7 @@
                   <div class="q-header-left">
                     <span class="q-num">Soal PG #${q.no}</span>
                     <span class="misi-tag">${meta.nama_misi}</span>
+                    ${multiBadge}
                   </div>
                   <div class="q-header-right">
                     <span class="q-badge">Kisi-kisi #${q.indikator}</span>
@@ -2402,8 +2408,9 @@
       const baseHint = qObj.hint || "Ingat kembali konsep utama pada kartu rangkuman bab terkait.";
 
       if (type === "pg") {
-        const wrongKeys = Object.keys(qObj.opsi).filter(k => k !== qObj.jawaban);
-        // Acak dan eliminasi 2 opsi salah (50:50)
+        const correctKeys = getPgCorrectKeys(qObj);
+        const wrongKeys = Object.keys(qObj.opsi).filter(k => !correctKeys.includes(k));
+        // Acak dan eliminasi hingga 2 opsi salah (50:50)
         for (let i = wrongKeys.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [wrongKeys[i], wrongKeys[j]] = [wrongKeys[j], wrongKeys[i]];
@@ -2420,7 +2427,10 @@
             }
           }
         });
-        hintBox.innerHTML = `<strong>💡 Petunjuk &amp; 50:50:</strong> ${baseHint} <em style="display:block; margin-top:3px; font-size:0.82rem;">(2 pilihan yang kurang tepat telah disamarkan)</em>`;
+        const elimNote = toEliminate.length > 0
+          ? `(${toEliminate.length} pilihan yang kurang tepat telah disamarkan)`
+          : `(Perhatikan petunjuk di atas untuk memilih semua jawaban yang tepat)`;
+        hintBox.innerHTML = `<strong>💡 Petunjuk &amp; 50:50:</strong> ${baseHint} <em style="display:block; margin-top:3px; font-size:0.82rem;">${elimNote}</em>`;
       } else if (type === "isian") {
         const peek = buildFirstWordPeek(qObj.kunci_utama);
         hintBox.innerHTML = `<strong>💡 Petunjuk:</strong> ${baseHint}<div style="margin-top:4px;">🔑 ${peek}</div>`;
@@ -2439,11 +2449,21 @@
       return fallback;
     }
 
+    function getPgCorrectKeys(q) {
+      if (Array.isArray(q.jawaban)) return q.jawaban.map(String);
+      return q.jawaban ? [String(q.jawaban)] : [];
+    }
+
+    function isPgMulti(q) {
+      return Array.isArray(q.jawaban) && q.jawaban.length > 1;
+    }
+
     function evaluateSinglePG(q, applyFeedbackEffects) {
       const qKey = `pg-${q.no}`;
-      const selected = document.querySelector(`input[name="pg-${q.no}"]:checked`);
-      const userVal = selected ? selected.value : null;
-      const isRight = userVal === q.jawaban;
+      const correctKeys = getPgCorrectKeys(q).slice().sort();
+      const selectedEls = [...document.querySelectorAll(`input[name="pg-${q.no}"]:checked`)];
+      const userKeys = selectedEls.map(el => el.value).sort();
+      const isRight = userKeys.length === correctKeys.length && userKeys.every((v, i) => v === correctKeys[i]);
 
       const card = document.getElementById(`card-pg-${q.no}`);
       card.classList.remove("correct", "incorrect");
@@ -2452,8 +2472,8 @@
       Object.keys(q.opsi).forEach(key => {
         const lbl = document.getElementById(`pg-${q.no}-lbl-${key}`);
         lbl.classList.remove("opt-correct", "opt-wrong");
-        if (key === q.jawaban) lbl.classList.add("opt-correct");
-        else if (key === userVal && !isRight) lbl.classList.add("opt-wrong");
+        if (correctKeys.includes(key)) lbl.classList.add("opt-correct");
+        else if (userKeys.includes(key) && !isRight) lbl.classList.add("opt-wrong");
       });
 
       document.querySelectorAll(`input[name="pg-${q.no}"]`).forEach(el => { el.disabled = true; });
@@ -2466,12 +2486,14 @@
         ? pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.benar, "Hebat! Jawabanmu tepat!")
         : pickRandomMessage(QUIZ_DATA.gamifikasi?.pesan_motivasi?.salah_ramah, "Belum tepat, tidak apa-apa! Yuk pelajari pembahasannya.");
 
+      const userLabel = userKeys.length > 0 ? userKeys.join(", ") : "Kosong";
+      const kunciLabel = correctKeys.map(k => `${k}. ${q.opsi[k]}`).join(" &nbsp;|&nbsp; ");
       const exp = document.getElementById(`exp-pg-${q.no}`);
       exp.innerHTML = `
         <div class="status-tag ${isRight ? "ok" : "no"}">
-          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: ${userVal || "Kosong"}) — ${motiv}`}
+          ${isRight ? `✔ Jawaban Benar! — ${motiv}` : `✘ Kurang Tepat (Jawabanmu: ${userLabel}) — ${motiv}`}
         </div>
-        <div><strong>Kunci Jawaban:</strong> ${q.jawaban}. ${q.opsi[q.jawaban]}</div>
+        <div><strong>Kunci Jawaban:</strong> ${kunciLabel}</div>
         <div style="margin-top:4px;"><strong>Pembahasan:</strong> ${q.pembahasan}</div>
       `;
       exp.classList.add("visible");
@@ -2579,10 +2601,10 @@
       if (type === "pg") {
         const q = (QUIZ_DATA.pilihan_ganda || []).find(x => x.no === no);
         if (!q) return;
-        const selected = document.querySelector(`input[name="pg-${no}"]:checked`);
+        const selectedEls = document.querySelectorAll(`input[name="pg-${no}"]:checked`);
         const nudge = document.getElementById(`nudge-pg-${no}`);
-        if (!selected) {
-          if (nudge) nudge.textContent = "👆 Pilih salah satu jawaban dulu ya!";
+        if (selectedEls.length === 0) {
+          if (nudge) nudge.textContent = isPgMulti(q) ? "👆 Pilih minimal satu jawaban dulu ya!" : "👆 Pilih salah satu jawaban dulu ya!";
           return;
         }
         if (nudge) nudge.textContent = "";
